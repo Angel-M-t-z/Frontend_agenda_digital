@@ -240,9 +240,9 @@ export default function DashboardAdmin() {
             <p style={{ fontSize: 10, color: "rgba(255,255,255,0.4)", fontWeight: 600, marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.1em" }}>
               Gestión de perfiles
             </p>
-            <SidebarLink label="Crear cuenta" onClick={() => navigate("/admin/usuarios/nuevo")} />
-            <SidebarLink label="Editar un perfil" onClick={() => navigate("/admin/usuarios")} />
-            <SidebarLink label="Eliminar un perfil" onClick={() => navigate("/admin/usuarios")} />
+            <SidebarLink label="Crear una cuenta" onClick={() => navigate("/admin/usuarios/nuevo")} />
+            <SidebarLink label="Editar una cuenta" onClick={() => navigate("/admin/usuarios/editar")} />
+            <SidebarLink label="Eliminar una cuenta" onClick={() => navigate("/admin/usuarios/eliminar")} />
 
             <p style={{ fontSize: 10, color: "rgba(255,255,255,0.4)", fontWeight: 600, margin: "14px 0 6px", textTransform: "uppercase", letterSpacing: "0.1em" }}>
               Semanas académicas

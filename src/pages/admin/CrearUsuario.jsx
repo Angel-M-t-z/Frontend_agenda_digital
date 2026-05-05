@@ -48,7 +48,7 @@ export default function CrearUsuario() {
     setErrorMsg(null);
   };
 
-  const handleCancelar = () => navigate("/admin/usuarios");
+  const handleCancelar = () => navigate("/admin/conferencias");
 
   const handleCrear = async () => {
     // Validaciones comunes
@@ -84,7 +84,7 @@ export default function CrearUsuario() {
 
       await crearUsuario(payload);
       alert(`Usuario "${form.nombre}" creado exitosamente.`);
-      navigate("/admin/usuarios");
+      navigate("/admin/conferencias"); 
     } catch (err) {
       const status = err.response?.status;
       setErrorMsg(
