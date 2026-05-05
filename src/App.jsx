@@ -5,11 +5,12 @@ import RutaProtegida from "./components/RutaProtegida";
 
 // Importaciones de páginas — se irán descomentando conforme se construyan
 import Login from "./pages/Login";
-import VistaPublica       from "./pages/VistaPublica";
-// import DashboardAdmin     from "./pages/admin/DashboardAdmin";
-// import NuevaConferencia   from "./pages/admin/NuevaConferencia";
-// import EditarConferencia  from "./pages/admin/EditarConferencia";
-// import GestionUsuarios    from "./pages/admin/GestionUsuarios";
+import VistaPublica from "./pages/VistaPublica";
+import DashboardAdmin from "./pages/admin/DashboardAdmin";
+import NuevaConferencia from "./pages/admin/NuevaConferencia";
+import EditarConferencia from "./pages/admin/EditarConferencia";
+import CrearUsuario from "./pages/admin/CrearUsuario";
+
 // import GestionSemanas     from "./pages/admin/GestionSemanas";
 // import DashboardEstudiante from "./pages/estudiante/DashboardEstudiante";
 // import AgendaEstudiante   from "./pages/estudiante/AgendaEstudiante";
@@ -43,22 +44,22 @@ export default function App() {
           {/* ── Admin ─────────────────────────────────────────────────────── */}
           <Route path="/admin/conferencias" element={
             <RutaProtegida rolRequerido="ADMIN">
-              <Construccion nombre="Dashboard Admin" />
+              <DashboardAdmin />
             </RutaProtegida>
           }/>
           <Route path="/admin/conferencias/nueva" element={
             <RutaProtegida rolRequerido="ADMIN">
-              <Construccion nombre="Nueva Conferencia" />
+              <NuevaConferencia />
             </RutaProtegida>
           }/>
           <Route path="/admin/conferencias/editar/:id" element={
             <RutaProtegida rolRequerido="ADMIN">
-              <Construccion nombre="Editar Conferencia" />
+              <EditarConferencia />
             </RutaProtegida>
           }/>
-          <Route path="/admin/usuarios" element={
+          <Route path="/admin/usuarios/nuevo" element={
             <RutaProtegida rolRequerido="ADMIN">
-              <Construccion nombre="Gestión de Usuarios" />
+              <CrearUsuario />
             </RutaProtegida>
           }/>
           <Route path="/admin/semanas" element={
