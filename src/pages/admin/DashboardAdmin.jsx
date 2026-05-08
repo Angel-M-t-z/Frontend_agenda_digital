@@ -427,40 +427,63 @@ function TarjetaAdmin({ conferencia: c, expandida, dm, onExpand, onEditar, onEli
           {c.nombre}
         </p>
         {c.primerConferencistaNombre && (
-          <p style={{ fontSize: 12, color: dm ? "#8abda0" : "#2d4a36", marginBottom: 2 }}>
-            {c.primerConferencistaNombre}
+          <p style={{ fontSize: 12, marginBottom: 2 }}>
+            {expandida ? "" : c.primerConferencistaNombre }
           </p>
         )}
-        <p style={{ fontSize: 11, color: dm ? "#6abf88" : "#1a5c34" }}>
-          📍 {ESCENARIO_LABEL[c.escenario] || c.escenario}
+        <p style={{ fontSize: 12 }}>
+          <strong>Ubicación: </strong> {ESCENARIO_LABEL[c.escenario] || c.escenario}
         </p>
 
         {/* Detalle expandido */}
         {expandida && (
-          <div onClick={e => e.stopPropagation()} style={{
-            marginTop: 14, paddingTop: 12,
-            borderTop: "2px dashed #3ecf76",
-            fontSize: 13, color: dm ? "#b5d9c0" : "#2d4a36",
+          <div onClick={e => e.stopPropagation()} 
+          style={{            
+            fontSize: 12,
             lineHeight: 1.6,
+            marginTop: 12, paddingTop: 10, borderTop: "1px solid rgba(255,255,255,0.2)"
           }}>
             {c.tipo && <p><strong>Tipo:</strong> {TIPO_LABEL[c.tipo] || c.tipo}</p>}
+
+            {c.descripcion && (
+              <p style={{ marginTop: 4 }}><strong>Descripción:</strong> {c.descripcion}</p>
+            )}
+
             <p style={{ marginTop: 4 }}>
-              <strong>Cupo disponible:</strong> {c.cupoDisponible} / {c.cupo ?? "—"} lugares
+              <strong>Cupo disponible:</strong> {c.cupoDisponible} lugares
             </p>
+
             {c.carrera && c.carrera !== "TODAS" && (
               <p style={{ marginTop: 4 }}><strong>Dirigida a:</strong> {c.carrera}</p>
             )}
-            {c.descripcion && (
-              <p style={{ marginTop: 4 }}><strong>Descripción:</strong> {c.descripcion}</p>
+
+            {c.primerConferencistaNombre && (
+              <div style={{ marginTop: 12, paddingTop: 10, borderTop: "1px solid rgba(255,255,255,0.2)" }}>
+                <p style={{ marginBottom: 2 }}><strong>Conferencista: </strong> {c.primerConferencistaNombre}</p>
+                {c.primerConferencistaPerfil && (
+                  <p style={{ fontSize: 12, opacity: 0.85 }}><strong>Perlfil: </strong> {c.primerConferencistaPerfil}</p>
+                )}
+                {c.primerConferencistaBio && (
+                  <p style={{ fontSize: 12, marginTop: 4 }}>
+                    <strong>Biografia: </strong> 
+                    {c.primerConferencistaBio}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {c.logoUrl && (
+              <img src={c.logoUrl} alt="Logo"
+                style={{ maxWidth: 90, marginTop: 12, borderRadius: 6 }} />
             )}
 
             {/* Botones admin */}
             <div style={{ display: "flex", gap: 8, marginTop: 14 }}>
               <button onClick={onEditar} style={btnStyle("#2563eb", "8px 18px", 12)}>
-                ✏️ Editar
+                Editar
               </button>
               <button onClick={onEliminar} style={btnStyle("#ef4444", "8px 18px", 12)}>
-                🗑️ Eliminar
+                Eliminar
               </button>
             </div>
           </div>
