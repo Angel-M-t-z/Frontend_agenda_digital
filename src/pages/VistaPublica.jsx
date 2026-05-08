@@ -417,10 +417,46 @@ function TarjetaConferencia({ conferencia: c, expandida, dm, onExpand, mostrarRe
             }}
           >
             {c.tipo && <p><strong>Tipo:</strong> {TIPO_LABEL[c.tipo] || c.tipo}</p>}
-            <p style={{ marginTop: 4 }}><strong>Cupo disponible:</strong> {c.cupoDisponible} lugares</p>
+
+            {c.descripcion && (
+              <p style={{ marginTop: 4 }}><strong>Descripción:</strong> {c.descripcion}</p>
+            )}
+
+            <p style={{ marginTop: 4 }}>
+              <strong>Cupo disponible:</strong> {c.cupoDisponible} lugares
+            </p>
+
             {c.carrera && c.carrera !== "TODAS" && (
               <p style={{ marginTop: 4 }}><strong>Dirigida a:</strong> {c.carrera}</p>
             )}
+
+            {/* Perfil y biografía del conferencista */}
+            {c.primerConferencistaNombre && (
+              <div style={{
+                marginTop: 12, paddingTop: 10,
+                borderTop: "1px solid rgba(255,255,255,0.2)"
+              }}>
+                <p style={{ fontWeight: 700, marginBottom: 2 }}>{c.primerConferencistaNombre}</p>
+                {c.primerConferencistaPerfil && (
+                  <p style={{ fontSize: 12, opacity: 0.85 }}>{c.primerConferencistaPerfil}</p>
+                )}
+                {c.primerConferencistaBio && (
+                  <p style={{ fontSize: 12, fontStyle: "italic", marginTop: 4, opacity: 0.75 }}>
+                    {c.primerConferencistaBio}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {/* Logo de la conferencia */}
+            {c.logoUrl && (
+              <img
+                src={c.logoUrl}
+                alt="Logo"
+                style={{ maxWidth: 90, marginTop: 12, borderRadius: 6 }}
+              />
+            )}
+
             <p style={{ marginTop: 10, fontStyle: "italic", opacity: 0.8, fontSize: 12 }}>
               Inicia sesión para registrarte en esta conferencia.
             </p>

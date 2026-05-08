@@ -241,8 +241,8 @@ export default function DashboardAdmin() {
               Gestión de perfiles
             </p>
             <SidebarLink label="Crear una cuenta" onClick={() => navigate("/admin/usuarios/nuevo")} />
-            <SidebarLink label="Editar una cuenta" onClick={() => navigate("/admin/usuarios/editar")} />
-            <SidebarLink label="Eliminar una cuenta" onClick={() => navigate("/admin/usuarios/eliminar")} />
+            <SidebarLink label="Editar una cuenta" onClick={() => navigate("/admin/usuarios?modo=editar")}   />
+            <SidebarLink label="Eliminar una cuenta" onClick={() => navigate("/admin/usuarios?modo=eliminar")} />
 
             <p style={{ fontSize: 10, color: "rgba(255,255,255,0.4)", fontWeight: 600, margin: "14px 0 6px", textTransform: "uppercase", letterSpacing: "0.1em" }}>
               Semanas académicas
@@ -251,7 +251,7 @@ export default function DashboardAdmin() {
           </div>
 
           <button
-            onClick={() => { logout(); navigate("/login"); }}
+            onClick={() => { logout(); navigate("/"); }}
             style={{ ...btnStyle("#2563eb", "9px 16px", 13), marginTop: "auto", width: "100%", marginTop: 28 }}
           >
             Cerrar sesión

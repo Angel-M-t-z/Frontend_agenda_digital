@@ -2,24 +2,23 @@
 import { useState, useCallback, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getSemanaActiva, getConferencia, actualizarConferencia } from "../../api/semanaService";
+import { subirImagen } from "../../api/uploadService";
 
 const TIPOS = [
   { label: "Inauguración", value: "INAUGURACION" },
   { label: "Taller",       value: "TALLER"       },
   { label: "Conferencia",  value: "CONFERENCIA"  },
 ];
-
 const ESCENARIOS = [
   { label: "Aula magna",       value: "AULA_MAGNA"       },
   { label: "Sala de cómputo",  value: "SALA_DE_COMPUTO"  },
   { label: "Zona de cultivos", value: "ZONA_DE_CULTIVOS" },
 ];
-
 const CARRERAS = [
-  { label: "Todas las carreras",                      value: "TODAS"     },
-  { label: "Ing. en Sistemas Computacionales",         value: "SISTEMAS"  },
-  { label: "Ing. en Innovación Agrícola Sustentable",  value: "INNOVACION"},
-  { label: "Licenciatura en Contaduría",               value: "CONTADURIA"},
+  { label: "Todas las carreras",                     value: "TODAS"     },
+  { label: "Ing. en Sistemas Computacionales",        value: "SISTEMAS"  },
+  { label: "Ing. en Innovación Agrícola Sustentable", value: "INNOVACION"},
+  { label: "Licenciatura en Contaduría",              value: "CONTADURIA"},
 ];
 
 function formatearFecha(fechaInicio, dia) {
@@ -29,7 +28,6 @@ function formatearFecha(fechaInicio, dia) {
   return d.toLocaleDateString("es-MX", { day: "2-digit", month: "short", year: "numeric" });
 }
 
-// Convierte "08:30:00" → "08:30" para los inputs type="time"
 function recortarHora(hora) {
   if (!hora) return "";
   return hora.slice(0, 5);
@@ -38,20 +36,31 @@ function recortarHora(hora) {
 const LOGO_UMB = "/img/umb_logo.png";
 
 export default function EditarConferencia() {
-  const navigate    = useNavigate();
-  const { id }      = useParams(); // viene de la ruta /admin/conferencias/editar/:id
+  const navigate = useNavigate();
+  const { id }   = useParams();
 
   const [semana, setSemana]           = useState(null);
   const [cargando, setCargando]       = useState(true);
   const [errorCarga, setErrorCarga]   = useState(null);
   const [form, setForm]               = useState(null);
-  const [photoURL, setPhotoURL]       = useState(null);
-  const [logoURL, setLogoURL]         = useState(null);
+
+  // URLs originales del backend (se usan si el usuario no selecciona imagen nueva)
+  const [fotoUrlOriginal, setFotoUrlOriginal] = useState(null);
+  const [logoUrlOriginal, setLogoUrlOriginal] = useState(null);
+
+  // Archivos nuevos seleccionados por el usuario (null = no cambió)
+  const [photoFile, setPhotoFile]     = useState(null);
+  const [logoFile, setLogoFile]       = useState(null);
+
+  // Preview: muestra la nueva selección o la original
+  const [photoPreview, setPhotoPreview] = useState(null);
+  const [logoPreview, setLogoPreview]   = useState(null);
+
   const [darkMode, setDarkMode]       = useState(false);
   const [enviando, setEnviando]       = useState(false);
+  const [subiendoImg, setSubiendoImg] = useState(false);
   const [errorMsg, setErrorMsg]       = useState(null);
 
-  // Cargar semana activa y datos de la conferencia en paralelo
   useEffect(() => {
     const cargar = async () => {
       try {
@@ -61,8 +70,8 @@ export default function EditarConferencia() {
         ]);
         setSemana(semanaData);
 
-        // Precargar el formulario con los datos existentes
         const primerConf = confData.conferencistas?.[0];
+
         setForm({
           dia:         String(confData.dia || ""),
           horaInicio:  recortarHora(confData.horaInicio),
@@ -78,12 +87,16 @@ export default function EditarConferencia() {
           confBio:     primerConf?.biografia         || "",
         });
 
-        // Si el conferencista ya tiene foto o logo, precargarlos
-        if (primerConf?.fotografiaUrl) setPhotoURL(primerConf.fotografiaUrl);
-        if (confData.logoUrl)          setLogoURL(confData.logoUrl);
+        // Guardar URLs originales y usarlas como preview inicial
+        const fotoOrig = primerConf?.fotografiaUrl || null;
+        const logoOrig = confData.logoUrl          || null;
+        setFotoUrlOriginal(fotoOrig);
+        setLogoUrlOriginal(logoOrig);
+        setPhotoPreview(fotoOrig);
+        setLogoPreview(logoOrig);
 
-      } catch (e) {
-        setErrorCarga("No se pudo cargar la conferencia. Verifica que exista y que haya semana activa.");
+      } catch {
+        setErrorCarga("No se pudo cargar la conferencia.");
       } finally {
         setCargando(false);
       }
@@ -96,17 +109,23 @@ export default function EditarConferencia() {
     setForm(prev => ({ ...prev, [name]: value }));
   };
 
+  // Al seleccionar foto nueva: guardar el File y actualizar el preview
   const handlePhoto = useCallback((e) => {
     const file = e.target.files[0];
-    if (file) setPhotoURL(URL.createObjectURL(file));
+    if (file) {
+      setPhotoFile(file);
+      setPhotoPreview(URL.createObjectURL(file));
+    }
   }, []);
 
+  // Al seleccionar logo nuevo: guardar el File y actualizar el preview
   const handleLogo = useCallback((e) => {
     const file = e.target.files[0];
-    if (file) setLogoURL(URL.createObjectURL(file));
+    if (file) {
+      setLogoFile(file);
+      setLogoPreview(URL.createObjectURL(file));
+    }
   }, []);
-
-  const handleCancelar = () => navigate("/admin/conferencias");
 
   const handleActualizar = async () => {
     if (!form.dia)       { setErrorMsg("El día es requerido."); return; }
@@ -118,7 +137,16 @@ export default function EditarConferencia() {
 
     setErrorMsg(null);
     setEnviando(true);
+
     try {
+      // Solo sube si hay archivo nuevo, si no conserva la URL original
+      setSubiendoImg(true);
+      const [fotoUrl, logoUrl] = await Promise.all([
+        photoFile ? subirImagen(photoFile, "conferencistas") : Promise.resolve(fotoUrlOriginal),
+        logoFile  ? subirImagen(logoFile,  "logos")          : Promise.resolve(logoUrlOriginal),
+      ]);
+      setSubiendoImg(false);
+
       const payload = {
         dia:         parseInt(form.dia),
         horaInicio:  form.horaInicio + ":00",
@@ -129,7 +157,15 @@ export default function EditarConferencia() {
         escenario:   form.escenario,
         cupo:        parseInt(form.cupo),
         carrera:     form.carrera,
-        logoUrl:     null, // TODO: integrar Cloudinary
+        logoUrl:     logoUrl,
+        // ✅ Agregar conferencistas igual que en NuevaConferencia
+        conferencistas: form.confNombre ? [{
+          nombre:            form.confNombre,
+          perfilProfesional: form.confPerfil || null,
+          biografia:         form.confBio    || null,
+          fotografiaUrl:     fotoUrl,
+          logoUrl:           null,
+        }] : [],
       };
 
       await actualizarConferencia(id, payload);
@@ -140,13 +176,28 @@ export default function EditarConferencia() {
       setErrorMsg(
         err.response?.data?.mensaje ||
         (status === 403 ? "No tienes permisos." :
-         status === 401 ? "Sesión expirada." :
+         status === 401 ? "Sesión expirada."    :
          "Error al actualizar. Intenta de nuevo.")
       );
     } finally {
       setEnviando(false);
     }
   };
+
+  if (cargando) return (
+    <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#f0fdf4", fontFamily: "sans-serif" }}>
+      <p style={{ color: "#2d4a36" }}>Cargando conferencia...</p>
+    </div>
+  );
+
+  if (errorCarga) return (
+    <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "sans-serif" }}>
+      <p style={{ color: "#ef4444" }}>⚠️ {errorCarga}</p>
+    </div>
+  );
+
+  const isEmpty = !form.nombre && !form.descripcion && !form.tipo &&
+    !form.confNombre && !form.confPerfil && !photoPreview && !logoPreview;
 
   const dm = darkMode;
   const theme = {
@@ -164,22 +215,6 @@ export default function EditarConferencia() {
     ? Array.from({ length: semana.duracionDias }, (_, i) => i + 1)
     : [];
 
-  // ── Pantalla de carga ─────────────────────────────────────────────────────
-  if (cargando) return (
-    <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#f0fdf4", fontFamily: "sans-serif" }}>
-      <p style={{ color: "#2d4a36", fontSize: 15 }}>Cargando conferencia...</p>
-    </div>
-  );
-
-  if (errorCarga) return (
-    <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#fef2f2", fontFamily: "sans-serif" }}>
-      <p style={{ color: "#ef4444", fontSize: 15 }}>⚠️ {errorCarga}</p>
-    </div>
-  );
-
-  const isEmpty = !form.nombre && !form.descripcion && !form.tipo &&
-    !form.confNombre && !form.confPerfil && !photoURL && !logoURL;
-
   return (
     <div style={{
       display: "flex", flexDirection: "column", minHeight: "100vh",
@@ -191,84 +226,52 @@ export default function EditarConferencia() {
       backgroundBlendMode: "overlay",
     }}>
 
-      {/* ── TOPBAR ── */}
-      <div style={{
-        background: theme.topbar, color: "#fff",
-        padding: "8px 18px", fontSize: 14, fontWeight: 500,
-        display: "flex", justifyContent: "space-between", alignItems: "center",
-      }}>
+      {/* TOPBAR */}
+      <div style={{ background: theme.topbar, color: "#fff", padding: "8px 18px", fontSize: 14, fontWeight: 500, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <img src={LOGO_UMB} alt="UMB" style={{ height: 36 }}
           onError={e => { e.target.style.display = "none"; e.target.nextSibling.style.display = "inline-block"; }} />
         <span style={{ display: "none", background: "#3ecf76", color: "#fff", fontWeight: 700, fontSize: 13, padding: "3px 10px", borderRadius: 5 }}>UMB</span>
-
         <span>Editar Conferencia</span>
-
         <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13 }}>
           Modo oscuro
-          <button onClick={() => setDarkMode(d => !d)} style={{
-            width: 36, height: 20, borderRadius: 10,
-            background: dm ? "#4ade80" : "#555",
-            border: "none", cursor: "pointer", position: "relative", transition: "background 0.2s",
-          }}>
+          <button onClick={() => setDarkMode(d => !d)} style={{ width: 36, height: 20, borderRadius: 10, background: dm ? "#4ade80" : "#555", border: "none", cursor: "pointer", position: "relative", transition: "background 0.2s" }}>
             <span style={{ position: "absolute", top: 3, left: dm ? 19 : 3, width: 14, height: 14, borderRadius: "50%", background: "#fff", transition: "left 0.2s" }} />
           </button>
         </div>
       </div>
 
-      {/* ── GRID PRINCIPAL ── */}
+      {/* GRID */}
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, padding: 20, flex: 1 }}>
 
-        {/* Panel previsualización */}
-        <div style={{
-          background: theme.panelBg, borderRadius: 16, padding: 24,
-          backdropFilter: theme.panelBlur, WebkitBackdropFilter: theme.panelBlur,
-          border: "1px solid rgba(255,255,255,0.22)",
-          boxShadow: "0 4px 24px rgba(30,90,50,0.12)",
-        }}>
-          <h2 style={{ textAlign: "center", fontSize: 16, fontWeight: 600, color: theme.text, marginBottom: 20, letterSpacing: "0.05em" }}>
-            PREVISUALIZACIÓN
-          </h2>
+        {/* Previsualización */}
+        <div style={{ background: theme.panelBg, borderRadius: 16, padding: 24, backdropFilter: theme.panelBlur, WebkitBackdropFilter: theme.panelBlur, border: "1px solid rgba(255,255,255,0.22)", boxShadow: "0 4px 24px rgba(30,90,50,0.12)" }}>
+          <h2 style={{ textAlign: "center", fontSize: 16, fontWeight: 600, color: theme.text, marginBottom: 20, letterSpacing: "0.05em" }}>PREVISUALIZACIÓN</h2>
           {isEmpty ? (
-            <p style={{ color: theme.muted, fontSize: 13, fontStyle: "italic" }}>Los datos de la conferencia aparecerán aquí...</p>
+            <p style={{ color: theme.muted, fontSize: 13, fontStyle: "italic" }}>Los datos aparecerán aquí...</p>
           ) : (
             <div style={{ fontSize: 13, color: theme.text, lineHeight: 1.6 }}>
               {form.tipo    && <p style={{ fontWeight: 700, fontSize: 14 }}>{TIPOS.find(t => t.value === form.tipo)?.label}</p>}
               {form.nombre  && <p style={{ fontWeight: 600, fontSize: 15, marginTop: 2 }}>{form.nombre}</p>}
               {form.descripcion && <p style={{ color: theme.muted, fontStyle: "italic", marginTop: 2 }}>Descripción: {form.descripcion}</p>}
-              {form.dia && semana && (
-                <p style={{ color: theme.muted, fontStyle: "italic", marginTop: 2 }}>
-                  Fecha: {formatearFecha(semana.fechaInicio, parseInt(form.dia)) || `Día ${form.dia}`}
-                </p>
-              )}
-              {(form.horaInicio || form.horaFin) && (
-                <p style={{ color: theme.muted, fontStyle: "italic", marginTop: 2 }}>
-                  Horario: {form.horaInicio || "?"} – {form.horaFin || "?"}
-                </p>
-              )}
+              {form.dia && semana && <p style={{ color: theme.muted, fontStyle: "italic", marginTop: 2 }}>Fecha: {formatearFecha(semana.fechaInicio, parseInt(form.dia)) || `Día ${form.dia}`}</p>}
+              {(form.horaInicio || form.horaFin) && <p style={{ color: theme.muted, fontStyle: "italic", marginTop: 2 }}>Horario: {form.horaInicio || "?"} – {form.horaFin || "?"}</p>}
               {form.escenario && <p style={{ color: theme.muted, fontStyle: "italic", marginTop: 2 }}>Lugar: {ESCENARIOS.find(e => e.value === form.escenario)?.label}</p>}
               {form.cupo      && <p style={{ color: theme.muted, fontStyle: "italic", marginTop: 2 }}>Cupo: {form.cupo} personas</p>}
-              {form.carrera && form.carrera !== "TODAS" && (
-                <p style={{ color: theme.muted, fontStyle: "italic", marginTop: 2 }}>Carrera: {CARRERAS.find(c => c.value === form.carrera)?.label}</p>
-              )}
-              {photoURL && <img src={photoURL} alt="Foto" style={{ width: 70, height: 70, borderRadius: "50%", objectFit: "cover", marginTop: 10, border: "2px solid #3ecf76" }} />}
+              {form.carrera && form.carrera !== "TODAS" && <p style={{ color: theme.muted, fontStyle: "italic", marginTop: 2 }}>Carrera: {CARRERAS.find(c => c.value === form.carrera)?.label}</p>}
+              {/* Foto del conferencista */}
+              {photoPreview && <img src={photoPreview} alt="Foto" style={{ width: 70, height: 70, borderRadius: "50%", objectFit: "cover", marginTop: 10, border: "2px solid #3ecf76" }} />}
               {form.confNombre && <p style={{ fontWeight: 600, marginTop: 10 }}>{form.confNombre}</p>}
               {form.confPerfil && <p style={{ color: theme.muted, fontStyle: "italic", marginTop: 2 }}>Perfil: {form.confPerfil}</p>}
               {form.confBio    && <p style={{ color: theme.muted, fontStyle: "italic", marginTop: 2 }}>Biografía: {form.confBio}</p>}
-              {logoURL && <img src={logoURL} alt="Logo" style={{ maxWidth: 90, marginTop: 10, borderRadius: 6 }} />}
+              {/* Logo */}
+              {logoPreview && <img src={logoPreview} alt="Logo" style={{ maxWidth: 90, marginTop: 10, borderRadius: 6 }} />}
             </div>
           )}
         </div>
 
-        {/* Panel formulario */}
-        <div style={{
-          background: theme.panelBg, borderRadius: 16, padding: 24, overflowY: "auto",
-          backdropFilter: theme.panelBlur, WebkitBackdropFilter: theme.panelBlur,
-          border: "1px solid rgba(255,255,255,0.22)",
-          boxShadow: "0 4px 24px rgba(30,90,50,0.12)",
-        }}>
-          <h2 style={{ textAlign: "center", fontSize: 16, fontWeight: 600, color: theme.text, marginBottom: 16, letterSpacing: "0.05em" }}>
-            EDITAR CONFERENCIA
-          </h2>
+        {/* Formulario */}
+        <div style={{ background: theme.panelBg, borderRadius: 16, padding: 24, overflowY: "auto", backdropFilter: theme.panelBlur, WebkitBackdropFilter: theme.panelBlur, border: "1px solid rgba(255,255,255,0.22)", boxShadow: "0 4px 24px rgba(30,90,50,0.12)" }}>
+          <h2 style={{ textAlign: "center", fontSize: 16, fontWeight: 600, color: theme.text, marginBottom: 16, letterSpacing: "0.05em" }}>EDITAR CONFERENCIA</h2>
 
           <SectionLabel label="Datos de la Conferencia" theme={theme} first />
 
@@ -276,17 +279,30 @@ export default function EditarConferencia() {
             <select style={inputStyle(theme)} name="dia" value={form.dia} onChange={handleChange}>
               <option value="">Seleccionar día</option>
               {opcionesDias.map(d => (
-                <option key={d} value={d}>
-                  Día {d}{semana ? ` — ${formatearFecha(semana.fechaInicio, d)}` : ""}
-                </option>
+                <option key={d} value={d}>Día {d}{semana ? ` — ${formatearFecha(semana.fechaInicio, d)}` : ""}</option>
               ))}
             </select>
           </FormRow>
 
-          <FormRow label="Hora:" theme={theme}>
-            <div style={{ display: "flex", gap: 6, flex: 1 }}>
-              <input style={inputStyle(theme)} type="time" name="horaInicio" value={form.horaInicio} onChange={handleChange} />
-              <input style={inputStyle(theme)} type="time" name="horaFin"    value={form.horaFin}    onChange={handleChange} />
+          <FormRow label="Horario:" theme={theme}>
+            <div style={{ display: "flex", gap: 8, alignItems: "center", flex: 1 }}>
+              <TimeSelect
+                name="horaInicio"
+                value={form.horaInicio}
+                onChange={handleChange}
+                minHour={8}
+                maxHour={17}
+                theme={theme}
+              />
+              <span style={{ color: theme.text, fontSize: 13 }}>–</span>
+              <TimeSelect
+                name="horaFin"
+                value={form.horaFin}
+                onChange={handleChange}
+                minHour={8}
+                maxHour={18}
+                theme={theme}
+              />
             </div>
           </FormRow>
 
@@ -313,7 +329,7 @@ export default function EditarConferencia() {
           </FormRow>
 
           <FormRow label="Cupo:" theme={theme}>
-            <input style={inputStyle(theme)} type="number" name="cupo" value={form.cupo} onChange={handleChange} placeholder="Número de lugares disponibles" min="1" />
+            <input style={inputStyle(theme)} type="number" name="cupo" value={form.cupo} onChange={handleChange} min="1" />
           </FormRow>
 
           <FormRow label="Carrera:" theme={theme}>
@@ -336,9 +352,20 @@ export default function EditarConferencia() {
             <textarea style={{ ...inputStyle(theme), height: 60, resize: "none" }} name="confBio" value={form.confBio} onChange={handleChange} placeholder="Breve biografía del conferencista" />
           </FormRow>
 
+          {/* Archivos con indicador de si ya tienen imagen */}
           <div style={{ display: "flex", gap: 24, justifyContent: "center", marginTop: 14 }}>
-            <FileUpload label="Fotografía" accept="image/*" onChange={handlePhoto} />
-            <FileUpload label="Logo"       accept="image/*" onChange={handleLogo}  />
+            <FileUpload
+              label="Fotografía"
+              accept="image/*"
+              onChange={handlePhoto}
+              tieneActual={!!fotoUrlOriginal}
+            />
+            <FileUpload
+              label="Logo"
+              accept="image/*"
+              onChange={handleLogo}
+              tieneActual={!!logoUrlOriginal}
+            />
           </div>
 
           {errorMsg && (
@@ -347,13 +374,12 @@ export default function EditarConferencia() {
             </p>
           )}
 
-          {/* Botón dice "Actualizar" en lugar de "Crear" */}
           <div style={{ display: "flex", gap: 12, justifyContent: "center", marginTop: 18 }}>
             <button onClick={handleActualizar} disabled={enviando}
               style={{ ...btnStyle("#2563eb"), opacity: enviando ? 0.6 : 1 }}>
-              {enviando ? "Actualizando..." : "Actualizar"}
+              {subiendoImg ? "Subiendo imágenes..." : enviando ? "Actualizando..." : "Actualizar"}
             </button>
-            <button onClick={handleCancelar} style={btnStyle("#64748b")}>Cancelar</button>
+            <button onClick={() => navigate("/admin/conferencias")} style={btnStyle("#64748b")}>Cancelar</button>
           </div>
         </div>
       </div>
@@ -365,7 +391,6 @@ export default function EditarConferencia() {
   );
 }
 
-// ── Componentes auxiliares (idénticos a NuevaConferencia) ─────────────────────
 function SectionLabel({ label, theme, first }) {
   return (
     <p style={{ fontSize: 12, fontWeight: 600, color: theme.muted, textAlign: "center", margin: first ? "0 0 10px" : "14px 0 8px", borderTop: first ? "none" : "1px solid rgba(255,255,255,0.25)", paddingTop: first ? 0 : 12 }}>
@@ -383,11 +408,17 @@ function FormRow({ label, children, theme, alignTop }) {
   );
 }
 
-function FileUpload({ label, accept, onChange }) {
+// tieneActual: indica si ya hay imagen guardada, muestra un punto verde
+function FileUpload({ label, accept, onChange, tieneActual }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
-      <span style={{ fontSize: 11, color: "#2d4a36", fontWeight: 500 }}>{label}:</span>
-      <label style={{ width: 40, height: 40, borderRadius: 8, background: "#2563eb", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", position: "relative", overflow: "hidden" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+        <span style={{ fontSize: 11, color: "#2d4a36", fontWeight: 500 }}>{label}:</span>
+        {tieneActual && (
+          <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#3ecf76", display: "inline-block" }} title="Ya tiene imagen" />
+        )}
+      </div>
+      <label style={{ width: 40, height: 40, borderRadius: 8, background: tieneActual ? "#1a9e52" : "#2563eb", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", position: "relative", overflow: "hidden" }}>
         <svg width="18" height="18" fill="none" stroke="#fff" strokeWidth="2" viewBox="0 0 24 24">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
           <polyline points="17 8 12 3 7 8"/>
@@ -405,4 +436,47 @@ function inputStyle(theme) {
 
 function btnStyle(bg) {
   return { padding: "8px 32px", borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: "pointer", border: "none", background: bg, color: "#fff", fontFamily: "inherit" };
+}
+
+
+// Componente reutilizable — puedes ponerlo al final del archivo o en un archivo aparte
+function TimeSelect({ value, onChange, name, minHour, maxHour, theme }) {
+  const hours   = Array.from({ length: maxHour - minHour + 1 }, (_, i) => minHour + i);
+  const minutes = [0, 10, 20, 30, 40, 50];
+
+  const [selHour, selMin] = value
+    ? value.split(":").map(Number)
+    : [minHour, 0];
+
+  const handleHour = (e) => {
+    const h = e.target.value;
+    const m = String(selMin).padStart(2, "0");
+    onChange({ target: { name, value: `${h}:${m}` } });
+  };
+
+  const handleMin = (e) => {
+    const m = e.target.value;
+    const h = String(selHour).padStart(2, "0");
+    onChange({ target: { name, value: `${h}:${m}` } });
+  };
+
+  return (
+    <div style={{ display: "flex", gap: 4, alignItems: "center", flex: 1 }}>
+      <select style={inputStyle(theme)} value={String(selHour).padStart(2, "0")} onChange={handleHour}>
+        {hours.map(h => (
+          <option key={h} value={String(h).padStart(2, "0")}>
+            {String(h).padStart(2, "0")}
+          </option>
+        ))}
+      </select>
+      <span style={{ color: theme.text, fontWeight: 600 }}>:</span>
+      <select style={inputStyle(theme)} value={String(selMin).padStart(2, "0")} onChange={handleMin}>
+        {minutes.map(m => (
+          <option key={m} value={String(m).padStart(2, "0")}>
+            {String(m).padStart(2, "0")}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
 }

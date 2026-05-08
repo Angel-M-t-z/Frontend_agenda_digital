@@ -10,7 +10,8 @@ import DashboardAdmin from "./pages/admin/DashboardAdmin";
 import NuevaConferencia from "./pages/admin/NuevaConferencia";
 import EditarConferencia from "./pages/admin/EditarConferencia";
 import CrearUsuario from "./pages/admin/CrearUsuario";
-import ListarUsuarios from "./pages/admin/ListarUsuarios";
+import ListaUsuarios from "./pages/admin/ListaUsuarios";
+import EditarUsuario from "./pages/admin/EditarUsuario";
 
 // import GestionSemanas     from "./pages/admin/GestionSemanas";
 // import DashboardEstudiante from "./pages/estudiante/DashboardEstudiante";
@@ -63,14 +64,14 @@ export default function App() {
               <CrearUsuario />
             </RutaProtegida>
           }/>
-          <Route path="/admin/usuarios/editar" element={
+          <Route path="/admin/usuarios" element={
             <RutaProtegida rolRequerido="ADMIN">
-              <ListarUsuarios />
+              <ListaUsuarios />
             </RutaProtegida>
           }/>
-          <Route path="/admin/usuarios/eliminar" element={
+          <Route path="/admin/usuarios/editar/:id" element={
             <RutaProtegida rolRequerido="ADMIN">
-              <ListarUsuarios />
+              <EditarUsuario />
             </RutaProtegida>
           }/>
 

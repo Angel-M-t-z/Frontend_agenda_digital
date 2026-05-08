@@ -2,6 +2,7 @@
 import { useState, useCallback, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { getSemanaActiva, crearConferencia } from "../../api/semanaService";
+import { subirImagen } from "../../api/uploadService";
 
 const TIPOS = [
   { label: "Inauguración", value: "INAUGURACION" },
@@ -42,8 +43,11 @@ export default function NuevaConferencia() {
   const [semana, setSemana]           = useState(null);
   const [semanaError, setSemanaError] = useState(null);
   const [form, setForm]               = useState(initialForm);
+  const [photoFile, setPhotoFile]     = useState(null);
   const [photoURL, setPhotoURL]       = useState(null);
+  const [logoFile, setLogoFile]       = useState(null);
   const [logoURL, setLogoURL]         = useState(null);
+  const [subiendoImg, setSubiendoImg] = useState(false);
   const [darkMode, setDarkMode]       = useState(false);
   const [enviando, setEnviando]       = useState(false);
   const [errorMsg, setErrorMsg]       = useState(null);
@@ -61,12 +65,12 @@ export default function NuevaConferencia() {
 
   const handlePhoto = useCallback((e) => {
     const file = e.target.files[0];
-    if (file) setPhotoURL(URL.createObjectURL(file));
+    if (file) { setPhotoFile(file); setPhotoURL(URL.createObjectURL(file)); }
   }, []);
 
   const handleLogo = useCallback((e) => {
     const file = e.target.files[0];
-    if (file) setLogoURL(URL.createObjectURL(file));
+    if (file) { setLogoFile(file); setLogoURL(URL.createObjectURL(file)); }
   }, []);
 
   const handleCancelar = () => navigate("/admin/conferencias");
@@ -83,6 +87,14 @@ export default function NuevaConferencia() {
     setErrorMsg(null);
     setEnviando(true);
     try {
+      // Subir imágenes al backend si el usuario las seleccionó
+      setSubiendoImg(true);
+      const [fotoUrl, logoUrlFinal] = await Promise.all([
+        photoFile ? subirImagen(photoFile, "conferencistas") : Promise.resolve(null),
+        logoFile  ? subirImagen(logoFile,  "logos")          : Promise.resolve(null),
+      ]);
+      setSubiendoImg(false);
+
       const payload = {
         dia:         parseInt(form.dia),
         horaInicio:  form.horaInicio + ":00",
@@ -93,12 +105,12 @@ export default function NuevaConferencia() {
         escenario:   form.escenario,
         cupo:        parseInt(form.cupo),
         carrera:     form.carrera,
-        logoUrl:     null,
+        logoUrl:     logoUrlFinal,
         conferencistas: form.confNombre ? [{
           nombre:            form.confNombre,
           perfilProfesional: form.confPerfil || null,
           biografia:         form.confBio    || null,
-          fotografiaUrl:     null,
+          fotografiaUrl:     fotoUrl,
           logoUrl:           null,
         }] : [],
       };
@@ -256,10 +268,25 @@ export default function NuevaConferencia() {
             </select>
           </FormRow>
 
-          <FormRow label="Hora:" theme={theme}>
-            <div style={{ display: "flex", gap: 6, flex: 1 }}>
-              <input style={inputStyle(theme)} type="time" name="horaInicio" value={form.horaInicio} onChange={handleChange} placeholder="Inicio" />
-              <input style={inputStyle(theme)} type="time" name="horaFin"    value={form.horaFin}    onChange={handleChange} placeholder="Fin" />
+          <FormRow label="Horario:" theme={theme}>
+            <div style={{ display: "flex", gap: 8, alignItems: "center", flex: 1 }}>
+              <TimeSelect
+                name="horaInicio"
+                value={form.horaInicio}
+                onChange={handleChange}
+                minHour={8}
+                maxHour={17}
+                theme={theme}
+              />
+              <span style={{ color: theme.text, fontSize: 13 }}>–</span>
+              <TimeSelect
+                name="horaFin"
+                value={form.horaFin}
+                onChange={handleChange}
+                minHour={8}
+                maxHour={18}
+                theme={theme}
+              />
             </div>
           </FormRow>
 
@@ -324,7 +351,7 @@ export default function NuevaConferencia() {
           <div style={{ display: "flex", gap: 12, justifyContent: "center", marginTop: 18 }}>
             <button onClick={handleCrear} disabled={enviando || !semana}
               style={{ ...btnStyle("#2563eb"), opacity: (enviando || !semana) ? 0.6 : 1 }}>
-              {enviando ? "Creando..." : "Crear"}
+              {subiendoImg ? "Subiendo imágenes..." : enviando ? "Creando..." : "Crear"}
             </button>
             <button onClick={handleCancelar} style={btnStyle("#64748b")}>Cancelar</button>
           </div>
@@ -391,4 +418,46 @@ function btnStyle(bg) {
     background: bg, color: "#fff",
     fontFamily: "inherit",
   };
+}
+
+// Componente reutilizable — puedes ponerlo al final del archivo o en un archivo aparte
+function TimeSelect({ value, onChange, name, minHour, maxHour, theme }) {
+  const hours   = Array.from({ length: maxHour - minHour + 1 }, (_, i) => minHour + i);
+  const minutes = [0, 10, 20, 30, 40, 50];
+
+  const [selHour, selMin] = value
+    ? value.split(":").map(Number)
+    : [minHour, 0];
+
+  const handleHour = (e) => {
+    const h = e.target.value;
+    const m = String(selMin).padStart(2, "0");
+    onChange({ target: { name, value: `${h}:${m}` } });
+  };
+
+  const handleMin = (e) => {
+    const m = e.target.value;
+    const h = String(selHour).padStart(2, "0");
+    onChange({ target: { name, value: `${h}:${m}` } });
+  };
+
+  return (
+    <div style={{ display: "flex", gap: 4, alignItems: "center", flex: 1 }}>
+      <select style={inputStyle(theme)} value={String(selHour).padStart(2, "0")} onChange={handleHour}>
+        {hours.map(h => (
+          <option key={h} value={String(h).padStart(2, "0")}>
+            {String(h).padStart(2, "0")}
+          </option>
+        ))}
+      </select>
+      <span style={{ color: theme.text, fontWeight: 600 }}>:</span>
+      <select style={inputStyle(theme)} value={String(selMin).padStart(2, "0")} onChange={handleMin}>
+        {minutes.map(m => (
+          <option key={m} value={String(m).padStart(2, "0")}>
+            {String(m).padStart(2, "0")}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
 }
