@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { getSemanaActiva, getConferencias, eliminarConferencia } from "../../api/semanaService";
+import { cambiarPassword } from "../../api/usuarioService"
 
 const FONDO    = "/img/fondo_claro.jpg";
 const LOGO_UMB = "/img/umb_logo.png";
@@ -44,6 +45,11 @@ export default function DashboardAdmin() {
   const [darkMode, setDarkMode]           = useState(false);
   const [sidebarOpen, setSidebarOpen]     = useState(false);
   const [confirmEliminar, setConfirmEliminar] = useState(null);
+  const [modalPassword, setModalPassword] = useState(false);
+  const [formPassword, setFormPassword]   = useState({ actual: "", nueva: "", confirmar: "" });
+  const [errorPassword, setErrorPassword] = useState(null);
+  const [exitoPassword, setExitoPassword] = useState(false);
+  const [enviandoPass, setEnviandoPass]   = useState(false);
 
   const dm = darkMode;
 
@@ -98,6 +104,33 @@ export default function DashboardAdmin() {
       setConfirmEliminar(null);
     } catch {
       alert("Error al eliminar la conferencia.");
+    }
+  };
+
+  const handleCambiarPassword = async () => {
+    if (!formPassword.actual)   { setErrorPassword("Ingresa tu contraseña actual."); return; }
+    if (!formPassword.nueva)    { setErrorPassword("Ingresa la nueva contraseña."); return; }
+    if (formPassword.nueva.length < 6) { setErrorPassword("La nueva contraseña debe tener al menos 6 caracteres."); return; }
+    if (formPassword.nueva !== formPassword.confirmar) { setErrorPassword("Las contraseñas no coinciden."); return; }
+
+    setErrorPassword(null);
+    setEnviandoPass(true);
+    try {
+      await cambiarPassword({
+        passwordActual:   formPassword.actual,
+        passwordNueva:    formPassword.nueva,
+        passwordConfirmar: formPassword.confirmar,
+      });
+      setExitoPassword(true);
+      setTimeout(() => {
+        setModalPassword(false);
+        setFormPassword({ actual: "", nueva: "", confirmar: "" });
+        setExitoPassword(false);
+      }, 2000);
+    } catch (err) {
+      setErrorPassword(err.response?.data?.mensaje || "Error al cambiar la contraseña.");
+    } finally {
+      setEnviandoPass(false);
     }
   };
 
@@ -248,11 +281,24 @@ export default function DashboardAdmin() {
             fontWeight: 700,
             background: "rgba(62,207,118,0.15)", 
             padding: "4px 12px",
-            borderRadius: 20, 
-            marginBottom: "auto",
+            borderRadius: 20,             
           }}>
             {usuario?.rol || "ADMIN"}
           </span>
+
+          <button
+            onClick={() => { setModalPassword(true); setErrorPassword(null); setExitoPassword(false); }}
+            style={{
+              marginTop: 12, fontSize: 12, fontWeight: 600,
+              background: "rgba(37,99,235,0.3)",              
+              color: "#0ff", borderRadius: 20,
+              padding: "5px 14px", cursor: "pointer",
+              fontFamily: "inherit",
+              marginBottom: "auto",
+            }}
+          >
+            Cambiar contraseña
+          </button>
 
           {/* Opciones del sidebar */}
           <div style={{ 
@@ -397,6 +443,62 @@ export default function DashboardAdmin() {
             <div style={{ display: "flex", gap: 12, justifyContent: "center" }}>
               <button onClick={() => setConfirmEliminar(null)} style={btnStyle("rgba(100,100,100,0.4)")}>Cancelar</button>
               <button onClick={() => handleEliminar(confirmEliminar.id)} style={btnStyle("#ef4444")}>Sí, eliminar</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── MODAL CAMBIAR CONTRASEÑA ── */}
+      {modalPassword && (
+        <div style={{ position: "fixed", inset: 0, zIndex: 500, background: "rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
+          <div style={{ background: dm ? "#0f2a1a" : "#fff", borderRadius: 16, padding: "28px 32px", maxWidth: 380, width: "100%", boxShadow: "0 8px 40px rgba(0,0,0,0.3)" }}>
+            <p style={{ fontSize: 17, fontWeight: 700, color: dm ? "#e8f5ee" : "#0f1c14", marginBottom: 20, textAlign: "center" }}>
+              🔑 Cambiar contraseña
+            </p>
+
+            {["actual", "nueva", "confirmar"].map((campo, i) => (
+              <div key={campo} style={{ marginBottom: 14 }}>
+                <label style={{ display: "block", fontSize: 12, color: dm ? "#8abda0" : "#2d4a36", fontWeight: 600, marginBottom: 5 }}>
+                  {i === 0 ? "Contraseña actual:" : i === 1 ? "Nueva contraseña:" : "Confirmar nueva:"}
+                </label>
+                <input
+                  type="password"
+                  value={formPassword[campo]}
+                  onChange={e => setFormPassword(prev => ({ ...prev, [campo]: e.target.value }))}
+                  style={{
+                    width: "100%", padding: "8px 12px", borderRadius: 8,
+                    border: `1px solid ${dm ? "#334155" : "#a8d5b5"}`,
+                    background: dm ? "#1e293b" : "#f8fafc",
+                    color: dm ? "#f1f5f9" : "#1e293b",
+                    fontSize: 13, outline: "none",
+                    fontFamily: "inherit", boxSizing: "border-box",
+                  }}
+                />
+              </div>
+            ))}
+
+            {errorPassword && (
+              <p style={{ color: "#ef4444", fontSize: 12, background: "rgba(254,226,226,0.9)", padding: "7px 10px", borderRadius: 6, marginBottom: 12 }}>
+                {errorPassword}
+              </p>
+            )}
+            {exitoPassword && (
+              <p style={{ color: "#1a9e52", fontSize: 12, background: "rgba(62,207,118,0.15)", padding: "7px 10px", borderRadius: 6, marginBottom: 12 }}>
+                ✅ Contraseña actualizada correctamente.
+              </p>
+            )}
+
+            <div style={{ display: "flex", gap: 12, justifyContent: "center", marginTop: 8 }}>
+              <button
+                onClick={() => { setModalPassword(false); setFormPassword({ actual: "", nueva: "", confirmar: "" }); setErrorPassword(null); }}
+                style={btnStyle("rgba(100,100,100,0.4)")}
+              >
+                Cancelar
+              </button>
+              <button onClick={handleCambiarPassword} disabled={enviandoPass}
+                style={{ ...btnStyle("#2563eb"), opacity: enviandoPass ? 0.6 : 1 }}>
+                {enviandoPass ? "Guardando..." : "Guardar"}
+              </button>
             </div>
           </div>
         </div>

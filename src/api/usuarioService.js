@@ -44,3 +44,8 @@ export const actualizarDatosPropios = async (datos) => {
   const response = await api.put("/api/usuarios/me", datos);
   return response.data;
 };
+
+// Cambiar contraseña del usuario autenticado
+export const cambiarPassword = async (datos) => {
+  await api.put("/api/usuarios/me/password", datos);
+};
