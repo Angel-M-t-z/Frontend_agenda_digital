@@ -131,10 +131,10 @@ export default function VistaPublica() {
       }}>
         {/* Botón descargar */}
         <button
-          onClick={() => alert("Descarga de PDF próximamente.")}
-          style={btnStyle("#2563eb", "8px 16px", 13)}
-        >
-          ⬇ Descargar agenda
+           onClick={() => navigate("/login")}
+           style={btnStyle("#2563eb", "8px 18px", 13)}
+         >
+            Iniciar sesión
         </button>
 
         {/* Logo centro */}
@@ -145,12 +145,7 @@ export default function VistaPublica() {
 
         {/* Derecha: iniciar sesión + modo oscuro */}
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <button
-            onClick={() => navigate("/login")}
-            style={btnStyle("#2563eb", "8px 18px", 13)}
-          >
-            Iniciar sesión
-          </button>
+          
           <div style={{ display: "flex", alignItems: "center", gap: 7, color: "#a8ecc4", fontSize: 12 }}>
             <span>Modo oscuro</span>
             <button onClick={() => setDarkMode(d => !d)} style={{

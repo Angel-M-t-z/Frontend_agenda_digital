@@ -152,12 +152,7 @@ export default function DashboardAdmin() {
 
         {/* Derecha: nueva conferencia + modo oscuro */}
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <button
-            onClick={() => navigate("/admin/conferencias/nueva")}
-            style={btnStyle("#2563eb", "7px 14px", 12)}
-          >
-            + Nueva conferencia
-          </button>
+          
           <div style={{ display: "flex", alignItems: "center", gap: 6, color: "#a8ecc4", fontSize: 12 }}>
             <span>Modo oscuro</span>
             <button onClick={() => setDarkMode(d => !d)} style={{
@@ -196,47 +191,80 @@ export default function DashboardAdmin() {
 
         {/* ── SIDEBAR ── */}
         {sidebarOpen && (
-          <div onClick={() => setSidebarOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 149, background: "rgba(0,0,0,0.5)" }} />
+          <div onClick={() => setSidebarOpen(false)} style={{ 
+            position: "fixed", 
+            inset: 0, 
+            zIndex: 149, 
+            background: "rgba(0,0,0,0.5)" 
+          }} />
         )}
         <aside className="sidebar" style={{
-          width: 220, flexShrink: 0,
+          width: 220, 
+          flexShrink: 0,
           background: dm ? "rgba(5,20,10,0.95)" : "rgba(255,255,255,0.13)",
           backdropFilter: "blur(16px)",
           borderRight: "1px solid rgba(255,255,255,0.1)",
-          display: "flex", flexDirection: "column",
-          alignItems: "center", padding: "24px 16px",
-          position: "sticky", top: 61,
-          height: "calc(100vh - 61px)", overflowY: "auto",
+          display: "flex", 
+          flexDirection: "column",
+          alignItems: "center", 
+          padding: "40px 24px 16px",
+          position: "sticky", 
+          top: 100,
+          left: 40,
+          height: "calc(100vh - 160px)", 
+          overflowY: "auto",
+          borderRadius: 24,
+          zIndex: 100,
         }}>
           {/* Avatar */}
           <div style={{
-            width: 70, height: 70, borderRadius: "50%",
-            background: "#2563eb", border: "3px solid #3ecf76",
-            display: "flex", alignItems: "center", justifyContent: "center",
-            marginBottom: 10, overflow: "hidden",
+            width: 100, 
+            height: 100, 
+            borderRadius: "50%",
+            background: "#2563eb", 
+            border: "3px solid #3ecf76",
+            display: "flex", 
+            alignItems: "center", 
+            justifyContent: "center",
+            marginBottom: 20, 
+            overflow: "hidden",
           }}>
-            <svg width="38" height="38" viewBox="0 0 24 24" fill="#fff">
+            <svg width="50" height="50" viewBox="0 0 24 24" fill="#fff">
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
               <circle cx="12" cy="7" r="4"/>
             </svg>
           </div>
 
-          <p style={{ fontWeight: 600, fontSize: 14, color: "#fff", marginBottom: 2, textAlign: "center" }}>
+          <p style={{ 
+            fontWeight: 600, fontSize: 14, color: "#fff", marginBottom: 2, textAlign: "center" }}>
             {usuario?.nombre || "Administrador"}
           </p>
-          <p style={{ fontSize: 11, color: "rgba(255,255,255,0.6)", marginBottom: 2, textAlign: "center" }}>
+          <p style={{ fontSize: 12, color: "rgba(255,255,255,0.6)", marginBottom: 2, textAlign: "center" }}>
             {usuario?.correo || ""}
           </p>
           <span style={{
-            fontSize: 10, color: "#3ecf76", fontWeight: 700,
-            background: "rgba(62,207,118,0.15)", padding: "2px 10px",
-            borderRadius: 20, marginBottom: 20,
+            fontSize: 12, 
+            color: "#3ecf76", 
+            fontWeight: 700,
+            background: "rgba(62,207,118,0.15)", 
+            padding: "4px 12px",
+            borderRadius: 20, 
+            marginBottom: "auto",
           }}>
             {usuario?.rol || "ADMIN"}
           </span>
 
           {/* Opciones del sidebar */}
-          <div style={{ width: "100%", borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: 14, display: "flex", flexDirection: "column", gap: 2 }}>
+          <div style={{ 
+            width: "100%", 
+            borderTop: "1px solid rgba(255,255,255,0.1)", 
+            paddingTop: 14, 
+            display: "flex", 
+            flexDirection: "column", 
+            gap: 4,
+            marginBottom: 20, 
+            alignItems: "center",
+          }}>
             <p style={{ fontSize: 10, color: "rgba(255,255,255,0.4)", fontWeight: 600, marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.1em" }}>
               Gestión de perfiles
             </p>
@@ -252,7 +280,7 @@ export default function DashboardAdmin() {
 
           <button
             onClick={() => { logout(); navigate("/"); }}
-            style={{ ...btnStyle("#2563eb", "9px 16px", 13), marginTop: "auto", width: "100%", marginTop: 28 }}
+            style={{ ...btnStyle("#2563eb", "9px 16px", 13), width: "100%", borderRadius: 12, marginBottom: 30, }}
           >
             Cerrar sesión
           </button>
@@ -270,10 +298,11 @@ export default function DashboardAdmin() {
             marginBottom: 20,
             display: "flex", flexWrap: "wrap",
             alignItems: "center", gap: 16,
+            justifyContent: "space-between",
           }}>
-            <span style={{ fontWeight: 600, fontSize: 14, color: "#fff" }}>Agenda:</span>
             <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-              <span style={{ fontSize: 13, color: "rgba(255,255,255,0.75)" }}>Fechas:</span>
+              <span style={{ fontWeight: 600, fontSize: 14, color: "#fff" }}>Agenda: </span>
+              <span style={{ fontSize: 13, color: "rgba(255,255,255,0.75)" }}>Fechas: </span>
               {cargando && dias.length === 0 ? (
                 <span style={{ color: "rgba(255,255,255,0.5)", fontSize: 13 }}>Cargando...</span>
               ) : dias.length === 0 ? (
@@ -297,6 +326,12 @@ export default function DashboardAdmin() {
                 })
               )}
             </div>
+              <button
+                onClick={() => navigate("/admin/conferencias/nueva")}
+                style={btnStyle("#2563eb", "7px 14px", 12)}
+              >
+                + Nueva conferencia
+              </button>
           </section>
 
           {/* Conferencias */}

@@ -12,8 +12,8 @@ import EditarConferencia from "./pages/admin/EditarConferencia";
 import CrearUsuario from "./pages/admin/CrearUsuario";
 import ListaUsuarios from "./pages/admin/ListaUsuarios";
 import EditarUsuario from "./pages/admin/EditarUsuario";
+import GestionSemanas from "./pages/admin/GestionSemanas";
 
-// import GestionSemanas     from "./pages/admin/GestionSemanas";
 // import DashboardEstudiante from "./pages/estudiante/DashboardEstudiante";
 // import AgendaEstudiante   from "./pages/estudiante/AgendaEstudiante";
 
@@ -77,7 +77,7 @@ export default function App() {
 
           <Route path="/admin/semanas" element={
             <RutaProtegida rolRequerido="ADMIN">
-              <Construccion nombre="Gestión de Semanas" />
+              <GestionSemanas />
             </RutaProtegida>
           }/>
 

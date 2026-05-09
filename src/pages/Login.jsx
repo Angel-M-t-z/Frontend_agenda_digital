@@ -51,35 +51,57 @@ export default function Login() {
         transition: "background 0.3s",
       }} />
 
-      {/* ── TOPBAR ── */}
+      {/* ── TOPBAR ACTUALIZADO ── */}
       <header style={{
+        position: "relative", // Importante para el logo absoluto
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        padding: "10px 20px",
+        padding: "12px 28px",
         background: "transparent",
         zIndex: 10,
       }}>
-        {/* Logo UMB */}
-        <img
-          src={LOGO_UMB}
-          alt="UMB"
-          style={{ height: 52 }}
-          onError={e => {
-            e.target.style.display = "none";
-            e.target.nextSibling.style.display = "flex";
+        {/* Izquierda: Enlace de Inicio */}
+        <a 
+          onClick={() => navigate("/")} 
+          style={{ 
+            color: "#fff", 
+            textDecoration: "none", 
+            fontSize: 14, 
+            fontWeight: 600, 
+            cursor: "pointer",
+            textShadow: "0 1px 4px rgba(0,0,0,0.5)"
           }}
-        />
-        {/* Fallback si no carga el logo */}
-        <div style={{
-          display: "none",
-          background: "#3ecf76", color: "#fff",
-          fontWeight: 700, fontSize: 16,
-          padding: "4px 12px", borderRadius: 6,
-          letterSpacing: 1,
-        }}>UMB</div>
+        >
+          Inicio
+        </a>
 
-        {/* Modo oscuro */}
+        {/* Centro: Logo UMB (Posicionamiento Absoluto) */}
+        <div style={{ 
+          position: "absolute", 
+          left: "50%", 
+          transform: "translateX(-50%)",
+          pointerEvents: "none" // Evita que el contenedor bloquee clics
+        }}>
+          <img
+            src={LOGO_UMB}
+            alt="UMB"
+            style={{ height: 48, pointerEvents: "auto" }}
+            onError={e => {
+              e.target.style.display = "none";
+              e.target.nextSibling.style.display = "flex";
+            }}
+          />
+          <div style={{
+            display: "none",
+            background: "#3ecf76", color: "#fff",
+            fontWeight: 700, fontSize: 16,
+            padding: "4px 12px", borderRadius: 6,
+            letterSpacing: 1,
+          }}>UMB</div>
+        </div>
+
+        {/* Derecha: Modo oscuro */}
         <div style={{ display: "flex", alignItems: "center", gap: 8, color: "#fff", fontSize: 13 }}>
           <span style={{ textShadow: "0 1px 4px rgba(0,0,0,0.5)" }}>Modo oscuro</span>
           <button

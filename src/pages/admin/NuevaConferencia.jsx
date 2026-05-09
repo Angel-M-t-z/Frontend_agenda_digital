@@ -51,6 +51,7 @@ export default function NuevaConferencia() {
   const [darkMode, setDarkMode]       = useState(false);
   const [enviando, setEnviando]       = useState(false);
   const [errorMsg, setErrorMsg]       = useState(null);
+  const [confirmarCancelar, setConfirmarCancelar] = useState(false);
 
   useEffect(() => {
     getSemanaActiva()
@@ -353,10 +354,48 @@ export default function NuevaConferencia() {
               style={{ ...btnStyle("#2563eb"), opacity: (enviando || !semana) ? 0.6 : 1 }}>
               {subiendoImg ? "Subiendo imágenes..." : enviando ? "Creando..." : "Crear"}
             </button>
-            <button onClick={handleCancelar} style={btnStyle("#64748b")}>Cancelar</button>
+            <button onClick={() => setConfirmarCancelar(true)} style={btnStyle("#64748b")}>Cancelar</button>
           </div>
         </div>
       </div>
+
+      {/* ── MODAL CONFIRMAR CANCELAR ── */}
+      {confirmarCancelar && (
+        <div style={{
+          position: "fixed", inset: 0, zIndex: 500,
+          background: "rgba(0,0,0,0.6)",
+          display: "flex", alignItems: "center", justifyContent: "center", padding: 16,
+        }}>
+          <div style={{
+            background: dm ? "#0f2a1a" : "#fff",
+            borderRadius: 16, padding: "28px 32px",
+            maxWidth: 380, width: "100%",
+            boxShadow: "0 8px 40px rgba(0,0,0,0.3)",
+            textAlign: "center",
+          }}>
+            <p style={{ fontSize: 18, fontWeight: 600, color: dm ? "#e8f5ee" : "#0f1c14", marginBottom: 8 }}>
+              ¿Cancelar registro?
+            </p>
+            <p style={{ fontSize: 14, color: dm ? "#8abda0" : "#4b6b56", marginBottom: 24 }}>
+              Se perderán todos los datos ingresados.
+            </p>
+            <div style={{ display: "flex", gap: 12, justifyContent: "center" }}>
+              <button
+                onClick={() => setConfirmarCancelar(false)}
+                style={btnStyle("#64748b")}
+              >
+                Seguir editando
+              </button>
+              <button
+                onClick={handleCancelar}
+                style={btnStyle("#ef4444")}
+              >
+                Sí, cancelar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <footer style={{ textAlign: "center", fontSize: 12, color: theme.muted, padding: "10px", borderTop: "1px solid rgba(255,255,255,0.1)" }}>
         Todos los derechos reservados 2026.

@@ -315,14 +315,15 @@ function FilaUsuario({ numero, usuario: u, modo, filtroRol, theme, onClick }) {
 
       {/* Botón de acción */}
       <button style={{
-        padding: "5px 16px", borderRadius: 8,
-        background: modo === "editar" ? "#2563eb" : "#ef4444",
-        color: "#fff", border: "none", fontSize: 12,
-        fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap",
-        fontFamily: "inherit",
+        fontSize: 11, fontWeight: 700, padding: "3px 10px", borderRadius: 20,
+        background: modo === "editar" ? "rgba(0, 0, 255, 0.35)" : "rgba(255, 0, 0, 0.35)",
+        color: modo === "editar" ? "#00f" : "#f00", 
+        border: `1px solid ${modo === "editar" ? "rgb(0, 0, 255)" : "rgb(255, 0, 0)"}`,
+        textAlign: "center", whiteSpace: "nowrap",
+        width: 100,
       }}>
-        {modo === "editar" ? "✏️ Editar" : "🗑️ Eliminar"}
-      </button>
+        {modo === "editar" ? "Editar" : "Eliminar"}
+      </button>      
     </div>
   );
 }

@@ -71,3 +71,9 @@ export const actualizarConferencia = async (id, datos) => {
 export const eliminarConferencia = async (id) => {
   await api.delete(`/api/conferencias/${id}`);
 };
+
+// Actualizar semana académica
+export const actualizarSemana = async (id, datos) => {
+  const response = await api.put(`/api/semanas/${id}`, datos);
+  return response.data;
+};
