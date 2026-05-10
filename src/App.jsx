@@ -13,8 +13,8 @@ import CrearUsuario from "./pages/admin/CrearUsuario";
 import ListaUsuarios from "./pages/admin/ListaUsuarios";
 import EditarUsuario from "./pages/admin/EditarUsuario";
 import GestionSemanas from "./pages/admin/GestionSemanas";
+import DashboardEstudiante from "./pages/estudiante/DashboardEstudiante";
 
-// import DashboardEstudiante from "./pages/estudiante/DashboardEstudiante";
 // import AgendaEstudiante   from "./pages/estudiante/AgendaEstudiante";
 
 // Placeholders temporales mientras se construyen las páginas
@@ -84,7 +84,7 @@ export default function App() {
           {/* ── Estudiante ────────────────────────────────────────────────── */}
           <Route path="/estudiante/conferencias" element={
             <RutaProtegida rolRequerido="ESTUDIANTE">
-              <Construccion nombre="Dashboard Estudiante" />
+              <DashboardEstudiante />
             </RutaProtegida>
           }/>
           <Route path="/estudiante/agenda" element={

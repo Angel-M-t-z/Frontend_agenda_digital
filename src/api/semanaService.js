@@ -77,3 +77,13 @@ export const actualizarSemana = async (id, datos) => {
   const response = await api.put(`/api/semanas/${id}`, datos);
   return response.data;
 };
+
+// Obtener conferencias con estado de inscripción (estudiante autenticado)
+export const getConferenciasEstudiante = async (semanaId, filtros = {}) => {
+  const params = {};
+  if (filtros.dia)      params.dia = filtros.dia;
+  if (filtros.carrera)  params.carrera = filtros.carrera;
+  if (filtros.busqueda) params.busqueda = filtros.busqueda;
+  const response = await api.get(`/api/semanas/${semanaId}/conferencias/mis`, { params });
+  return response.data;
+};

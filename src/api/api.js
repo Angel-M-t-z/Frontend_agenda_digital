@@ -16,10 +16,13 @@ api.interceptors.request.use((config) => {
 });
 
 // Si el token expira o es inválido, cierra sesión automáticamente
+// ✅ Excluir la ruta de login para no redirigir cuando las credenciales son incorrectas
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
+    const esRutaLogin = error.config?.url?.includes("/api/auth/login");
+
+    if (error.response?.status === 401 && !esRutaLogin) {
       localStorage.removeItem("token");
       localStorage.removeItem("usuario");
       window.location.href = "/login";
