@@ -187,7 +187,7 @@ export default function Login() {
 
             {/* Correo o matrícula */}
             <div>
-              <label style={labelStyle(dm)}>Correo o matrícula:</label>
+              <label style={labelStyle(dm)}>Identificador:</label>
               <input
                 type="text"
                 value={identificador}
@@ -249,12 +249,15 @@ export default function Login() {
             </button>
 
             {/* Olvidé mi contraseña */}
-            <a href="#" style={{
+            <a 
+             onClick={() => navigate("/recuperar-password")}
+             style={{
               textAlign: "center",
               fontSize: 12,
               color: "#2563eb",
               textDecoration: "none",
               marginTop: 2,
+              cursor: "pointer",
             }}>
               Olvidé mi contraseña
             </a>

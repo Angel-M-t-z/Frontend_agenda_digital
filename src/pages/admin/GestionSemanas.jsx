@@ -4,6 +4,7 @@ import {
   getSemanas, crearSemana, activarSemana,
   desactivarSemana, eliminarSemana, actualizarSemana
 } from "../../api/semanaService";
+import { subirImagen } from "../../api/uploadService";
 
 // ── Agregar actualizarSemana al import cuando lo tengas en semanaService.js ──
 // import { ..., actualizarSemana } from "../../api/semanaService";
@@ -102,7 +103,36 @@ export default function GestionSemanas() {
   const [editEnviando, setEditEnviando]       = useState(false);
   const [editError, setEditError]             = useState(null);
 
+  const [editLogoEstadoFile, setEditLogoEstadoFile]     = useState(null);
+  const [editLogoJornadaFile, setEditLogoJornadaFile]   = useState(null);
+  const [editLogoUesFile, setEditLogoUesFile]           = useState(null);
+  const [editFrasePie, setEditFrasePie]                 = useState("");
+
+  const [editLogoEstadoPreview, setEditLogoEstadoPreview]   = useState(null);
+  const [editLogoJornadaPreview, setEditLogoJornadaPreview] = useState(null);
+  const [editLogoUesPreview, setEditLogoUesPreview]         = useState(null);
+
+  // Logos y frase para el formulario crear
+  const [logoEstadoFile, setLogoEstadoFile] = useState(null);
+  const [logoJornadaFile, setLogoJornadaFile] = useState(null);
+  const [logoUesFile, setLogoUesFile] = useState(null);
+  const [frasePie, setFrasePie] = useState("");
+
+  // Previews
+  const [logoEstadoPreview, setLogoEstadoPreview] = useState(null);
+  const [logoJornadaPreview, setLogoJornadaPreview] = useState(null);
+  const [logoUesPreview, setLogoUesPreview] = useState(null);
+
   const dm = darkMode;
+
+
+  const handleLogoFile = (setter, previewSetter) => (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setter(file);
+      previewSetter(URL.createObjectURL(file));
+    }
+  };
 
   useEffect(() => { cargarSemanas(); }, []);
 
@@ -147,14 +177,29 @@ export default function GestionSemanas() {
     setErrorMsg(null);
     setEnviando(true);
     try {
+      // Subir logos si se seleccionaron
+      const [urlEstado, urlJornada, urlUes] = await Promise.all([
+        logoEstadoFile  ? subirImagen(logoEstadoFile,  "logos") : Promise.resolve(null),
+        logoJornadaFile ? subirImagen(logoJornadaFile, "logos") : Promise.resolve(null),
+        logoUesFile     ? subirImagen(logoUesFile,     "logos") : Promise.resolve(null),
+      ]);
+
       await crearSemana({
-        numero:      numEdicion,
-        anio:        parseInt(anio),
+        numero:         numEdicion,
+        anio:           parseInt(anio),
         fechaInicio,
         fechaFin,
+        logoEstadoUrl:  urlEstado,
+        logoJornadaUrl: urlJornada,
+        logoUesUrl:     urlUes,
+        frasePie:       frasePie || null,
       });
+
       setExito(`Semana académica ${numEdicion}ª creada exitosamente.`);
       setAnio(""); setSemanaSelec("");
+      setLogoEstadoFile(null); setLogoJornadaFile(null); setLogoUesFile(null);
+      setLogoEstadoPreview(null); setLogoJornadaPreview(null); setLogoUesPreview(null);
+      setFrasePie("");
       await cargarSemanas();
       setTimeout(() => setExito(null), 3000);
     } catch (err) {
@@ -183,7 +228,18 @@ export default function GestionSemanas() {
     setEditando(semana);
     setEditAnio(String(semana.anio));
     setEditError(null);
-    // Preseleccionar la semana actual
+    setEditFrasePie(semana.frasePie || "");
+
+    // Precargar previews con las URLs actuales
+    setEditLogoEstadoPreview(semana.logoEstadoUrl || null);
+    setEditLogoJornadaPreview(semana.logoJornadaUrl || null);
+    setEditLogoUesPreview(semana.logoUesUrl || null);
+
+    // Limpiar archivos nuevos
+    setEditLogoEstadoFile(null);
+    setEditLogoJornadaFile(null);
+    setEditLogoUesFile(null);
+
     const ops = semanasOctubreDiciembre(semana.anio);
     setEditOpciones(ops);
     const opActual = ops.find(o => o.inicio === semana.fechaInicio);
@@ -200,11 +256,22 @@ export default function GestionSemanas() {
     setEditError(null);
     setEditEnviando(true);
     try {
+      // Solo sube si hay archivo nuevo, si no conserva la URL original
+      const [urlEstado, urlJornada, urlUes] = await Promise.all([
+        editLogoEstadoFile  ? subirImagen(editLogoEstadoFile,  "logos") : Promise.resolve(editando.logoEstadoUrl  || null),
+        editLogoJornadaFile ? subirImagen(editLogoJornadaFile, "logos") : Promise.resolve(editando.logoJornadaUrl || null),
+        editLogoUesFile     ? subirImagen(editLogoUesFile,     "logos") : Promise.resolve(editando.logoUesUrl     || null),
+      ]);
+
       await actualizarSemana(editando.id, {
-        numero:      numEdicion,
-        anio:        parseInt(editAnio),
+        numero:         numEdicion,
+        anio:           parseInt(editAnio),
         fechaInicio,
         fechaFin,
+        logoEstadoUrl:  urlEstado,
+        logoJornadaUrl: urlJornada,
+        logoUesUrl:     urlUes,
+        frasePie:       editFrasePie || null,
       });
 
       await cargarSemanas();
@@ -312,6 +379,50 @@ export default function GestionSemanas() {
                 </div>
               );
             })()}
+
+            {/* Logos */}
+            <p style={{ fontSize: 12, color: theme.muted, fontWeight: 600, marginBottom: 8, marginTop: 4 }}>
+              Logos del encabezado:
+            </p>
+            <div style={{ display: "flex", gap: 16, marginBottom: 14, flexWrap: "wrap" }}>
+              {[
+                { label: "Logo Estado",   file: logoEstadoFile,   preview: logoEstadoPreview,
+                  onChange: handleLogoFile(setLogoEstadoFile, setLogoEstadoPreview) },
+                { label: "Logo Jornada",  file: logoJornadaFile,  preview: logoJornadaPreview,
+                  onChange: handleLogoFile(setLogoJornadaFile, setLogoJornadaPreview) },
+                { label: "Logo UES",      file: logoUesFile,      preview: logoUesPreview,
+                  onChange: handleLogoFile(setLogoUesFile, setLogoUesPreview) },
+              ].map(({ label, preview, onChange }) => (
+                <div key={label} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
+                  <span style={{ fontSize: 10, color: theme.muted, fontWeight: 600 }}>{label}</span>
+                  <label style={{
+                    width: 52, height: 52, borderRadius: 8,
+                    background: preview ? "transparent" : "rgba(37,99,235,0.3)",
+                    border: `2px dashed ${preview ? "#3ecf76" : theme.inputBorder}`,
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    cursor: "pointer", overflow: "hidden", position: "relative",
+                  }}>
+                    {preview
+                      ? <img src={preview} alt={label} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+                      : <span style={{ fontSize: 20, color: theme.muted }}>+</span>
+                    }
+                    <input type="file" accept="image/*" onChange={onChange}
+                      style={{ position: "absolute", inset: 0, opacity: 0, cursor: "pointer" }} />
+                  </label>
+                </div>
+              ))}
+            </div>
+
+            {/* Frase pie */}
+            <Campo label="Frase del pie de página:" theme={theme}>
+              <input
+                style={inputSt(theme)}
+                type="text"
+                value={frasePie}
+                onChange={e => setFrasePie(e.target.value)}
+                placeholder="Ej: Cultura que inspira, conocimiento que transforma"
+              />
+            </Campo>
 
             {errorMsg && <p style={{ color: "#ef4444", fontSize: 12, background: "rgba(254,226,226,0.9)", padding: "7px 10px", borderRadius: 6, marginBottom: 12 }}>{errorMsg}</p>}
             {exito    && <p style={{ color: "#1a9e52",  fontSize: 12, background: "rgba(62,207,118,0.15)", padding: "7px 10px", borderRadius: 6, marginBottom: 12 }}>✅ {exito}</p>}
@@ -424,6 +535,50 @@ export default function GestionSemanas() {
                   </option>
                 ))}
               </select>
+            </Campo>
+
+            {/* Logos */}
+            <p style={{ fontSize: 12, color: dm ? "#8abda0" : "#2d4a36", fontWeight: 600, marginBottom: 8, marginTop: 4 }}>
+              Logos del encabezado:
+            </p>
+            <div style={{ display: "flex", gap: 16, marginBottom: 14, justifyContent: "center", flexWrap: "wrap" }}>
+              {[
+                { label: "Logo Estado",  preview: editLogoEstadoPreview,
+                  onChange: handleLogoFile(setEditLogoEstadoFile, setEditLogoEstadoPreview) },
+                { label: "Logo Jornada", preview: editLogoJornadaPreview,
+                  onChange: handleLogoFile(setEditLogoJornadaFile, setEditLogoJornadaPreview) },
+                { label: "Logo UES",     preview: editLogoUesPreview,
+                  onChange: handleLogoFile(setEditLogoUesFile, setEditLogoUesPreview) },
+              ].map(({ label, preview, onChange }) => (
+                <div key={label} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
+                  <span style={{ fontSize: 10, color: dm ? "#8abda0" : "#2d4a36", fontWeight: 600 }}>{label}</span>
+                  <label style={{
+                    width: 60, height: 60, borderRadius: 8,
+                    background: preview ? "transparent" : "rgba(37,99,235,0.15)",
+                    border: `2px dashed ${preview ? "#3ecf76" : "#a8d5b5"}`,
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    cursor: "pointer", overflow: "hidden", position: "relative",
+                  }}>
+                    {preview
+                      ? <img src={preview} alt={label} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+                      : <span style={{ fontSize: 22, color: "#94a3b8" }}>+</span>
+                    }
+                    <input type="file" accept="image/*" onChange={onChange}
+                      style={{ position: "absolute", inset: 0, opacity: 0, cursor: "pointer" }} />
+                  </label>
+                </div>
+              ))}
+            </div>
+
+            {/* Frase pie */}
+            <Campo label="Frase del pie:" theme={theme}>
+              <input
+                style={inputSt(theme)}
+                type="text"
+                value={editFrasePie}
+                onChange={e => setEditFrasePie(e.target.value)}
+                placeholder="Ej: Cultura que inspira, conocimiento que transforma"
+              />
             </Campo>
 
             {editError && <p style={{ color: "#ef4444", fontSize: 12, background: "rgba(254,226,226,0.9)", padding: "7px 10px", borderRadius: 6, marginBottom: 12 }}>{editError}</p>}

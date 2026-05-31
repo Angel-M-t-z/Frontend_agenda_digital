@@ -2,6 +2,8 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import RutaProtegida from "./components/RutaProtegida";
+import RecuperarPassword from "./pages/RecuperarPassword";
+import ResetPassword     from "./pages/ResetPassword";
 
 // Importaciones de páginas — se irán descomentando conforme se construyan
 import Login from "./pages/Login";
@@ -42,6 +44,8 @@ export default function App() {
           <Route path="/"      element={<Navigate to="/inicio" replace />} />
           <Route path="/inicio" element={<VistaPublica />} />
           <Route path="/login"  element={<Login />} />
+          <Route path="/recuperar-password" element={<RecuperarPassword />} />
+          <Route path="/reset-password"     element={<ResetPassword />} />
 
           {/* ── Admin ─────────────────────────────────────────────────────── */}
           <Route path="/admin/conferencias" element={

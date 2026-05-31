@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
-import { getSemanaActiva, getConferencias, eliminarConferencia } from "../../api/semanaService";
+import { getSemanaActiva, getConferencias, eliminarConferencia, descargarAgendaPdf } from "../../api/semanaService";
 import { cambiarPassword } from "../../api/usuarioService"
 
 const FONDO    = "/img/fondo_claro.jpg";
@@ -168,14 +168,22 @@ export default function DashboardAdmin() {
           style={{ background: "none", border: "none", cursor: "pointer", color: "#fff", fontSize: 22, display: "none", padding: 4 }}
           aria-label="Menú"
         >☰</button>
-
-        {/* Botón descargar */}
+        
         <button
-          onClick={() => alert("Descarga de PDF próximamente.")}
+          onClick={async () => {
+            if (semana) {
+              try {
+                await descargarAgendaPdf(semana.id);
+              } catch {
+                alert("Error al generar el PDF.");
+              }
+            }
+          }}
           style={btnStyle("#2563eb", "7px 14px", 12)}
         >
           ⬇ Descargar agenda
         </button>
+
 
         {/* Logo centro */}
         <div style={{ position: "absolute", left: "50%", transform: "translateX(-50%)" }}>

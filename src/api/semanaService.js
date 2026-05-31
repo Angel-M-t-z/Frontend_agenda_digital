@@ -1,5 +1,6 @@
 // src/api/semanaService.js
 import api from "./api";
+import { subirImagen } from "./uploadService";
 
 // Obtener la semana académica activa (público)
 export const getSemanaActiva = async () => {
@@ -86,4 +87,20 @@ export const getConferenciasEstudiante = async (semanaId, filtros = {}) => {
   if (filtros.busqueda) params.busqueda = filtros.busqueda;
   const response = await api.get(`/api/semanas/${semanaId}/conferencias/mis`, { params });
   return response.data;
+};
+
+// Descargar agenda en PDF
+export const descargarAgendaPdf = async (semanaId) => {
+  const response = await api.get(`/api/pdf/agenda/${semanaId}`, {
+    responseType: "blob", // importante para archivos binarios
+  });
+  // Crear enlace de descarga automática
+  const url  = window.URL.createObjectURL(new Blob([response.data]));
+  const link = document.createElement("a");
+  link.href  = url;
+  link.setAttribute("download", `agenda-semana-academica.pdf`);
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.URL.revokeObjectURL(url);
 };
