@@ -126,7 +126,7 @@ export default function DashboardAdmin() {
         setModalPassword(false);
         setFormPassword({ actual: "", nueva: "", confirmar: "" });
         setExitoPassword(false);
-      }, 2000);
+      }, 1000);
     } catch (err) {
       setErrorPassword(err.response?.data?.mensaje || "Error al cambiar la contraseña.");
     } finally {

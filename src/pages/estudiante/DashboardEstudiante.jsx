@@ -185,7 +185,7 @@ export default function DashboardEstudiante() {
         setModalPassword(false);
         setFormPassword({ actual: "", nueva: "", confirmar: "" });
         setExitoPassword(false);
-      }, 2000);
+      }, 1000);
     } catch (err) {
       setErrorPassword(err.response?.data?.mensaje || "Error al cambiar la contraseña.");
     } finally {
@@ -291,7 +291,7 @@ export default function DashboardEstudiante() {
             </svg>
           </div>
 
-          <p style={{ fontWeight: 600, fontSize: 14, color: "#fff", marginBottom: 2, textAlign: "center" }}>
+          <p style={{ fontWeight: 600, fontSize: 14, color: "#fff", marginBottom: 10, textAlign: "center" }}>
             {usuario?.nombre || "Estudiante"}
           </p>
           <p style={{ fontSize: 12, color: "rgba(255,255,255,0.6)", marginBottom: 2, textAlign: "center" }}>
@@ -303,7 +303,7 @@ export default function DashboardEstudiante() {
             </p>
           )}
           {usuario?.matricula && (
-            <p style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", marginBottom: 4 }}>
+            <p style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", marginBottom: 24, }}>
               {usuario.matricula}
             </p>
           )}
@@ -311,7 +311,7 @@ export default function DashboardEstudiante() {
           <span style={{
             fontSize: 12, color: "#3ecf76", fontWeight: 700,
             background: "rgba(62,207,118,0.15)", padding: "4px 12px",
-            borderRadius: 20, marginBottom: 16,
+            borderRadius: 20,
           }}>
             {usuario?.rol || "ESTUDIANTE"}
           </span>
@@ -319,14 +319,14 @@ export default function DashboardEstudiante() {
           <button
             onClick={() => { setModalPassword(true); setErrorPassword(null); setExitoPassword(false); }}
             style={{
-              fontSize: 12, fontWeight: 600,
-              background: "rgba(37,99,235,0.3)",
-              border: "none", color: "#93c5fd", borderRadius: 20,
+              marginTop: 12, fontSize: 12, fontWeight: 600,
+              background: "rgba(37,99,235,0.3)",              
+              color: "#0ff", borderRadius: 20,
               padding: "5px 14px", cursor: "pointer",
-              fontFamily: "inherit", marginBottom: 8,
+              fontFamily: "inherit",              
             }}
           >
-            🔑 Cambiar contraseña
+            Cambiar contraseña
           </button>
 
           <div style={{ flex: 1 }} />
@@ -423,7 +423,7 @@ export default function DashboardEstudiante() {
                 whiteSpace: "nowrap",
               }}
             >
-              {soloAgenda ? "✓ Mi agenda" : "📋 Mi agenda"}
+              {soloAgenda ? "✓ Mi agenda" : "Mi agenda"}
             </button>
           </section>
 

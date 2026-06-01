@@ -1,10 +1,22 @@
 // src/context/AuthContext.jsx
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 import { login as loginService } from "../api/authService";
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
+
+  const [darkMode, setDarkMode] = useState(() => {
+    return localStorage.getItem("darkMode") === "true";
+  });
+
+  const toggleDarkMode = () => {
+    setDarkMode(prev => {
+      localStorage.setItem("darkMode", String(!prev));
+      return !prev;
+    });
+  };
+
   // Al recargar la página, recupera la sesión del localStorage
   const [usuario, setUsuario] = useState(() => {
     const guardado = localStorage.getItem("usuario");
@@ -66,6 +78,8 @@ export function AuthProvider({ children }) {
       esAdmin,
       esEstudiante,
       estaAutenticado,
+      darkMode,
+      toggleDarkMode,
     }}>
       {children}
     </AuthContext.Provider>

@@ -262,7 +262,7 @@ export default function ResetPassword() {
                         padding: 0,
                       }}
                     >
-                      {verPassword ? "🙈" : "👁️"}
+                      {verPassword ? "Ocultar" : "Mostrar"}
                     </button>
                   </div>
                 </div>
@@ -297,7 +297,7 @@ export default function ResetPassword() {
                         padding: 0,
                       }}
                     >
-                      {verConfirmar ? "🙈" : "👁️"}
+                      {verConfirmar ? "Ocultar" : "Mostrar"}
                     </button>
                   </div>
                   {/* Indicador de coincidencia en tiempo real */}

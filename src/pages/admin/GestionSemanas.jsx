@@ -347,7 +347,7 @@ export default function GestionSemanas() {
             {anio && (
               <div style={{ background: dm ? "rgba(62,207,118,0.08)" : "rgba(62,207,118,0.12)", border: "1px solid rgba(62,207,118,0.3)", borderRadius: 8, padding: "10px 14px", marginBottom: 14 }}>
                 <p style={{ fontSize: 12, color: theme.muted, marginBottom: 2 }}>Número de edición</p>
-                <p style={{ fontSize: 20, fontWeight: 700, color: "#1a9e52" }}>
+                <p style={{ fontSize: 12, fontWeight: 700, color: "#1a9e52" }}>
                   {numeroEdicion(parseInt(anio))}ª Semana Académica
                 </p>
               </div>
@@ -373,7 +373,7 @@ export default function GestionSemanas() {
               const [ini, fin] = semanaSelec.split("|");
               return (
                 <div style={{ background: dm ? "rgba(62,207,118,0.1)" : "rgba(62,207,118,0.15)", border: "1px solid rgba(62,207,118,0.4)", borderRadius: 10, padding: "12px 14px", marginBottom: 14 }}>
-                  <p style={{ fontSize: 12, fontWeight: 700, color: "#1a9e52", marginBottom: 6 }}>📅 Fechas seleccionadas</p>
+                  <p style={{ fontSize: 12, fontWeight: 700, color: "#1a9e52", marginBottom: 6 }}>Fechas seleccionadas</p>
                   <p style={{ fontSize: 13, color: theme.text }}><strong>Inicio:</strong> {formatearFecha(ini)}</p>
                   <p style={{ fontSize: 13, color: theme.text, marginTop: 4 }}><strong>Fin:</strong> {formatearFecha(fin)}</p>
                 </div>
@@ -433,7 +433,7 @@ export default function GestionSemanas() {
                 {enviando ? "Creando..." : "Crear"}
               </button>
               <button onClick={() => navigate("/admin/conferencias")} style={btnSt("#64748b")}>
-                Cancelar
+                Volver
               </button>
             </div>
           </div>
@@ -443,7 +443,7 @@ export default function GestionSemanas() {
         <div style={{ flex: 1 }}>
           <div style={{ background: theme.panelBg, backdropFilter: "blur(14px)", borderRadius: 16, padding: 24, border: `1px solid ${theme.border}`, boxShadow: "0 4px 24px rgba(0,0,0,0.15)" }}>
             <h3 style={{ fontSize: 15, fontWeight: 700, color: theme.text, marginBottom: 20 }}>
-              📋 Historial de semanas académicas
+              Historial de semanas académicas
             </h3>
             {cargando ? (
               <p style={{ color: theme.muted, textAlign: "center", padding: 32 }}>Cargando...</p>
