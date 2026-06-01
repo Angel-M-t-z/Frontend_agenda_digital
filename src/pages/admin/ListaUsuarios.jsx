@@ -122,7 +122,7 @@ export default function ListaUsuarios() {
       <div style={{ position: "fixed", inset: 0, zIndex: -1, background: dm ? "rgba(0,0,0,0.62)" : "rgba(0,0,0,0.22)", transition: "background 0.3s" }} />
 
       {/* TOPBAR */}
-      <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 24px", zIndex: 10 }}>
+      <header className="simple-topbar" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 24px", zIndex: 10 }}>
         <img src={LOGO_UMB} alt="UMB" style={{ height: 48 }}
           onError={e => { e.target.style.display = "none"; e.target.nextSibling.style.display = "flex"; }} />
         <div style={{ display: "none", background: "#3ecf76", color: "#fff", fontWeight: 700, fontSize: 15, padding: "4px 12px", borderRadius: 6 }}>UMB</div>
@@ -255,6 +255,7 @@ function FilaUsuario({ numero, usuario: u, modo, filtroRol, theme, onClick }) {
       onClick={onClick}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
+      className="usuario-fila"
       style={{
         display: "grid",
         // Nº | Nombre+correo | Identificador | Rol | Carrera/— | Botón
@@ -270,7 +271,7 @@ function FilaUsuario({ numero, usuario: u, modo, filtroRol, theme, onClick }) {
       }}
     >
       {/* Número de fila */}
-      <span style={{ fontSize: 12, fontWeight: 700, color: theme.muted, textAlign: "center" }}>
+      <span className="col-num" style={{ fontSize: 12, fontWeight: 700, color: theme.muted, textAlign: "center" }}>
         {numero}
       </span>
 
@@ -281,7 +282,7 @@ function FilaUsuario({ numero, usuario: u, modo, filtroRol, theme, onClick }) {
       </div>
 
       {/* Matrícula o número de empleado */}
-      <div>
+      <div className="col-identificador">
         {u.matricula && (
           <p style={{ fontSize: 12, color: theme.muted }}>
             <span style={{ fontWeight: 600 }}>Matrícula:</span> {u.matricula}
@@ -295,7 +296,7 @@ function FilaUsuario({ numero, usuario: u, modo, filtroRol, theme, onClick }) {
       </div>
 
       {/* Rol badge */}
-      <span style={{
+      <span className="col-rol" style={{
         fontSize: 11, fontWeight: 700, padding: "3px 10px", borderRadius: 20,
         background: u.rol === "ADMIN" ? "rgba(37,99,235,0.18)" : "rgba(62,207,118,0.18)",
         color: u.rol === "ADMIN" ? "#2563eb" : "#1a9e52",
@@ -306,7 +307,7 @@ function FilaUsuario({ numero, usuario: u, modo, filtroRol, theme, onClick }) {
       </span>
 
       {/* Carrera (estudiantes) o "Administrador" (admins) */}
-      <p style={{ fontSize: 12, color: theme.muted }}>
+      <p className="col-carrera" style={{ fontSize: 12, color: theme.muted }}>
         {filtroRol === "ESTUDIANTE"
           ? (CARRERA_LABEL[u.carrera] || "—")
           : "Administrador"}

@@ -122,7 +122,7 @@ export default function Login() {
       </header>
 
       {/* ── CONTENIDO PRINCIPAL ── */}
-      <div style={{
+      <div className="login-content" style={{
         flex: 1,
         display: "flex",
         alignItems: "center",
@@ -132,7 +132,7 @@ export default function Login() {
       }}>
 
         {/* Izquierda: título + redes */}
-        <div style={{ flex: 1, maxWidth: 560 }}>
+        <div className="login-hero" style={{ flex: 1, maxWidth: 560 }}>
           <h1 style={{
             color: "#fff",
             fontSize: "clamp(24px, 3.5vw, 42px)",
@@ -146,7 +146,7 @@ export default function Login() {
           </h1>
 
           {/* Redes sociales */}
-          <div style={{ display: "flex", gap: 12 }}>
+          <div className="social-btns" style={{ display: "flex", gap: 12 }}>
             <a href="#" style={socialBtn("#1877f2")}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff">
                 <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
@@ -161,7 +161,7 @@ export default function Login() {
         </div>
 
         {/* Derecha: formulario */}
-        <div style={{
+        <div className="login-form-box" style={{
           background: dm ? "rgba(15,30,20,0.88)" : "rgba(220,245,230,0.82)",
           backdropFilter: "blur(14px)",
           borderRadius: 12,

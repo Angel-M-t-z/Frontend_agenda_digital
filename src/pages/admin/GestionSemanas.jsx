@@ -309,7 +309,7 @@ export default function GestionSemanas() {
       <div style={{ position: "fixed", inset: 0, zIndex: -1, background: dm ? "rgba(0,0,0,0.62)" : "rgba(0,0,0,0.22)", transition: "background 0.3s" }} />
 
       {/* TOPBAR */}
-      <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 24px", zIndex: 10 }}>
+      <header className="simple-topbar" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 24px", zIndex: 10 }}>
         <img src={LOGO_UMB} alt="UMB" style={{ height: 48 }} onError={e => { e.target.style.display = "none"; }} />
         <h2 style={{ color: "#fff", fontSize: 16, fontWeight: 700, textShadow: "0 1px 6px rgba(0,0,0,0.5)", letterSpacing: "0.07em" }}>
           GESTIÓN DE SEMANAS ACADÉMICAS
@@ -322,10 +322,10 @@ export default function GestionSemanas() {
         </div>
       </header>
 
-      <main style={{ flex: 1, display: "flex", gap: 20, padding: "16px 24px 40px", maxWidth: 1200, margin: "0 auto", width: "100%" }}>
+      <main className="gestion-main" style={{ flex: 1, display: "flex", gap: 20, padding: "16px 24px 40px", maxWidth: 1200, margin: "0 auto", width: "100%" }}>
 
         {/* ── Panel izquierdo: crear ── */}
-        <div style={{ width: 340, flexShrink: 0 }}>
+        <div className="gestion-panel-crear" style={{ width: 340, flexShrink: 0 }}>
           <div style={{ background: theme.panelBg, backdropFilter: "blur(14px)", borderRadius: 16, padding: 24, border: `1px solid ${theme.border}`, boxShadow: "0 4px 24px rgba(0,0,0,0.15)" }}>
             <h3 style={{ fontSize: 15, fontWeight: 700, color: theme.text, marginBottom: 20 }}>
               ➕ Nueva semana académica
@@ -602,7 +602,7 @@ export default function GestionSemanas() {
 // ── Fila del historial ────────────────────────────────────────────────────────
 function FilaSemana({ semana: s, dm, theme, onActivar, onDesactivar, onEliminar, onEditar }) {
   return (
-    <div style={{
+    <div className="semana-fila" style={{
       display: "grid",
       gridTemplateColumns: "auto 1fr auto auto auto auto", // ← columna extra para editar
       gap: 14, alignItems: "center",
@@ -631,13 +631,13 @@ function FilaSemana({ semana: s, dm, theme, onActivar, onDesactivar, onEliminar,
       </div>
 
       {!s.activa ? (
-        <button onClick={onActivar} style={btnSt("#2563eb", "6px 14px", 12)}>▶ Activar</button>
+        <button className="btn-activar-semana" onClick={onActivar} style={btnSt("#2563eb", "6px 14px", 12)}>▶ Activar</button>
       ) : (
-        <button onClick={onDesactivar} style={btnSt("#64748b", "6px 14px", 12)}>⏸ Desactivar</button>
+        <button className="btn-activar-semana" onClick={onDesactivar} style={btnSt("#64748b", "6px 14px", 12)}>⏸ Desactivar</button>
       )}
 
       {/* Botón editar */}
-      <button onClick={onEditar} style={btnSt("#f59e0b", "6px 14px", 12)}>✏️ Editar</button>
+      <button className="btn-editar-semana" onClick={onEditar} style={btnSt("#f59e0b", "6px 14px", 12)}>✏️ Editar</button>
 
       {/* Botón eliminar */}
       <button onClick={onEliminar} style={btnSt("#ef4444", "6px 14px", 12)}>🗑️</button>

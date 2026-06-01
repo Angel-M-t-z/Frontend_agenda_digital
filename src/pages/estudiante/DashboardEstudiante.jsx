@@ -259,13 +259,13 @@ export default function DashboardEstudiante() {
       </div>
 
       {/* ── LAYOUT ── */}
-      <div style={{ display: "flex", flex: 1, maxWidth: 1400, margin: "0 auto", width: "100%", padding: "0 0 48px" }}>
+      <div className="dashboard-layout" style={{ display: "flex", flex: 1, maxWidth: 1400, margin: "0 auto", width: "100%", padding: "0 0 48px" }}>
 
         {/* ── SIDEBAR ── */}
         {sidebarOpen && (
           <div onClick={() => setSidebarOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 149, background: "rgba(0,0,0,0.5)" }} />
         )}
-        <aside className="sidebar" style={{
+        <aside className={`sidebar ${sidebarOpen ? "sidebar-open" : "sidebar-closed"}`} style={{
           width: 220, flexShrink: 0,
           background: dm ? "rgba(5,20,10,0.95)" : "rgba(255,255,255,0.13)",
           backdropFilter: "blur(16px)",
@@ -338,10 +338,10 @@ export default function DashboardEstudiante() {
         </aside>
 
         {/* ── CONTENIDO ── */}
-        <main style={{ flex: 1, padding: "0 20px", minWidth: 0 }}>
+        <main className="dashboard-main" style={{ flex: 1, padding: "0 20px", minWidth: 0 }}>
 
           {/* ── BARRA DE FILTROS ── */}
-          <section style={{
+          <section className="filter-bar" style={{
             background: dm ? "rgba(5,20,10,0.78)" : "rgba(255,255,255,0.14)",
             backdropFilter: "blur(12px)",
             border: "1px solid rgba(255,255,255,0.18)",
@@ -352,7 +352,7 @@ export default function DashboardEstudiante() {
             <span style={{ fontWeight: 600, fontSize: 14, color: "#fff" }}>Agenda:</span>
 
             {/* Días */}
-            <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+            <div className="dias-group" style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
               <span style={{ fontSize: 13, color: "rgba(255,255,255,0.75)" }}>Fechas:</span>
               {dias.map(dia => {
                 const fecha = fechaDelDia(dia);
@@ -372,7 +372,7 @@ export default function DashboardEstudiante() {
             </div>
 
             {/* Carrera */}
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <div className="carrera-group" style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <span style={{ fontSize: 13, color: "rgba(255,255,255,0.75)", whiteSpace: "nowrap" }}>Carreras:</span>
               <select
                 value={carrera}
@@ -393,7 +393,7 @@ export default function DashboardEstudiante() {
             </div>
 
             {/* Búsqueda */}
-            <div style={{ display: "flex", alignItems: "center", gap: 8, flex: 1, minWidth: 180 }}>
+            <div className="search-group" style={{ display: "flex", alignItems: "center", gap: 8, flex: 1, minWidth: 180 }}>
               <span style={{ fontSize: 13, color: "rgba(255,255,255,0.75)", whiteSpace: "nowrap" }}>Buscar:</span>
               <input
                 type="text"
@@ -441,8 +441,8 @@ export default function DashboardEstudiante() {
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {Object.entries(agrupadasPorHora).map(([horario, lista]) => (
-                <div key={horario} style={{ display: "grid", gridTemplateColumns: "130px 1fr", gap: 10, alignItems: "start" }}>
-                  <div style={{
+                <div key={horario} className="horario-row" style={{ display: "grid", gridTemplateColumns: "130px 1fr", gap: 10, alignItems: "start" }}>
+                  <div className="horario-label" style={{
                     background: dm ? "rgba(5,20,10,0.78)" : "rgba(255,255,255,0.15)",
                     backdropFilter: "blur(8px)",
                     border: "1px solid rgba(255,255,255,0.18)",
@@ -454,7 +454,7 @@ export default function DashboardEstudiante() {
                   }}>
                     {horario}
                   </div>
-                  <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                  <div className="tarjetas-group" style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                     {lista.map(c => (
                       <TarjetaEstudiante
                         key={c.id}
@@ -567,18 +567,6 @@ export default function DashboardEstudiante() {
 
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@700&display=swap');
-        @media (max-width: 768px) {
-          .hamburger-btn { display: flex !important; }
-          .sidebar {
-            position: fixed !important;
-            top: 0 !important; left: 0 !important;
-            height: 100vh !important;
-            z-index: 150;
-            transform: ${sidebarOpen ? "translateX(0)" : "translateX(-100%)"};
-            transition: transform 0.3s cubic-bezier(.4,0,.2,1);
-            width: 240px !important;
-          }
-        }
       `}</style>
     </div>
   );
@@ -587,7 +575,7 @@ export default function DashboardEstudiante() {
 // ── Tarjeta del estudiante ────────────────────────────────────────────────────
 function TarjetaEstudiante({ conferencia: c, inscrito, expandida, dm, onExpand, onToggleInscripcion }) {
   return (
-    <div onClick={onExpand} style={{
+    <div onClick={onExpand} className="tarjeta-conferencia" style={{
       width: expandida ? 640 : 310,
       flex: `0 0 ${expandida ? 640 : 310}px`,
       background: dm ? "rgba(15,40,25,0.82)" : "rgba(160,240,190,0.55)",

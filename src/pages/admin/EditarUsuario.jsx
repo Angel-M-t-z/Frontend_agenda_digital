@@ -141,10 +141,10 @@ export default function EditarUsuario() {
       </header>
 
       {/* ── CONTENIDO ── */}
-      <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 60px", gap: 40 }}>
+      <div className="login-content" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 60px", gap: 40 }}>
 
         {/* Lado izquierdo */}
-        <div style={{ flex: 1, maxWidth: 520 }}>
+        <div className="login-hero" style={{ flex: 1, maxWidth: 520 }}>
           <h1 style={{
             color: "#fff", fontSize: "clamp(22px, 3vw, 38px)",
             fontWeight: 900, lineHeight: 1.15,
@@ -164,7 +164,7 @@ export default function EditarUsuario() {
         </div>
 
         {/* ── Formulario ── */}
-        <div style={{
+        <div className="login-form-box" style={{
           background: theme.panelBg,
           backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)",
           borderRadius: 14, padding: "32px 28px",

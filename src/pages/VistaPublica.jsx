@@ -194,7 +194,7 @@ export default function VistaPublica() {
         ) : (
           <>
             {/* Filtros */}
-            <section style={{
+            <section className="filter-bar" style={{
               background: dm ? "rgba(5,20,10,0.78)" : "rgba(255,255,255,0.14)",
               backdropFilter: "blur(14px)",
               border: "1px solid rgba(255,255,255,0.18)",
@@ -207,7 +207,7 @@ export default function VistaPublica() {
               <span style={{ fontWeight: 600, fontSize: 14, color: "#fff" }}>Agenda:</span>
 
               {/* Fechas */}
-              <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+              <div className="dias-group" style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
                 <span style={{ fontSize: 13, color: "rgba(255,255,255,0.75)" }}>Fechas:</span>
                 {dias.map(dia => {
                   const fechaReal = semana ? calcularFecha(semana.fechaInicio, dia) : null;
@@ -228,7 +228,7 @@ export default function VistaPublica() {
               </div>
 
               {/* Carrera */}
-              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <div className="carrera-group" style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <span style={{ fontSize: 13, color: "rgba(255,255,255,0.75)", whiteSpace: "nowrap" }}>Carreras:</span>
                 <select
                   value={carrera}
@@ -248,7 +248,7 @@ export default function VistaPublica() {
               </div>
 
               {/* Búsqueda */}
-              <div style={{ display: "flex", alignItems: "center", gap: 8, flex: 1, minWidth: 200 }}>
+              <div className="search-group" style={{ display: "flex", alignItems: "center", gap: 8, flex: 1, minWidth: 200 }}>
                 <span style={{ fontSize: 13, color: "rgba(255,255,255,0.75)", whiteSpace: "nowrap" }}>Buscar:</span>
                 <input
                   type="text"
@@ -278,13 +278,13 @@ export default function VistaPublica() {
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {Object.entries(agrupadasPorHora).map(([horario, lista]) => (
-                  <div key={horario} style={{
+                  <div key={horario} className="horario-row" style={{
                     display: "grid",
                     gridTemplateColumns: "130px 1fr",
                     gap: 10, alignItems: "start",
                   }}>
                     {/* Etiqueta horario */}
-                    <div style={{
+                    <div className="horario-label" style={{
                       background: dm ? "rgba(5,20,10,0.78)" : "rgba(255,255,255,0.15)",
                       backdropFilter: "blur(8px)",
                       border: "1px solid rgba(255,255,255,0.18)",
@@ -299,7 +299,7 @@ export default function VistaPublica() {
                     </div>
 
                     {/* Tarjetas */}
-                    <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                    <div className="tarjetas-group" style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                       {lista.map(c => (
                         <TarjetaConferencia
                           key={c.id}
@@ -343,6 +343,7 @@ function TarjetaConferencia({ conferencia: c, expandida, dm, onExpand, mostrarRe
   return (
     <div
       onClick={onExpand}
+      className="tarjeta-conferencia"
       style={{
         width: expandida ? 660 : 310,
         flex: `0 0 ${expandida ? 660 : 310}px`,

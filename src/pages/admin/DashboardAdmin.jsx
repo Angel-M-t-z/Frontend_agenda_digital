@@ -226,7 +226,7 @@ export default function DashboardAdmin() {
       </div>
 
       {/* ── LAYOUT PRINCIPAL ── */}
-      <div style={{ display: "flex", flex: 1, maxWidth: 1400, margin: "0 auto", width: "100%", padding: "0 0 48px" }}>
+      <div className="dashboard-layout" style={{ display: "flex", flex: 1, maxWidth: 1400, margin: "0 auto", width: "100%", padding: "0 0 48px" }}>
 
         {/* ── SIDEBAR ── */}
         {sidebarOpen && (
@@ -237,7 +237,7 @@ export default function DashboardAdmin() {
             background: "rgba(0,0,0,0.5)" 
           }} />
         )}
-        <aside className="sidebar" style={{
+        <aside className={`sidebar ${sidebarOpen ? "sidebar-open" : "sidebar-closed"}`} style={{
           width: 220, 
           flexShrink: 0,
           background: dm ? "rgba(5,20,10,0.95)" : "rgba(255,255,255,0.13)",
@@ -339,10 +339,10 @@ export default function DashboardAdmin() {
         </aside>
 
         {/* ── CONTENIDO ── */}
-        <main style={{ flex: 1, padding: "0 20px", minWidth: 0 }}>
+        <main className="dashboard-main" style={{ flex: 1, padding: "0 20px", minWidth: 0 }}>
 
           {/* Filtros por día */}
-          <section style={{
+          <section className="filter-bar" style={{
             background: dm ? "rgba(5,20,10,0.78)" : "rgba(255,255,255,0.14)",
             backdropFilter: "blur(12px)",
             border: "1px solid rgba(255,255,255,0.18)",
@@ -352,7 +352,7 @@ export default function DashboardAdmin() {
             alignItems: "center", gap: 16,
             justifyContent: "space-between",
           }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+            <div className="dias-group" style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
               <span style={{ fontWeight: 600, fontSize: 14, color: "#fff" }}>Agenda: </span>
               <span style={{ fontSize: 13, color: "rgba(255,255,255,0.75)" }}>Fechas: </span>
               {cargando && dias.length === 0 ? (
@@ -379,6 +379,7 @@ export default function DashboardAdmin() {
               )}
             </div>
               <button
+                className="btn-nueva-conferencia"
                 onClick={() => navigate("/admin/conferencias/nueva")}
                 style={btnStyle("#2563eb", "7px 14px", 12)}
               >
@@ -400,9 +401,9 @@ export default function DashboardAdmin() {
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {Object.entries(agrupadasPorHora).map(([horario, lista]) => (
-                <div key={horario} style={{ display: "grid", gridTemplateColumns: "130px 1fr", gap: 10, alignItems: "start" }}>
+                <div key={horario} className="horario-row" style={{ display: "grid", gridTemplateColumns: "130px 1fr", gap: 10, alignItems: "start" }}>
                   {/* Etiqueta horario */}
-                  <div style={{
+                  <div className="horario-label" style={{
                     background: dm ? "rgba(5,20,10,0.78)" : "rgba(255,255,255,0.15)",
                     backdropFilter: "blur(8px)",
                     border: "1px solid rgba(255,255,255,0.18)",
@@ -416,7 +417,7 @@ export default function DashboardAdmin() {
                   </div>
 
                   {/* Tarjetas */}
-                  <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                  <div className="tarjetas-group" style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                     {lista.map(c => (
                       <TarjetaAdmin
                         key={c.id}
@@ -516,18 +517,6 @@ export default function DashboardAdmin() {
 
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@700&display=swap');
-        @media (max-width: 768px) {
-          .hamburger-btn { display: flex !important; }
-          .sidebar {
-            position: fixed !important;
-            top: 0 !important; left: 0 !important;
-            height: 100vh !important;
-            z-index: 150;
-            transform: ${sidebarOpen ? "translateX(0)" : "translateX(-100%)"};
-            transition: transform 0.3s cubic-bezier(.4,0,.2,1);
-            width: 240px !important;
-          }
-        }
       `}</style>
     </div>
   );
@@ -536,7 +525,7 @@ export default function DashboardAdmin() {
 // ── Tarjeta de conferencia para admin ─────────────────────────────────────────
 function TarjetaAdmin({ conferencia: c, expandida, dm, onExpand, onEditar, onEliminar }) {
   return (
-    <div onClick={onExpand} style={{
+    <div onClick={onExpand} className="tarjeta-conferencia" style={{
       width: expandida ? 640 : 310,
       flex: `0 0 ${expandida ? 640 : 310}px`,
       background: dm ? "rgba(15,40,25,0.82)" : "rgba(160,240,190,0.55)",

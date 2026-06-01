@@ -227,7 +227,7 @@ export default function EditarConferencia() {
     }}>
 
       {/* TOPBAR */}
-      <div style={{ background: theme.topbar, color: "#fff", padding: "8px 18px", fontSize: 14, fontWeight: 500, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+      <div className="simple-topbar" style={{ background: theme.topbar, color: "#fff", padding: "8px 18px", fontSize: 14, fontWeight: 500, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <img src={LOGO_UMB} alt="UMB" style={{ height: 36 }}
           onError={e => { e.target.style.display = "none"; e.target.nextSibling.style.display = "inline-block"; }} />
         <span style={{ display: "none", background: "#3ecf76", color: "#fff", fontWeight: 700, fontSize: 13, padding: "3px 10px", borderRadius: 5 }}>UMB</span>
@@ -241,7 +241,7 @@ export default function EditarConferencia() {
       </div>
 
       {/* GRID */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, padding: 20, flex: 1 }}>
+      <div className="form-row-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, padding: 20, flex: 1 }}>
 
         {/* Previsualización */}
         <div style={{ background: theme.panelBg, borderRadius: 16, padding: 24, backdropFilter: theme.panelBlur, WebkitBackdropFilter: theme.panelBlur, border: "1px solid rgba(255,255,255,0.22)", boxShadow: "0 4px 24px rgba(30,90,50,0.12)" }}>

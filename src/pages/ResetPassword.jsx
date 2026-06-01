@@ -138,12 +138,12 @@ export default function ResetPassword() {
       </header>
 
       {/* ── CONTENIDO PRINCIPAL ── */}
-      <div style={{
+      <div className="auth-page-content" style={{
         flex: 1, display: "flex",
         alignItems: "center", justifyContent: "center",
         padding: "0 24px",
       }}>
-        <div style={{
+        <div className="auth-form-box" style={{
           background: dm ? "rgba(15,30,20,0.88)" : "rgba(220,245,230,0.82)",
           backdropFilter: "blur(14px)",
           borderRadius: 12,

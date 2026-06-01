@@ -163,7 +163,7 @@ export default function NuevaConferencia() {
     }}>
 
       {/* ── TOPBAR ── */}
-      <div style={{
+      <div className="simple-topbar" style={{
         background: theme.topbar, color: "#fff",
         padding: "8px 18px", fontSize: 14, fontWeight: 500,
         display: "flex", justifyContent: "space-between", alignItems: "center",
@@ -199,7 +199,7 @@ export default function NuevaConferencia() {
       )}
 
       {/* ── GRID PRINCIPAL ── */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, padding: 20, flex: 1 }}>
+      <div className="form-row-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, padding: 20, flex: 1 }}>
 
         {/* Panel previsualización */}
         <div style={{
