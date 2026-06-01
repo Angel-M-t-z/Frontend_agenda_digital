@@ -5,6 +5,7 @@ import {
   desactivarSemana, eliminarSemana, actualizarSemana
 } from "../../api/semanaService";
 import { subirImagen } from "../../api/uploadService";
+import { useAuth } from "../../context/AuthContext";
 
 // ── Agregar actualizarSemana al import cuando lo tengas en semanaService.js ──
 // import { ..., actualizarSemana } from "../../api/semanaService";
@@ -79,7 +80,6 @@ export default function GestionSemanas() {
 
   const [semanas, setSemanas]       = useState([]);
   const [cargando, setCargando]     = useState(true);
-  const [darkMode, setDarkMode]     = useState(false);
 
   // Años ya registrados (para ocultar del select)
   const [aniosRegistrados, setAniosRegistrados] = useState([]);
@@ -122,9 +122,7 @@ export default function GestionSemanas() {
   const [logoEstadoPreview, setLogoEstadoPreview] = useState(null);
   const [logoJornadaPreview, setLogoJornadaPreview] = useState(null);
   const [logoUesPreview, setLogoUesPreview] = useState(null);
-
-  const dm = darkMode;
-
+  const { darkMode: dm, toggleDarkMode } = useAuth();
 
   const handleLogoFile = (setter, previewSetter) => (e) => {
     const file = e.target.files[0];
@@ -318,7 +316,7 @@ export default function GestionSemanas() {
         </h2>
         <div style={{ display: "flex", alignItems: "center", gap: 8, color: "#fff", fontSize: 13 }}>
           <span>Modo oscuro</span>
-          <button onClick={() => setDarkMode(d => !d)} style={{ width: 36, height: 20, borderRadius: 10, background: dm ? "#3ecf76" : "rgba(255,255,255,0.35)", border: "none", cursor: "pointer", position: "relative" }}>
+          <button onClick={toggleDarkMode} style={{ width: 36, height: 20, borderRadius: 10, background: dm ? "#3ecf76" : "rgba(255,255,255,0.35)", border: "none", cursor: "pointer", position: "relative" }}>
             <span style={{ position: "absolute", top: 3, left: dm ? 19 : 3, width: 14, height: 14, borderRadius: "50%", background: "#fff", transition: "left 0.25s" }} />
           </button>
         </div>

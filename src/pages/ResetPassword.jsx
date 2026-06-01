@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { resetPassword } from "../api/authService";
+import { useAuth } from "../context/AuthContext";
 
 const FONDO    = "/img/fondo_claro.jpg";
 const LOGO_UMB = "/img/umb_logo.png";
@@ -16,11 +17,9 @@ export default function ResetPassword() {
   const [cargando, setCargando]         = useState(false);
   const [error, setError]               = useState("");
   const [exito, setExito]               = useState(false);
-  const [darkMode, setDarkMode]         = useState(false);
   const [verPassword, setVerPassword]   = useState(false);
   const [verConfirmar, setVerConfirmar] = useState(false);
-
-  const dm = darkMode;
+  const { darkMode: dm, toggleDarkMode } = useAuth();
 
   // Si no hay token en la URL, mostrar error directamente
   const tokenInvalido = !token;
@@ -120,7 +119,7 @@ export default function ResetPassword() {
         <div style={{ display: "flex", alignItems: "center", gap: 8, color: "#fff", fontSize: 13 }}>
           <span style={{ textShadow: "0 1px 4px rgba(0,0,0,0.5)" }}>Modo oscuro</span>
           <button
-            onClick={() => setDarkMode(d => !d)}
+            onClick={toggleDarkMode}
             style={{
               width: 36, height: 20, borderRadius: 10,
               background: dm ? "#3ecf76" : "rgba(255,255,255,0.35)",

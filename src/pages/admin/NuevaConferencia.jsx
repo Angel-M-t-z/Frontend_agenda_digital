@@ -3,6 +3,7 @@ import { useState, useCallback, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { getSemanaActiva, crearConferencia } from "../../api/semanaService";
 import { subirImagen } from "../../api/uploadService";
+import { useAuth } from "../../context/AuthContext";
 
 const TIPOS = [
   { label: "Inauguración", value: "INAUGURACION" },
@@ -48,7 +49,6 @@ export default function NuevaConferencia() {
   const [logoFile, setLogoFile]       = useState(null);
   const [logoURL, setLogoURL]         = useState(null);
   const [subiendoImg, setSubiendoImg] = useState(false);
-  const [darkMode, setDarkMode]       = useState(false);
   const [enviando, setEnviando]       = useState(false);
   const [errorMsg, setErrorMsg]       = useState(null);
   const [confirmarCancelar, setConfirmarCancelar] = useState(false);
@@ -134,7 +134,8 @@ export default function NuevaConferencia() {
   const isEmpty = !form.nombre && !form.descripcion && !form.tipo &&
     !form.confNombre && !form.confPerfil && !photoURL && !logoURL;
 
-  const dm = darkMode;
+  const { darkMode: dm, toggleDarkMode } = useAuth();
+
   const theme = {
     topbar:      dm ? "#111"                    : "#2d2d2d",
     panelBg:     dm ? "rgba(20,60,35,0.82)"     : "rgba(160,240,190,0.60)",
@@ -180,7 +181,7 @@ export default function NuevaConferencia() {
 
         <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13 }}>
           Modo oscuro
-          <button onClick={() => setDarkMode(d => !d)} style={{
+          <button onClick={toggleDarkMode} style={{
             width: 36, height: 20, borderRadius: 10,
             background: dm ? "#4ade80" : "#555",
             border: "none", cursor: "pointer", position: "relative", transition: "background 0.2s",

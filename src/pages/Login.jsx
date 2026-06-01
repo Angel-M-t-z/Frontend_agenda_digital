@@ -12,9 +12,7 @@ export default function Login() {
 
   const [identificador, setIdentificador] = useState(""); // correo o matrícula
   const [password, setPassword]           = useState("");
-  const [darkMode, setDarkMode]           = useState(false);
-
-  const dm = darkMode;
+  const { darkMode: dm, toggleDarkMode } = useAuth();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -105,7 +103,7 @@ export default function Login() {
         <div style={{ display: "flex", alignItems: "center", gap: 8, color: "#fff", fontSize: 13 }}>
           <span style={{ textShadow: "0 1px 4px rgba(0,0,0,0.5)" }}>Modo oscuro</span>
           <button
-            onClick={() => setDarkMode(d => !d)}
+            onClick={toggleDarkMode}
             style={{
               width: 36, height: 20, borderRadius: 10,
               background: dm ? "#3ecf76" : "rgba(255,255,255,0.35)",

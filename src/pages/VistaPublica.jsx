@@ -2,6 +2,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { getSemanaActiva, getConferencias } from "../api/semanaService";
+import { useAuth } from "../context/AuthContext";
 
 const FONDO = "/img/fondo_claro.jpg";
 
@@ -37,7 +38,6 @@ function formatearHora(hora) {
 
 export default function VistaPublica() {
   const navigate = useNavigate();
-  const [darkMode, setDarkMode]       = useState(false);
   const [semana, setSemana]           = useState(null);
   const [dias, setDias]               = useState([]);
   const [diaActivo, setDiaActivo]     = useState(null);
@@ -47,6 +47,7 @@ export default function VistaPublica() {
   const [expandida, setExpandida]     = useState(null);
   const [carrera, setCarrera]         = useState("");
   const [busqueda, setBusqueda]       = useState("");
+  const { darkMode: dm, toggleDarkMode } = useAuth();
 
   // ── Cargar semana activa al montar ────────────────────────────────────────
   useEffect(() => {
@@ -98,8 +99,6 @@ export default function VistaPublica() {
     return acc;
   }, {});
 
-  const dm = darkMode;
-
   return (
     <div style={{
       minHeight: "100vh",
@@ -148,7 +147,7 @@ export default function VistaPublica() {
           
           <div style={{ display: "flex", alignItems: "center", gap: 7, color: "#a8ecc4", fontSize: 12 }}>
             <span>Modo oscuro</span>
-            <button onClick={() => setDarkMode(d => !d)} style={{
+            <button onClick={toggleDarkMode} style={{
               width: 36, height: 20, borderRadius: 10,
               background: dm ? "#3ecf76" : "rgba(255,255,255,0.25)",
               border: "none", cursor: "pointer", position: "relative",
@@ -376,7 +375,7 @@ function TarjetaConferencia({ conferencia: c, expandida, dm, onExpand, mostrarRe
         )}
       </div>
 
-      <div style={{ flex: 1, minWidth: 0 }}>
+      <div style={{ flex: 1, minWidth: 0, color: dm ? "#e8f5ee" : "#0f1c14" }}>
         <p style={{ fontWeight: 700, fontSize: 14, color: dm ? "#e8f5ee" : "#0f1c14", marginBottom: 2, whiteSpace: expandida ? "normal" : "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
           {c.nombre}
         </p>

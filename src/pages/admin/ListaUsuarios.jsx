@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { getUsuarios, eliminarUsuario } from "../../api/usuarioService";
+import { useAuth } from "../../context/AuthContext";
 
 const LOGO_UMB = "/img/umb_logo.png";
 const FONDO    = "/img/fondo_claro.jpg";
@@ -19,8 +20,7 @@ export default function ListaUsuarios() {
 
   const [usuarios, setUsuarios]     = useState([]);
   const [cargando, setCargando]     = useState(true);
-  const [error, setError]           = useState(null);
-  const [darkMode, setDarkMode]     = useState(false);
+  const [error, setError]           = useState(null);  
   const [confirmar, setConfirmar]   = useState(null);
 
   // Filtros
@@ -28,8 +28,7 @@ export default function ListaUsuarios() {
   const [filtroRol, setFiltroRol]   = useState("ESTUDIANTE");
   const [ordenCampo, setOrdenCampo] = useState("nombre");
   const [ordenDir, setOrdenDir]     = useState("ASC");
-
-  const dm = darkMode;
+  const { darkMode: dm, toggleDarkMode } = useAuth();
 
   useEffect(() => {
     getUsuarios()
@@ -134,7 +133,7 @@ export default function ListaUsuarios() {
 
         <div style={{ display: "flex", alignItems: "center", gap: 8, color: "#fff", fontSize: 13, textShadow: "0 1px 4px rgba(0,0,0,0.5)" }}>
           <span>Modo oscuro</span>
-          <button onClick={() => setDarkMode(d => !d)} style={{ width: 36, height: 20, borderRadius: 10, background: dm ? "#3ecf76" : "rgba(255,255,255,0.35)", border: "none", cursor: "pointer", position: "relative", transition: "background 0.25s" }}>
+          <button onClick={toggleDarkMode} style={{ width: 36, height: 20, borderRadius: 10, background: dm ? "#3ecf76" : "rgba(255,255,255,0.35)", border: "none", cursor: "pointer", position: "relative", transition: "background 0.25s" }}>
             <span style={{ position: "absolute", top: 3, left: dm ? 19 : 3, width: 14, height: 14, borderRadius: "50%", background: "#fff", transition: "left 0.25s" }} />
           </button>
         </div>

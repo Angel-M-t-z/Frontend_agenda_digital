@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { crearUsuario } from "../../api/usuarioService";
+import { useAuth } from "../../context/AuthContext";
 
 const LOGO_UMB = "/img/umb_logo.png";
 const FONDO    = "/img/fondo_claro.jpg";
@@ -29,12 +30,10 @@ export default function CrearUsuario() {
   const navigate = useNavigate();
 
   const [rol, setRol]           = useState("ESTUDIANTE");
-  const [form, setForm]         = useState(initialForm);
-  const [darkMode, setDarkMode] = useState(false);
+  const [form, setForm]         = useState(initialForm);  
   const [enviando, setEnviando] = useState(false);
   const [errorMsg, setErrorMsg] = useState(null);
-
-  const dm = darkMode;
+  const { darkMode: dm, toggleDarkMode } = useAuth();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -126,7 +125,7 @@ export default function CrearUsuario() {
 
         <div style={{ display: "flex", alignItems: "center", gap: 8, color: "#fff", fontSize: 13, textShadow: "0 1px 4px rgba(0,0,0,0.5)" }}>
           <span>Modo oscuro</span>
-          <button onClick={() => setDarkMode(d => !d)} style={{
+          <button onClick={toggleDarkMode} style={{
             width: 36, height: 20, borderRadius: 10,
             background: dm ? "#3ecf76" : "rgba(255,255,255,0.35)",
             border: "none", cursor: "pointer", position: "relative", transition: "background 0.25s",

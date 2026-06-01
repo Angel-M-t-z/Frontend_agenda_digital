@@ -3,6 +3,7 @@ import { useState, useCallback, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getSemanaActiva, getConferencia, actualizarConferencia } from "../../api/semanaService";
 import { subirImagen } from "../../api/uploadService";
+import { useAuth } from "../../context/AuthContext";
 
 const TIPOS = [
   { label: "Inauguración", value: "INAUGURACION" },
@@ -56,10 +57,10 @@ export default function EditarConferencia() {
   const [photoPreview, setPhotoPreview] = useState(null);
   const [logoPreview, setLogoPreview]   = useState(null);
 
-  const [darkMode, setDarkMode]       = useState(false);
   const [enviando, setEnviando]       = useState(false);
   const [subiendoImg, setSubiendoImg] = useState(false);
   const [errorMsg, setErrorMsg]       = useState(null);
+  const { darkMode: dm, toggleDarkMode } = useAuth();
 
   useEffect(() => {
     const cargar = async () => {
@@ -199,7 +200,6 @@ export default function EditarConferencia() {
   const isEmpty = !form.nombre && !form.descripcion && !form.tipo &&
     !form.confNombre && !form.confPerfil && !photoPreview && !logoPreview;
 
-  const dm = darkMode;
   const theme = {
     topbar:      dm ? "#111"                : "#2d2d2d",
     panelBg:     dm ? "rgba(20,60,35,0.82)" : "rgba(160,240,190,0.60)",
@@ -234,7 +234,7 @@ export default function EditarConferencia() {
         <span>Editar Conferencia</span>
         <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13 }}>
           Modo oscuro
-          <button onClick={() => setDarkMode(d => !d)} style={{ width: 36, height: 20, borderRadius: 10, background: dm ? "#4ade80" : "#555", border: "none", cursor: "pointer", position: "relative", transition: "background 0.2s" }}>
+          <button onClick={toggleDarkMode} style={{ width: 36, height: 20, borderRadius: 10, background: dm ? "#4ade80" : "#555", border: "none", cursor: "pointer", position: "relative", transition: "background 0.2s" }}>
             <span style={{ position: "absolute", top: 3, left: dm ? 19 : 3, width: 14, height: 14, borderRadius: "50%", background: "#fff", transition: "left 0.2s" }} />
           </button>
         </div>

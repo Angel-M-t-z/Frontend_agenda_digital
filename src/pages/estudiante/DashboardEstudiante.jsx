@@ -49,8 +49,7 @@ export default function DashboardEstudiante() {
   const [conferencias, setConferencias] = useState([]);
   const [cargando, setCargando]         = useState(true);
   const [error, setError]               = useState(null);
-  const [expandida, setExpandida]       = useState(null);
-  const [darkMode, setDarkMode]         = useState(false);
+  const [expandida, setExpandida]       = useState(null);  
   const [sidebarOpen, setSidebarOpen]   = useState(false);
 
   // Filtros
@@ -71,8 +70,7 @@ export default function DashboardEstudiante() {
   const [errorPassword, setErrorPassword] = useState(null);
   const [exitoPassword, setExitoPassword] = useState(false);
   const [enviandoPass, setEnviandoPass]   = useState(false);
-
-  const dm = darkMode;
+  const { darkMode: dm, toggleDarkMode } = useAuth();
 
   // ── Cargar semana activa ──────────────────────────────────────────────────
   useEffect(() => {
@@ -230,7 +228,7 @@ export default function DashboardEstudiante() {
 
         <div style={{ display: "flex", alignItems: "center", gap: 6, color: "#a8ecc4", fontSize: 12 }}>
           <span>Modo oscuro</span>
-          <button onClick={() => setDarkMode(d => !d)} style={{
+          <button onClick={toggleDarkMode} style={{
             width: 36, height: 20, borderRadius: 10,
             background: dm ? "#3ecf76" : "rgba(255,255,255,0.2)",
             border: "none", cursor: "pointer", position: "relative",
