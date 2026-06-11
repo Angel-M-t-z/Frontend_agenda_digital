@@ -7,7 +7,6 @@ import Toast from "../../components/Toast";
 import { useToast } from "../../components/useToast";
 
 const LOGO_UMB = "/img/umb_logo.png";
-const FONDO    = "/img/fondo_claro.jpg";
 
 const CARRERA_LABEL = {
   SISTEMAS:   "Ing. en Sistemas",
@@ -25,7 +24,6 @@ export default function ListaUsuarios() {
   const [error, setError]           = useState(null);  
   const [confirmar, setConfirmar]   = useState(null);
 
-  // Filtros
   const [busqueda, setBusqueda]     = useState("");
   const [filtroRol, setFiltroRol]   = useState("ESTUDIANTE");
   const [ordenCampo, setOrdenCampo] = useState("nombre");
@@ -40,14 +38,12 @@ export default function ListaUsuarios() {
       .finally(() => setCargando(false));
   }, []);
 
-  // Al cambiar filtroRol, resetear el orden a "nombre"
   const handleFiltroRol = (valor) => {
     setFiltroRol(valor);
     setOrdenCampo("nombre");
     setOrdenDir("ASC");
   };
 
-  // Campos de orden disponibles según el rol filtrado
   const camposOrden = [
     { campo: "nombre", label: "Nombre", siempre: true },
     { campo: "matricula",      label: "Matrícula",      soloRol: "ESTUDIANTE" },
@@ -55,7 +51,6 @@ export default function ListaUsuarios() {
     { campo: "numeroEmpleado", label: "Núm. empleado",  soloRol: "ADMIN"      },
   ].filter(c => c.siempre || c.soloRol === filtroRol);
 
-  // Filtrar y ordenar
   const usuariosFiltrados = usuarios
     .filter(u => {
       const q = busqueda.toLowerCase().trim();
@@ -109,20 +104,19 @@ export default function ListaUsuarios() {
   const theme = {
     panelBg:     dm ? "rgba(0,0,0,0.0)"   : "#ffffff",
     headerBg:    dm ? "rgba(0,0,0,0.98)"  : "#ffffff",
-    rowBg:       dm ? "rgba(0,0,0,0.0)"  : "#fff7ed",
-    rowHover:    dm ? "rgba(40,168,90,0.08)"  : "#ffe8d0",
-    text:        dm ? "#c8d4c8"              : "#000000",
-    muted:       dm ? "#8a9e8a"              : "#000000",
-    inputBg:     dm ? "#000000"              : "#ffffff",
-    inputBorder: dm ? "#28a85a"              : "#f97316",
-    inputText:   dm ? "#c8d4c8"              : "#000000",
-    border:      dm ? "rgba(40,168,90,0.5)": "#f97316",
+    rowBg:       dm ? "rgba(0,0,0,0.0)"   : "#fff7ed",
+    rowHover:    dm ? "rgba(40,168,90,0.08)" : "#ffe8d0",
+    text:        dm ? "#c8d4c8"           : "#000000",
+    muted:       dm ? "#8a9e8a"           : "#666666",
+    inputBg:     dm ? "#000000"           : "#ffffff",
+    inputBorder: dm ? "#28a85a"           : "#f97316",
+    inputText:   dm ? "#c8d4c8"           : "#000000",
+    border:      dm ? "rgba(40,168,90,0.5)" : "#f97316",
   };
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", fontFamily: "'DM Sans','Segoe UI',sans-serif", position: "relative" }}>
       <div style={{ position: "fixed", inset: 0, zIndex: -2, background: dm ? "#000000" : "#ffffff", transition: "background 0.3s" }} />
-      
 
       {/* TOPBAR */}
       <header className="simple-topbar" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 24px", zIndex: 10 }}>
@@ -134,8 +128,8 @@ export default function ListaUsuarios() {
           {modo === "editar" ? "EDITAR CUENTA" : "ELIMINAR CUENTA"}
         </h2>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 8, color: dm ? "#c8d4c8" : "#1a1a1a", fontSize: 13, textShadow: dm ? "0 1px 4px rgba(0,0,0,0.4)" : "none" }}>
-          <span>Modo oscuro</span>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, color: dm ? "#c8d4c8" : "#1a1a1a", fontSize: 13 }}>
+          <span className="darkmode-label">Modo oscuro</span>
           <button onClick={toggleDarkMode} style={{ width: 36, height: 20, borderRadius: 10, background: dm ? "#28a85a" : "#f97316", border: "none", cursor: "pointer", position: "relative", transition: "background 0.25s" }}>
             <span style={{ position: "absolute", top: 3, left: dm ? 19 : 3, width: 14, height: 14, borderRadius: "50%", background: "#fff", transition: "left 0.25s" }} />
           </button>
@@ -144,7 +138,7 @@ export default function ListaUsuarios() {
 
       {/* CONTENIDO */}
       <main style={{ flex: 1, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "16px 24px 40px" }}>
-        <div style={{ background: theme.panelBg, backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", borderRadius: 16, width: "100%", maxWidth: 920, boxShadow: "0 8px 40px rgba(0,0,0,0.18)", border: `1px solid ${theme.border}`, overflow: "hidden" }}>
+        <div style={{ background: theme.panelBg, backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", borderRadius: 16, width: "100%", maxWidth: 1000, boxShadow: "0 8px 40px rgba(0,0,0,0.18)", border: `1px solid ${theme.border}`, overflow: "hidden" }}>
 
           {/* Cabecera */}
           <div style={{ background: theme.headerBg, padding: "18px 24px", borderBottom: `1px solid ${theme.border}` }}>
@@ -154,29 +148,29 @@ export default function ListaUsuarios() {
                 : "Selecciona la cuenta que deseas eliminar. Esta acción no se puede deshacer."}
             </p>
 
-            {/* Búsqueda + select rol + cancelar */}
             <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
               <input
                 type="text"
                 value={busqueda}
                 onChange={e => setBusqueda(e.target.value)}
                 placeholder="Buscar por nombre, matrícula o núm. de empleado..."
-                style={{ ...inputSt(theme), flex: 1, minWidth: 220 }}
+                className="search-input"
+                style={{ ...inputSt(theme), flex: 1, minWidth: 200 }}
               />
-              <select value={filtroRol} onChange={e => handleFiltroRol(e.target.value)} style={inputSt(theme)}>
+              <select value={filtroRol} onChange={e => handleFiltroRol(e.target.value)} className="rol-select" style={inputSt(theme)}>
                 <option value="ESTUDIANTE">Solo estudiantes</option>
                 <option value="ADMIN">Solo administradores</option>
               </select>
-              <button onClick={() => navigate("/admin/conferencias")} style={btnSt("#64748b", "8px 18px", 13)}>
+              <button onClick={() => navigate("/admin/conferencias")} className="btn-volver" style={btnSt("#64748b", "8px 18px", 13)}>
                 Volver
               </button>
             </div>
 
-            {/* Botones de orden — dinámicos según rol */}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 12, alignItems: "center" }}>
+            {/* Botones de orden */}
+            <div className="orden-buttons" style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 12, alignItems: "center" }}>
               <span style={{ fontSize: 12, color: theme.muted }}>Ordenar por:</span>
               {camposOrden.map(({ campo, label }) => (
-                <button key={campo} onClick={() => toggleOrden(campo)} style={{
+                <button key={campo} onClick={() => toggleOrden(campo)} className="orden-btn" style={{
                   padding: "4px 14px", borderRadius: 20,
                   border: `1.5px solid ${ordenCampo === campo ? "#2563eb" : theme.inputBorder}`,
                   background: ordenCampo === campo ? "#2563eb" : "transparent",
@@ -191,8 +185,8 @@ export default function ListaUsuarios() {
             </div>
           </div>
 
-          {/* Lista */}
-          <div style={{ padding: "14px 20px", maxHeight: "58vh", overflowY: "auto" }}>
+          {/* Lista - Desktop: tabla, Mobile: tarjetas verticales */}
+          <div className="lista-container" style={{ padding: "14px 20px", maxHeight: "58vh", overflowY: "auto" }}>
             {cargando ? (
               <p style={{ textAlign: "center", color: theme.muted, padding: 32 }}>Cargando usuarios...</p>
             ) : error ? (
@@ -200,19 +194,36 @@ export default function ListaUsuarios() {
             ) : usuariosFiltrados.length === 0 ? (
               <p style={{ textAlign: "center", color: theme.muted, padding: 32 }}>No se encontraron usuarios.</p>
             ) : (
-              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                {usuariosFiltrados.map((u, idx) => (
-                  <FilaUsuario
-                    key={u.id}
-                    numero={idx + 1}
-                    usuario={u}
-                    modo={modo}
-                    filtroRol={filtroRol}
-                    theme={theme}
-                    onClick={() => handleSeleccionar(u)}
-                  />
-                ))}
-              </div>
+              <>
+                {/* Vista Desktop - Tabla */}
+                <div className="desktop-view" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                  {usuariosFiltrados.map((u, idx) => (
+                    <FilaUsuarioDesktop
+                      key={u.id}
+                      numero={idx + 1}
+                      usuario={u}
+                      modo={modo}
+                      filtroRol={filtroRol}
+                      theme={theme}
+                      onClick={() => handleSeleccionar(u)}
+                    />
+                  ))}
+                </div>
+
+                {/* Vista Mobile - Tarjetas verticales */}
+                <div className="mobile-view" style={{ display: "none", flexDirection: "column", gap: 12 }}>
+                  {usuariosFiltrados.map((u, idx) => (
+                    <TarjetaUsuarioMobile
+                      key={u.id}
+                      usuario={u}
+                      modo={modo}
+                      filtroRol={filtroRol}
+                      theme={theme}
+                      onClick={() => handleSeleccionar(u)}
+                    />
+                  ))}
+                </div>
+              </>
             )}
           </div>
 
@@ -242,16 +253,71 @@ export default function ListaUsuarios() {
         </div>
       )}
 
-      <footer style={{ textAlign: "center", fontSize: 12, color: dm ? "#8a9e8a" : "#666666", padding: "12px", textShadow: "0 1px 4px rgba(0,0,0,0.4)" }}>
+      <footer style={{ textAlign: "center", fontSize: 12, color: dm ? "#8a9e8a" : "#666666", padding: "12px" }}>
         Todos los derechos reservados 2026.
       </footer>
       {toastProps && <Toast {...toastProps} />}
+
+      <style>{`
+        /* Desktop: mostrar vista tabla, ocultar vista móvil */
+        .desktop-view {
+          display: flex !important;
+        }
+        .mobile-view {
+          display: none !important;
+        }
+
+        @media (max-width: 768px) {
+          .desktop-view {
+            display: none !important;
+          }
+          .mobile-view {
+            display: flex !important;
+          }
+          
+          .darkmode-label {
+            display: none !important;
+          }
+          
+          .simple-topbar {
+            padding: 8px 16px !important;
+          }
+          
+          .simple-topbar img {
+            height: 36px !important;
+          }
+          
+          .simple-topbar h2 {
+            font-size: 13px !important;
+          }
+          
+          .search-input,
+          .rol-select,
+          .btn-volver {
+            width: 100% !important;
+            font-size: 12px !important;
+          }
+          
+          .orden-buttons {
+            justify-content: center !important;
+          }
+          
+          .orden-btn {
+            font-size: 10px !important;
+            padding: 3px 10px !important;
+          }
+          
+          .lista-container {
+            padding: 12px !important;
+          }
+        }
+      `}</style>
     </div>
   );
 }
 
-// ── Fila de usuario ───────────────────────────────────────────────────────────
-function FilaUsuario({ numero, usuario: u, modo, filtroRol, theme, onClick }) {
+// ── Fila de usuario para Desktop (tabla horizontal) ──
+function FilaUsuarioDesktop({ numero, usuario: u, modo, filtroRol, theme, onClick }) {
   const [hover, setHover] = useState(false);
 
   return (
@@ -259,34 +325,31 @@ function FilaUsuario({ numero, usuario: u, modo, filtroRol, theme, onClick }) {
       onClick={onClick}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
-      className="usuario-fila"
       style={{
         display: "grid",
-        // Nº | Nombre+correo | Identificador | Rol | Carrera/— | Botón
-        gridTemplateColumns: "32px 1.4fr 1fr 90px 1fr auto",
-        gap: 14, alignItems: "center",
+        gridTemplateColumns: "40px 1.5fr 1.2fr 90px 1.2fr 90px",
+        gap: 12,
+        alignItems: "center",
         background: hover ? theme.rowHover : theme.rowBg,
         backdropFilter: "blur(8px)",
         border: `1px solid ${hover ? "rgba(40,168,90,0.5)" : "rgba(255,255,255,0.15)"}`,
-        borderRadius: 10, padding: "12px 16px",
+        borderRadius: 10,
+        padding: "10px 14px",
         cursor: "pointer",
         transition: "all 0.2s",
         boxShadow: hover ? "0 4px 16px rgba(30,90,50,0.15)" : "none",
       }}
     >
-      {/* Número de fila */}
-      <span className="col-num" style={{ fontSize: 12, fontWeight: 700, color: theme.muted, textAlign: "center" }}>
+      <span style={{ fontSize: 12, fontWeight: 700, color: theme.muted, textAlign: "center" }}>
         {numero}
       </span>
 
-      {/* Nombre + correo */}
       <div>
         <p style={{ fontWeight: 700, fontSize: 13, color: theme.text, marginBottom: 2 }}>{u.nombre}</p>
         <p style={{ fontSize: 11, color: theme.muted }}>{u.correo}</p>
       </div>
 
-      {/* Matrícula o número de empleado */}
-      <div className="col-identificador">
+      <div>
         {u.matricula && (
           <p style={{ fontSize: 12, color: theme.muted }}>
             <span style={{ fontWeight: 600 }}>Matrícula:</span> {u.matricula}
@@ -299,35 +362,114 @@ function FilaUsuario({ numero, usuario: u, modo, filtroRol, theme, onClick }) {
         )}
       </div>
 
-      {/* Rol badge */}
-      <span className="col-rol" style={{
-        fontSize: 11, fontWeight: 700, padding: "3px 10px", borderRadius: 20,
+      <span style={{
+        fontSize: 11, fontWeight: 700, padding: "3px 10px", borderRadius: 20, textAlign: "center", width: "fit-content",
         background: u.rol === "ADMIN" ? "rgba(37,99,235,0.18)" : "rgba(40,168,90,0.18)",
         color: u.rol === "ADMIN" ? "#2563eb" : "#1a9e52",
         border: `1px solid ${u.rol === "ADMIN" ? "rgba(37,99,235,0.35)" : "#f97316"}`,
-        textAlign: "center", whiteSpace: "nowrap",
       }}>
         {u.rol === "ADMIN" ? "Admin" : "Estudiante"}
       </span>
 
-      {/* Carrera (estudiantes) o "Administrador" (admins) */}
-      <p className="col-carrera" style={{ fontSize: 12, color: theme.muted }}>
+      <p style={{ fontSize: 12, color: theme.muted }}>
         {filtroRol === "ESTUDIANTE"
           ? (CARRERA_LABEL[u.carrera] || "—")
           : "Administrador"}
       </p>
 
+      <button style={{
+        fontSize: 12, fontWeight: 600, padding: "5px 16px", borderRadius: 20,
+        background: modo === "editar" ? "rgba(37,99,235,0.9)" : "rgba(239,68,68,0.9)",
+        color: "#fff",
+        border: "none",
+        cursor: "pointer",
+        width: 80,
+        transition: "opacity 0.2s",
+      }}
+      onMouseEnter={e => e.target.style.opacity = "0.8"}
+      onMouseLeave={e => e.target.style.opacity = "1"}
+      >
+        {modo === "editar" ? "Editar" : "Eliminar"}
+      </button>
+    </div>
+  );
+}
+
+// ── Tarjeta de usuario para Mobile (vertical) ──
+function TarjetaUsuarioMobile({ usuario: u, modo, filtroRol, theme, onClick }) {
+  const [hover, setHover] = useState(false);
+
+  return (
+    <div
+      onClick={onClick}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      style={{
+        background: hover ? theme.rowHover : theme.rowBg,
+        backdropFilter: "blur(8px)",
+        border: `1px solid ${hover ? "rgba(40,168,90,0.5)" : `1px solid ${theme.border}`}`,
+        borderRadius: 12,
+        padding: "14px 16px",
+        cursor: "pointer",
+        transition: "all 0.2s",
+        boxShadow: hover ? "0 4px 16px rgba(30,90,50,0.15)" : "none",
+      }}
+    >
+      {/* Nombre y correo */}
+      <div style={{ marginBottom: 8 }}>
+        <p style={{ fontWeight: 700, fontSize: 15, color: theme.text, marginBottom: 2 }}>{u.nombre}</p>
+        <p style={{ fontSize: 12, color: theme.muted }}>{u.correo}</p>
+      </div>
+
+      {/* Badge de rol */}
+      <div style={{ marginBottom: 8 }}>
+        <span style={{
+          fontSize: 11, fontWeight: 600, padding: "3px 12px", borderRadius: 20,
+          background: u.rol === "ADMIN" ? "rgba(37,99,235,0.15)" : "rgba(40,168,90,0.15)",
+          color: u.rol === "ADMIN" ? "#2563eb" : "#1a9e52",
+          border: `1px solid ${u.rol === "ADMIN" ? "rgba(37,99,235,0.3)" : "#f97316"}`,
+        }}>
+          {u.rol === "ADMIN" ? "Administrador" : "Estudiante"}
+        </span>
+      </div>
+
+      {/* Identificador (matrícula o número de empleado) */}
+      <div style={{ marginBottom: 6 }}>
+        {u.matricula && (
+          <p style={{ fontSize: 12, color: theme.muted }}>
+            <span style={{ fontWeight: 600 }}>📘 Matrícula:</span> {u.matricula}
+          </p>
+        )}
+        {u.numeroEmpleado && (
+          <p style={{ fontSize: 12, color: theme.muted }}>
+            <span style={{ fontWeight: 600 }}>🆔 Núm. empleado:</span> {u.numeroEmpleado}
+          </p>
+        )}
+      </div>
+
+      {/* Carrera solo para estudiantes */}
+      {filtroRol === "ESTUDIANTE" && u.carrera && (
+        <p style={{ fontSize: 12, color: theme.muted, marginBottom: 12 }}>
+          <span style={{ fontWeight: 600 }}>🎓 Carrera:</span> {CARRERA_LABEL[u.carrera] || u.carrera}
+        </p>
+      )}
+
       {/* Botón de acción */}
       <button style={{
-        fontSize: 11, fontWeight: 700, padding: "3px 10px", borderRadius: 20,
-        background: modo === "editar" ? "rgba(0, 0, 255, 0.35)" : "rgba(255, 0, 0, 0.35)",
-        color: modo === "editar" ? "#00f" : "#f00", 
-        border: `1px solid ${modo === "editar" ? "rgb(0, 0, 255)" : "rgb(255, 0, 0)"}`,
-        textAlign: "center", whiteSpace: "nowrap",
-        width: 100,
-      }}>
-        {modo === "editar" ? "Editar" : "Eliminar"}
-      </button>      
+        width: "100%",
+        fontSize: 13, fontWeight: 600, padding: "8px 16px", borderRadius: 10,
+        background: modo === "editar" ? "#2563eb" : "#ef4444",
+        color: "#fff",
+        border: "none",
+        cursor: "pointer",
+        marginTop: 8,
+        transition: "opacity 0.2s",
+      }}
+      onMouseEnter={e => e.target.style.opacity = "0.85"}
+      onMouseLeave={e => e.target.style.opacity = "1"}
+      >
+        {modo === "editar" ? "✏️ Editar usuario" : "🗑️ Eliminar usuario"}
+      </button>
     </div>
   );
 }

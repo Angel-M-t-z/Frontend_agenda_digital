@@ -54,7 +54,6 @@ export default function DashboardAdmin() {
   const { darkMode: dm, toggleDarkMode } = useAuth();
   const { toastProps, mostrarToast } = useToast();
 
-  // ── Cargar semana activa ──────────────────────────────────────────────────
   useEffect(() => {
     const cargarSemana = async () => {
       try {
@@ -71,7 +70,6 @@ export default function DashboardAdmin() {
     cargarSemana();
   }, []);
 
-  // ── Cargar conferencias cuando cambia el día activo ───────────────────────
   useEffect(() => {
     if (!semana || diaActivo === null) return;
     const cargar = async () => {
@@ -89,7 +87,6 @@ export default function DashboardAdmin() {
     cargar();
   }, [semana, diaActivo]);
 
-  // Agrupar por horario
   const agrupadasPorHora = conferencias.reduce((acc, c) => {
     const key = `${formatearHora(c.horaInicio)} - ${formatearHora(c.horaFin)}`;
     if (!acc[key]) acc[key] = [];
@@ -135,12 +132,21 @@ export default function DashboardAdmin() {
     }
   };
 
-  // Calcular fecha real del día
   const fechaDelDia = (dia) => {
     if (!semana?.fechaInicio) return null;
     const d = new Date(semana.fechaInicio + "T00:00:00");
     d.setDate(d.getDate() + dia - 1);
     return d.toISOString().split("T")[0];
+  };
+
+  const handleDescargarAgenda = async () => {
+    if (semana) {
+      try {
+        await descargarAgendaPdf(semana.id);
+      } catch {
+        mostrarToast("Error al generar el PDF.", "error");
+      }
+    }
   };
 
   return (
@@ -149,11 +155,8 @@ export default function DashboardAdmin() {
       fontFamily: "'DM Sans', 'Segoe UI', sans-serif",
       position: "relative", color: dm ? "#c8d4c8" : "#000000",
     }}>
-      {/* Fondo */}
       <div style={{ position: "fixed", inset: 0, zIndex: -2, background: dm ? "#000000" : "#ffffff", transition: "background 0.3s" }} />
-      
 
-      {/* ── TOPBAR ── */}
       <header style={{
         position: "sticky", top: 0, zIndex: 200,
         background: dm ? "rgba(0,0,0,0.97)" : "#ffffff",
@@ -162,41 +165,41 @@ export default function DashboardAdmin() {
         display: "flex", alignItems: "center", justifyContent: "space-between",
         borderBottom: dm ? "1px solid rgba(40,168,90,0.15)" : "1px solid #d1d5db",
       }}>
-        {/* Hamburguesa (móvil) */}
+        {/* Hamburguesa - color dinámico según modo oscuro */}
         <button
           onClick={() => setSidebarOpen(o => !o)}
           className="hamburger-btn"
-          style={{ background: "none", border: "none", cursor: "pointer", color: "#fff", fontSize: 22, display: "none", padding: 4 }}
-          aria-label="Menú"
-        >☰</button>
-        
-        <button
-          onClick={async () => {
-            if (semana) {
-              try {
-                await descargarAgendaPdf(semana.id);
-              } catch {
-                mostrarToast("Error al generar el PDF.", "error");
-              }
-            }
+          style={{ 
+            background: "none", 
+            border: "none", 
+            cursor: "pointer", 
+            color: dm ? "#c8d4c8" : "#1a1a1a",
+            fontSize: 22, 
+            display: "none", 
+            padding: 4 
           }}
+          aria-label="Menú"
+        >
+          ☰
+        </button>
+        
+        {/* Botón descargar agenda - visible solo en desktop */}
+        <button
+          onClick={handleDescargarAgenda}
+          className="btn-descargar-desktop"
           style={btnStyle(dm ? "#28a85a" : "#f97316", "7px 14px", 12)}
         >
           ⬇ Descargar agenda
         </button>
 
-
-        {/* Logo centro */}
         <div style={{ position: "absolute", left: "50%", transform: "translateX(-50%)" }}>
-          <img src={LOGO_UMB} alt="UMB" style={{ height: 42 }}
+          <img src={LOGO_UMB} alt="UMB" className="logo-umb" style={{ height: 42 }}
             onError={e => { e.target.style.display = "none"; }} />
         </div>
 
-        {/* Derecha: nueva conferencia + modo oscuro */}
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          
-          <div style={{ display: "flex", alignItems: "center", gap: 6, color: "#c8d4c8", fontSize: 12 }}>
-            <span>Modo oscuro</span>
+          <div style={{ display: "flex", alignItems: "center", gap: 6, color: dm ? "#c8d4c8" : "#1a1a1a", fontSize: 12 }}>
+            <span className="darkmode-label">Modo oscuro</span>
             <button onClick={toggleDarkMode} style={{
               width: 36, height: 20, borderRadius: 10,
               background: dm ? "#28a85a" : "#f97316",
@@ -208,7 +211,6 @@ export default function DashboardAdmin() {
         </div>
       </header>
 
-      {/* ── TÍTULO ── */}
       <div style={{ textAlign: "center", padding: "22px 16px 12px" }}>
         <h1 style={{
           fontFamily: "'Fraunces', 'Georgia', serif",
@@ -227,69 +229,57 @@ export default function DashboardAdmin() {
         )}
       </div>
 
-      {/* ── LAYOUT PRINCIPAL ── */}
       <div className="dashboard-layout" style={{ display: "flex", flex: 1, maxWidth: 1400, margin: "0 auto", width: "100%", padding: "0 0 48px" }}>
 
-        {/* ── SIDEBAR ── */}
         {sidebarOpen && (
-          <div onClick={() => setSidebarOpen(false)} style={{ 
-            position: "fixed", 
-            inset: 0, 
-            zIndex: 149, 
-            background: "rgba(0,0,0,0.5)" 
-          }} />
+          <div onClick={() => setSidebarOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 149, background: "rgba(0,0,0,0.5)" }} />
         )}
         <aside className={`sidebar ${sidebarOpen ? "sidebar-open" : "sidebar-closed"}`} style={{
-          width: 220, 
-          flexShrink: 0,
+          width: 220, flexShrink: 0,
           background: dm ? "transparent" : "#ffffff",
           backdropFilter: "blur(16px)",
           borderRight: dm ? "1px solid rgba(40,168,90,0.15)" : "1px solid #d1d5db",
-          display: "flex", 
-          flexDirection: "column",
-          alignItems: "center", 
+          display: "flex", flexDirection: "column", alignItems: "center",
           padding: "40px 24px 16px",
-          position: "sticky", 
-          top: 100,
-          left: 40,
-          height: "calc(100vh - 160px)", 
-          overflowY: "auto",
-          borderRadius: 24,
-          zIndex: 100,
+          position: "sticky", top: 100, left: 40,
+          height: "calc(100vh - 160px)", overflowY: "auto",
+          borderRadius: 24, zIndex: 100,
         }}>
+          {/* Botón descargar agenda - visible solo en móvil dentro del sidebar */}
+          <button
+            onClick={handleDescargarAgenda}
+            className="btn-descargar-mobile"
+            style={{
+              ...btnStyle(dm ? "#28a85a" : "#f97316", "10px 16px", 13),
+              width: "100%",
+              marginBottom: 20,
+              display: "none",
+            }}
+          >
+            ⬇ Descargar agenda
+          </button>
+
           {/* Avatar */}
           <div style={{
-            width: 100, 
-            height: 100, 
-            borderRadius: "50%",
-            background: dm ? "#28a85a" : "#f97316", 
-            border: "3px solid #28a85a",
-            display: "flex", 
-            alignItems: "center", 
-            justifyContent: "center",
-            marginBottom: 20, 
-            overflow: "hidden",
+            width: 100, height: 100, borderRadius: "50%",
+            background: dm ? "#28a85a" : "#f97316", border: "3px solid #28a85a",
+            display: "flex", alignItems: "center", justifyContent: "center",
+            marginBottom: 20, overflow: "hidden",
           }}>
             <svg width="50" height="50" viewBox="0 0 24 24" fill="#fff">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-              <circle cx="12" cy="7" r="4"/>
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
             </svg>
           </div>
 
-          <p style={{ 
-            fontWeight: 600, fontSize: 14, color: dm ? "#c8d4c8" : "#1a1a1a", marginBottom: 2, textAlign: "center" }}>
+          <p style={{ fontWeight: 600, fontSize: 14, color: dm ? "#c8d4c8" : "#1a1a1a", marginBottom: 2, textAlign: "center" }}>
             {usuario?.nombre || "Administrador"}
           </p>
           <p style={{ fontSize: 12, color: dm ? "#8a9e8a" : "#666666", marginBottom: 2, textAlign: "center" }}>
             {usuario?.correo || ""}
           </p>
           <span style={{
-            fontSize: 12, 
-            color: "#28a85a", 
-            fontWeight: 700,
-            background: dm ? "rgba(40,168,90,0.15)" : "#fff7ed", 
-            padding: "4px 12px",
-            borderRadius: 20,             
+            fontSize: 12, color: "#28a85a", fontWeight: 700,
+            background: dm ? "rgba(40,168,90,0.15)" : "#fff7ed", padding: "4px 12px", borderRadius: 20,
           }}>
             {usuario?.rol || "ADMIN"}
           </span>
@@ -300,25 +290,13 @@ export default function DashboardAdmin() {
               marginTop: 12, fontSize: 12, fontWeight: 600,
               background: dm ? "rgba(40,168,90,0.15)" : "rgba(249,115,22,0.12)",              
               color: dm ? "#28a85a" : "#f97316", borderRadius: 20,
-              padding: "5px 14px", cursor: "pointer",
-              fontFamily: "inherit",
-              marginBottom: "auto",
+              padding: "5px 14px", cursor: "pointer", fontFamily: "inherit", marginBottom: "auto",
             }}
           >
             Cambiar contraseña
           </button>
 
-          {/* Opciones del sidebar */}
-          <div style={{ 
-            width: "100%", 
-            borderTop: dm ? "1px solid rgba(40,168,90,0.15)" : "1px solid #d1d5db", 
-            paddingTop: 14, 
-            display: "flex", 
-            flexDirection: "column", 
-            gap: 4,
-            marginBottom: 20, 
-            alignItems: "center",
-          }}>
+          <div style={{ width: "100%", borderTop: dm ? "1px solid rgba(40,168,90,0.15)" : "1px solid #d1d5db", paddingTop: 14, display: "flex", flexDirection: "column", gap: 4, marginBottom: 20, alignItems: "center" }}>
             <p style={{ fontSize: 10, color: dm ? "#8a9e8a" : "#888888", fontWeight: 600, marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.1em" }}>
               Gestión de perfiles
             </p>
@@ -334,25 +312,19 @@ export default function DashboardAdmin() {
 
           <button
             onClick={() => { logout(); navigate("/"); }}
-            style={{ ...btnStyle(dm ? "#28a85a" : "#f97316", "9px 16px", 13), width: "100%", borderRadius: 12, marginBottom: 30, }}
+            style={{ ...btnStyle(dm ? "#28a85a" : "#f97316", "9px 16px", 13), width: "100%", borderRadius: 12, marginBottom: 30 }}
           >
             Cerrar sesión
           </button>
         </aside>
 
-        {/* ── CONTENIDO ── */}
         <main className="dashboard-main" style={{ flex: 1, padding: "0 20px", minWidth: 0 }}>
-
-          {/* Filtros por día */}
           <section className="filter-bar" style={{
             background: dm ? "rgba(0,0,0,0.0)" : "rgba(255,255,255,0.14)",
             backdropFilter: "blur(12px)",
             border: dm ? "1px solid rgba(40,168,90,0.3)" : "1px solid #d1d5db",
-            borderRadius: 16, padding: "12px 20px",
-            marginBottom: 20,
-            display: "flex", flexWrap: "wrap",
-            alignItems: "center", gap: 16,
-            justifyContent: "space-between",
+            borderRadius: 16, padding: "12px 20px", marginBottom: 20,
+            display: "flex", flexWrap: "wrap", alignItems: "center", gap: 16, justifyContent: "space-between",
           }}>
             <div className="dias-group" style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
               <span style={{ fontWeight: 600, fontSize: 14, color: dm ? "#c8d4c8" : "#1a1a1a" }}>Agenda: </span>
@@ -366,13 +338,12 @@ export default function DashboardAdmin() {
                   const fecha = fechaDelDia(dia);
                   const activo = diaActivo === dia;
                   return (
-                    <button key={dia} onClick={() => setDiaActivo(dia)} style={{
+                    <button key={dia} onClick={() => setDiaActivo(dia)} className="dia-btn" style={{
                       padding: "5px 14px", borderRadius: 20,
                       border: `2px solid ${activo ? (dm ? "#28a85a" : "#f97316") : dm ? "rgba(40,168,90,0.4)" : "#d1d5db"}`,
                       background: activo ? (dm ? "#28a85a" : "#f97316") : dm ? "rgba(40,168,90,0.08)" : "#f9fafb",
                       color: dm ? "#c8d4c8" : "#1a1a1a", fontSize: 12, fontWeight: 600,
-                      cursor: "pointer", transition: "all 0.2s",
-                      fontFamily: "inherit",
+                      cursor: "pointer", fontFamily: "inherit",
                     }}>
                       {fecha ? formatearFecha(fecha) : `Día ${dia}`}
                     </button>
@@ -380,16 +351,15 @@ export default function DashboardAdmin() {
                 })
               )}
             </div>
-              <button
-                className="btn-nueva-conferencia"
-                onClick={() => navigate("/admin/conferencias/nueva")}
-                style={btnStyle(dm ? "#28a85a" : "#f97316", "7px 14px", 12)}
-              >
-                + Nueva conferencia
-              </button>
+            <button
+              className="btn-nueva-conferencia"
+              onClick={() => navigate("/admin/conferencias/nueva")}
+              style={btnStyle(dm ? "#28a85a" : "#f97316", "7px 14px", 12)}
+            >
+              + Nueva conferencia
+            </button>
           </section>
 
-          {/* Conferencias */}
           {error ? (
             <div style={{ textAlign: "center", color: "#fca5a5", padding: 48 }}>{error}</div>
           ) : cargando ? (
@@ -404,7 +374,6 @@ export default function DashboardAdmin() {
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {Object.entries(agrupadasPorHora).map(([horario, lista]) => (
                 <div key={horario} className="horario-row" style={{ display: "grid", gridTemplateColumns: "130px 1fr", gap: 10, alignItems: "start" }}>
-                  {/* Etiqueta horario */}
                   <div className="horario-label" style={{
                     background: dm ? "rgba(0,0,0,0.0)" : "rgba(255,255,255,0.15)",
                     backdropFilter: "blur(8px)",
@@ -417,11 +386,9 @@ export default function DashboardAdmin() {
                   }}>
                     {horario}
                   </div>
-
-                  {/* Tarjetas */}
                   <div className="tarjetas-group" style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                     {lista.map(c => (
-                      <TarjetaAdmin
+                      <TarjetaAdminDesktop
                         key={c.id}
                         conferencia={c}
                         expandida={expandida === c.id}
@@ -439,13 +406,10 @@ export default function DashboardAdmin() {
         </main>
       </div>
 
-      {/* ── MODAL ELIMINAR ── */}
       {confirmEliminar && (
         <div style={{ position: "fixed", inset: 0, zIndex: 500, background: "rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
           <div style={{ background: dm ? "#000000" : "#fff", borderRadius: 16, padding: "28px 32px", maxWidth: 380, width: "100%", boxShadow: "0 8px 40px rgba(0,0,0,0.3)", textAlign: "center" }}>
-            <p style={{ fontSize: 18, fontWeight: 600, color: dm ? "#c8d4c8" : "#000000", marginBottom: 8 }}>
-              ¿Eliminar conferencia?
-            </p>
+            <p style={{ fontSize: 18, fontWeight: 600, color: dm ? "#c8d4c8" : "#000000", marginBottom: 8 }}>¿Eliminar conferencia?</p>
             <p style={{ fontSize: 14, color: dm ? "#8a9e8a" : "#333333", marginBottom: 24 }}>
               "<strong>{confirmEliminar.nombre}</strong>" se eliminará permanentemente.
             </p>
@@ -457,63 +421,34 @@ export default function DashboardAdmin() {
         </div>
       )}
 
-      {/* ── MODAL CAMBIAR CONTRASEÑA ── */}
       {modalPassword && (
         <div style={{ position: "fixed", inset: 0, zIndex: 500, background: "rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
           <div style={{ background: dm ? "#000000" : "#fff", borderRadius: 16, padding: "28px 32px", maxWidth: 380, width: "100%", boxShadow: "0 8px 40px rgba(0,0,0,0.3)" }}>
-            <p style={{ fontSize: 17, fontWeight: 700, color: dm ? "#c8d4c8" : "#000000", marginBottom: 20, textAlign: "center" }}>
-              🔑 Cambiar contraseña
-            </p>
-
+            <p style={{ fontSize: 17, fontWeight: 700, color: dm ? "#c8d4c8" : "#000000", marginBottom: 20, textAlign: "center" }}>🔑 Cambiar contraseña</p>
             {["actual", "nueva", "confirmar"].map((campo, i) => (
               <div key={campo} style={{ marginBottom: 14 }}>
                 <label style={{ display: "block", fontSize: 12, color: dm ? "#8a9e8a" : "#000000", fontWeight: 600, marginBottom: 5 }}>
                   {i === 0 ? "Contraseña actual:" : i === 1 ? "Nueva contraseña:" : "Confirmar nueva:"}
                 </label>
-                <input
-                  type="password"
-                  value={formPassword[campo]}
-                  onChange={e => setFormPassword(prev => ({ ...prev, [campo]: e.target.value }))}
-                  style={{
-                    width: "100%", padding: "8px 12px", borderRadius: 8,
-                    border: `1px solid ${dm ? "#28a85a" : "#f97316"}`,
-                    background: dm ? "#000000" : "#f8fafc",
-                    color: dm ? "#c8d4c8" : "#000000",
-                    fontSize: 13, outline: "none",
-                    fontFamily: "inherit", boxSizing: "border-box",
-                  }}
-                />
+                <input type="password" value={formPassword[campo]} onChange={e => setFormPassword(prev => ({ ...prev, [campo]: e.target.value }))} style={{
+                  width: "100%", padding: "8px 12px", borderRadius: 8,
+                  border: `1px solid ${dm ? "#28a85a" : "#f97316"}`,
+                  background: dm ? "#000000" : "#f8fafc",
+                  color: dm ? "#c8d4c8" : "#000000",
+                  fontSize: 13, outline: "none", fontFamily: "inherit", boxSizing: "border-box",
+                }} />
               </div>
             ))}
-
-            {errorPassword && (
-              <p style={{ color: "#ef4444", fontSize: 12, background: "rgba(254,226,226,0.9)", padding: "7px 10px", borderRadius: 6, marginBottom: 12 }}>
-                {errorPassword}
-              </p>
-            )}
-            {exitoPassword && (
-              <p style={{ color: "#1a9e52", fontSize: 12, background: dm ? "rgba(40,168,90,0.15)" : "#fff7ed", padding: "7px 10px", borderRadius: 6, marginBottom: 12 }}>
-                ✅ Contraseña actualizada correctamente.
-              </p>
-            )}
-
+            {errorPassword && <p style={{ color: "#ef4444", fontSize: 12, background: "rgba(254,226,226,0.9)", padding: "7px 10px", borderRadius: 6, marginBottom: 12 }}>{errorPassword}</p>}
+            {exitoPassword && <p style={{ color: "#1a9e52", fontSize: 12, background: dm ? "rgba(40,168,90,0.15)" : "#fff7ed", padding: "7px 10px", borderRadius: 6, marginBottom: 12 }}>✅ Contraseña actualizada correctamente.</p>}
             <div style={{ display: "flex", gap: 12, justifyContent: "center", marginTop: 8 }}>
-              <button
-                onClick={() => { setModalPassword(false); setFormPassword({ actual: "", nueva: "", confirmar: "" }); setErrorPassword(null); }}
-                style={btnStyle("rgba(100,100,100,0.4)")}
-              >
-                Cancelar
-              </button>
-              <button onClick={handleCambiarPassword} disabled={enviandoPass}
-                style={{ ...btnStyle(dm ? "#28a85a" : "#f97316"), opacity: enviandoPass ? 0.6 : 1 }}>
-                {enviandoPass ? "Guardando..." : "Guardar"}
-              </button>
+              <button onClick={() => { setModalPassword(false); setFormPassword({ actual: "", nueva: "", confirmar: "" }); setErrorPassword(null); }} style={btnStyle("rgba(100,100,100,0.4)")}>Cancelar</button>
+              <button onClick={handleCambiarPassword} disabled={enviandoPass} style={{ ...btnStyle(dm ? "#28a85a" : "#f97316"), opacity: enviandoPass ? 0.6 : 1 }}>{enviandoPass ? "Guardando..." : "Guardar"}</button>
             </div>
           </div>
         </div>
       )}
 
-      {/* ✅ Toast GLOBAL - movido aquí desde TarjetaAdmin */}
       {toastProps && <Toast {...toastProps} />}
 
       <footer style={{ textAlign: "center", fontSize: 12, color: dm ? "#8a9e8a" : "#777777", padding: 14 }}>
@@ -522,14 +457,119 @@ export default function DashboardAdmin() {
 
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@700&display=swap');
+        
+        /* Desktop: mostrar botón descargar en topbar, ocultar en sidebar */
+        .btn-descargar-desktop {
+          display: inline-block;
+        }
+        .btn-descargar-mobile {
+          display: none !important;
+        }
+        
+        @media (max-width: 768px) {
+          .hamburger-btn {
+            display: flex !important;
+          }
+          
+          /* Ocultar botón descargar del topbar en móvil */
+          .btn-descargar-desktop {
+            display: none !important;
+          }
+          
+          /* Mostrar botón descargar en el sidebar en móvil */
+          .btn-descargar-mobile {
+            margin-top: 40px;
+            display: flex !important;
+          }
+          
+          .sidebar {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            height: 100vh !important;
+            width: 260px !important;
+            z-index: 150 !important;
+            border-radius: 0 !important;
+            transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+          }
+          .sidebar.sidebar-open {
+            transform: translateX(0) !important;
+          }
+          .sidebar.sidebar-closed {
+            transform: translateX(-100%) !important;
+          }
+          
+          .dashboard-main {
+            padding: 0 12px !important;
+          }
+          
+          .darkmode-label {
+            display: none !important;
+          }
+          
+          .logo-umb {
+            height: 34px !important;
+          }
+          
+          .filter-bar {
+            flex-direction: column !important;
+            align-items: stretch !important;
+          }
+          
+          .filter-bar .dias-group {
+            width: 100% !important;
+            overflow-x: auto !important;
+            flex-wrap: nowrap !important;
+            padding-bottom: 4px !important;
+          }
+          
+          .filter-bar .dia-btn {
+            white-space: nowrap !important;
+            font-size: 11px !important;
+            padding: 4px 12px !important;
+          }
+          
+          .btn-nueva-conferencia {
+            width: 100% !important;
+            text-align: center !important;
+          }
+          
+          .horario-row {
+            grid-template-columns: 1fr !important;
+          }
+          
+          .horario-label {
+            min-height: auto !important;
+            padding: 8px 14px !important;
+            text-align: left !important;
+            justify-content: flex-start !important;
+          }
+          
+          .tarjetas-group {
+            flex-direction: column !important;
+          }
+          
+          .tarjeta-conferencia {
+            width: 100% !important;
+            flex: 0 0 100% !important;
+          }
+        }
+        
+        @media (max-width: 480px) {
+          .sidebar {
+            width: 220px !important;
+          }
+          
+          .sidebar p, .sidebar span, .sidebar button {
+            font-size: 12px !important;
+          }
+        }
       `}</style>
     </div>
   );
 }
 
-// ── Tarjeta de conferencia para admin ─────────────────────────────────────────
-// ✅ Eliminado toastProps de este componente
-function TarjetaAdmin({ conferencia: c, expandida, dm, onExpand, onEditar, onEliminar }) {
+function TarjetaAdminDesktop({ conferencia: c, expandida, dm, onExpand, onEditar, onEliminar }) {
   return (
     <div onClick={onExpand} className="tarjeta-conferencia" style={{
       width: expandida ? 640 : 310,
@@ -544,7 +584,6 @@ function TarjetaAdmin({ conferencia: c, expandida, dm, onExpand, onEditar, onEli
       boxShadow: expandida ? "0 20px 40px rgba(0,0,0,0.28)" : "0 4px 16px rgba(30,90,50,0.12)",
       minWidth: 0,
     }}>
-      {/* Avatar */}
       <div style={{
         width: 52, height: 52, borderRadius: "50%",
         background: dm ? "#28a85a" : "#f97316", flexShrink: 0,
@@ -559,80 +598,39 @@ function TarjetaAdmin({ conferencia: c, expandida, dm, onExpand, onEditar, onEli
           </svg>
         )}
       </div>
-
       <div style={{ flex: 1, minWidth: 0 }}>
         <p style={{ fontWeight: 700, fontSize: 14, color: dm ? "#c8d4c8" : "#000000", marginBottom: 2, whiteSpace: expandida ? "normal" : "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
           {c.nombre}
         </p>
         {c.primerConferencistaNombre && (
-          <p style={{ fontSize: 12, marginBottom: 2 }}>
-            {expandida ? "" : c.primerConferencistaNombre}
-          </p>
+          <p style={{ fontSize: 12, marginBottom: 2 }}>{expandida ? "" : c.primerConferencistaNombre}</p>
         )}
-        <p style={{ fontSize: 12 }}>
-          <strong>Ubicación: </strong> {ESCENARIO_LABEL[c.escenario] || c.escenario}
-        </p>
-
-        {/* Detalle expandido */}
+        <p style={{ fontSize: 12 }}><strong>Ubicación: </strong> {ESCENARIO_LABEL[c.escenario] || c.escenario}</p>
         {expandida && (
-          <div onClick={e => e.stopPropagation()} 
-          style={{            
-            fontSize: 12,
-            lineHeight: 1.6,
-            marginTop: 12, paddingTop: 10, borderTop: dm ? "1px solid rgba(40,168,90,0.2)" : "1px solid #d1d5db"
-          }}>
+          <div onClick={e => e.stopPropagation()} style={{ fontSize: 12, lineHeight: 1.6, marginTop: 12, paddingTop: 10, borderTop: dm ? "1px solid rgba(40,168,90,0.2)" : "1px solid #d1d5db" }}>
             {c.tipo && <p><strong>Tipo:</strong> {TIPO_LABEL[c.tipo] || c.tipo}</p>}
-
-            {c.descripcion && (
-              <p style={{ marginTop: 4 }}><strong>Descripción:</strong> {c.descripcion}</p>
-            )}
-
-            <p style={{ marginTop: 4 }}>
-              <strong>Cupo disponible:</strong> {c.cupoDisponible} lugares
-            </p>
-
-            {c.carrera && c.carrera !== "TODAS" && (
-              <p style={{ marginTop: 4 }}><strong>Dirigida a:</strong> {c.carrera}</p>
-            )}
-
+            {c.descripcion && <p style={{ marginTop: 4 }}><strong>Descripción:</strong> {c.descripcion}</p>}
+            <p style={{ marginTop: 4 }}><strong>Cupo disponible:</strong> {c.cupoDisponible} lugares</p>
+            {c.carrera && c.carrera !== "TODAS" && <p><strong>Dirigida a:</strong> {c.carrera}</p>}
             {c.primerConferencistaNombre && (
               <div style={{ marginTop: 12, paddingTop: 10, borderTop: dm ? "1px solid rgba(40,168,90,0.2)" : "1px solid #d1d5db" }}>
-                <p style={{ marginBottom: 2 }}><strong>Conferencista: </strong> {c.primerConferencistaNombre}</p>
-                {c.primerConferencistaPerfil && (
-                  <p style={{ fontSize: 12, opacity: 0.85 }}><strong>Perfil: </strong> {c.primerConferencistaPerfil}</p>
-                )}
-                {c.primerConferencistaBio && (
-                  <p style={{ fontSize: 12, marginTop: 4 }}>
-                    <strong>Biografía: </strong> 
-                    {c.primerConferencistaBio}
-                  </p>
-                )}
+                <p><strong>Conferencista: </strong> {c.primerConferencistaNombre}</p>
+                {c.primerConferencistaPerfil && <p style={{ fontSize: 12, opacity: 0.85 }}>{c.primerConferencistaPerfil}</p>}
+                {c.primerConferencistaBio && <p style={{ fontSize: 12, marginTop: 4 }}>{c.primerConferencistaBio}</p>}
               </div>
             )}
-
-            {c.logoUrl && (
-              <img src={c.logoUrl} alt="Logo"
-                style={{ maxWidth: 90, marginTop: 12, borderRadius: 6 }} />
-            )}
-
-            {/* Botones admin */}
+            {c.logoUrl && <img src={c.logoUrl} alt="Logo" style={{ maxWidth: 90, marginTop: 12, borderRadius: 6 }} />}
             <div style={{ display: "flex", gap: 8, marginTop: 14 }}>
-              <button onClick={onEditar} style={btnStyle(dm ? "#28a85a" : "#f97316", "8px 18px", 12)}>
-                Editar
-              </button>
-              <button onClick={onEliminar} style={btnStyle("#ef4444", "8px 18px", 12)}>
-                Eliminar
-              </button>
+              <button onClick={onEditar} style={btnStyle(dm ? "#28a85a" : "#f97316", "8px 18px", 12)}>Editar</button>
+              <button onClick={onEliminar} style={btnStyle("#ef4444", "8px 18px", 12)}>Eliminar</button>
             </div>
           </div>
         )}
       </div>
-      {/* ✅ Eliminado Toast de aquí */}
     </div>
   );
 }
 
-// ── SidebarLink ───────────────────────────────────────────────────────────────
 function SidebarLink({ label, onClick, dm }) {
   const [hover, setHover] = useState(false);
   return (
@@ -654,7 +652,6 @@ function SidebarLink({ label, onClick, dm }) {
   );
 }
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
 function btnStyle(bg, padding = "8px 16px", fontSize = 13) {
   return {
     background: bg, color: "#fff",

@@ -61,6 +61,7 @@ export default function NuevaConferencia() {
   const [enviando, setEnviando]       = useState(false);
   const [errorMsg, setErrorMsg]       = useState(null);
   const [confirmarCancelar, setConfirmarCancelar] = useState(false);
+  const { darkMode: dm, toggleDarkMode } = useAuth();
 
   useEffect(() => {
     getSemanaActiva()
@@ -72,7 +73,6 @@ export default function NuevaConferencia() {
     const { name, value } = e.target;
     setForm(prev => {
       const updated = { ...prev, [name]: value };
-      // Al cambiar escenario, rellenar el cupo con el máximo del escenario
       if (name === "escenario" && value && CUPO_POR_ESCENARIO[value] !== undefined) {
         updated.cupo = String(CUPO_POR_ESCENARIO[value]);
       }
@@ -111,7 +111,6 @@ export default function NuevaConferencia() {
     setErrorMsg(null);
     setEnviando(true);
     try {
-      // Subir imágenes al backend si el usuario las seleccionó
       setSubiendoImg(true);
       const [fotoUrl, logoUrlFinal] = await Promise.all([
         photoFile ? subirImagen(photoFile, "conferencistas") : Promise.resolve(null),
@@ -157,17 +156,15 @@ export default function NuevaConferencia() {
   const isEmpty = !form.nombre && !form.descripcion && !form.tipo &&
     !form.confNombre && !form.confPerfil && !photoURL && !logoURL;
 
-  const { darkMode: dm, toggleDarkMode } = useAuth();
-
   const theme = {
     topbar:      dm ? "#111"                    : "#f0f2f0",
-    panelBg:     dm ? "rgba(0,0,0,0.95)"     : "#ffffff",
+    panelBg:     dm ? "rgba(0,0,0,0.95)"       : "#ffffff",
     panelBlur:   "blur(10px)",
-    text:        dm ? "#c8d4c8"                 : "#000000",
-    muted:       dm ? "#8a9e8a"                 : "#000000",
-    inputBg:     dm ? "#000000"                 : "#ffffff",
-    inputBorder: dm ? "#28a85a"                 : "#f97316",
-    inputText:   dm ? "#c8d4c8"                 : "#000000",
+    text:        dm ? "#c8d4c8"                : "#000000",
+    muted:       dm ? "#8a9e8a"                : "#666666",
+    inputBg:     dm ? "#000000"                : "#ffffff",
+    inputBorder: dm ? "#28a85a"                : "#f97316",
+    inputText:   dm ? "#c8d4c8"                : "#000000",
   };
 
   const opcionesDias = semana
@@ -180,14 +177,12 @@ export default function NuevaConferencia() {
       fontFamily: "'DM Sans', system-ui, sans-serif",
       background: dm ? "#000000" : "#f0f2f0",
     }}>
-
-      {/* ── TOPBAR ── */}
+      {/* TOPBAR */}
       <div className="simple-topbar" style={{
         background: theme.topbar, color: dm ? "#c8d4c8" : "#1a1a1a",
         padding: "8px 18px", fontSize: 14, fontWeight: 500,
         display: "flex", justifyContent: "space-between", alignItems: "center",
       }}>
-        {/* Logo en lugar del botón Volver */}
         <img src={LOGO_UMB} alt="UMB" style={{ height: 36 }}
           onError={e => {
             e.target.style.display = "none";
@@ -195,11 +190,9 @@ export default function NuevaConferencia() {
           }}
         />
         <span style={{ display: "none", background: "#28a85a", color: "#fff", fontWeight: 700, fontSize: 13, padding: "3px 10px", borderRadius: 5 }}>UMB</span>
-
         <span>Nueva Conferencia</span>
-
         <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13 }}>
-          Modo oscuro
+          <span className="darkmode-label">Modo oscuro</span>
           <button onClick={toggleDarkMode} style={{
             width: 36, height: 20, borderRadius: 10,
             background: dm ? "#4ade80" : "#555",
@@ -210,65 +203,28 @@ export default function NuevaConferencia() {
         </div>
       </div>
 
-      {/* Aviso si no hay semana activa */}
       {semanaError && (
         <div style={{ background: "#fef2f2", color: "#ef4444", padding: "10px 24px", fontSize: 13, textAlign: "center" }}>
           ⚠️ {semanaError}
         </div>
       )}
 
-      {/* ── GRID PRINCIPAL ── */}
-      <div className="form-row-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, padding: 20, flex: 1 }}>
-
-        {/* Panel previsualización */}
-        <div style={{
-          background: theme.panelBg, borderRadius: 16, padding: 24,
-          backdropFilter: theme.panelBlur, WebkitBackdropFilter: theme.panelBlur,
-          border: dm ? "1px solid rgba(40,168,90,0.3)" : "1px solid #d1d5db",
-          boxShadow: "0 4px 24px rgba(30,90,50,0.12)",
-        }}>
-          <h2 style={{ textAlign: "center", fontSize: 16, fontWeight: 600, color: theme.text, marginBottom: 20, letterSpacing: "0.05em" }}>
-            PREVISUALIZACIÓN
-          </h2>
-          {isEmpty ? (
-            <p style={{ color: theme.muted, fontSize: 13, fontStyle: "italic" }}>
-              Completa el formulario para ver la previsualización...
-            </p>
-          ) : (
-            <div style={{ fontSize: 13, color: theme.text, lineHeight: 1.6 }}>
-              {form.tipo    && <p style={{ fontWeight: 700, fontSize: 14 }}>{TIPOS.find(t => t.value === form.tipo)?.label}</p>}
-              {form.nombre  && <p style={{ fontWeight: 600, fontSize: 15, marginTop: 2 }}>{form.nombre}</p>}
-              {form.descripcion && <p style={{ color: theme.muted, fontStyle: "italic", marginTop: 2 }}>Descripción: {form.descripcion}</p>}
-              {form.dia && semana && (
-                <p style={{ color: theme.muted, fontStyle: "italic", marginTop: 2 }}>
-                  Fecha: {formatearFecha(semana.fechaInicio, parseInt(form.dia)) || `Día ${form.dia}`}
-                </p>
-              )}
-              {(form.horaInicio || form.horaFin) && (
-                <p style={{ color: theme.muted, fontStyle: "italic", marginTop: 2 }}>
-                  Horario: {form.horaInicio || "?"} – {form.horaFin || "?"}
-                </p>
-              )}
-              {form.escenario && <p style={{ color: theme.muted, fontStyle: "italic", marginTop: 2 }}>Lugar: {ESCENARIOS.find(e => e.value === form.escenario)?.label}</p>}
-              {form.cupo      && <p style={{ color: theme.muted, fontStyle: "italic", marginTop: 2 }}>Cupo: {form.cupo} personas</p>}
-              {form.carrera && form.carrera !== "TODAS" && (
-                <p style={{ color: theme.muted, fontStyle: "italic", marginTop: 2 }}>Carrera: {CARRERAS.find(c => c.value === form.carrera)?.label}</p>
-              )}
-              {photoURL && (
-                <img src={photoURL} alt="Foto" style={{ width: 70, height: 70, borderRadius: "50%", objectFit: "cover", marginTop: 10, border: "2px solid #28a85a" }} />
-              )}
-              {form.confNombre && <p style={{ fontWeight: 600, marginTop: 10 }}>{form.confNombre}</p>}
-              {form.confPerfil && <p style={{ color: theme.muted, fontStyle: "italic", marginTop: 2 }}>Perfil: {form.confPerfil}</p>}
-              {form.confBio    && <p style={{ color: theme.muted, fontStyle: "italic", marginTop: 2 }}>Biografía: {form.confBio}</p>}
-              {logoURL && <img src={logoURL} alt="Logo" style={{ maxWidth: 90, marginTop: 10, borderRadius: 6 }} />}
-            </div>
-          )}
-        </div>
-
-        {/* Panel formulario */}
-        <div style={{
-          background: theme.panelBg, borderRadius: 16, padding: 24, overflowY: "auto",
-          backdropFilter: theme.panelBlur, WebkitBackdropFilter: theme.panelBlur,
+      {/* GRID PRINCIPAL - Desktop: dos columnas, Mobile: una columna con orden invertido */}
+      <div className="form-container" style={{
+        display: "grid",
+        gridTemplateColumns: "1fr 1fr",
+        gap: 20,
+        padding: 20,
+        flex: 1,
+      }}>
+        {/* Panel formulario - en móvil va arriba */}
+        <div className="form-panel" style={{
+          background: theme.panelBg,
+          borderRadius: 16,
+          padding: 24,
+          overflowY: "auto",
+          backdropFilter: theme.panelBlur,
+          WebkitBackdropFilter: theme.panelBlur,
           border: dm ? "1px solid rgba(40,168,90,0.3)" : "1px solid #d1d5db",
           boxShadow: "0 4px 24px rgba(30,90,50,0.12)",
         }}>
@@ -345,7 +301,7 @@ export default function NuevaConferencia() {
               />
               {form.escenario && (
                 <span style={{ fontSize: 11, color: dm ? "#8a9e8a" : "#f97316", fontStyle: "italic" }}>
-                  Máx. {CUPO_POR_ESCENARIO[form.escenario]} personas para este escenario
+                  Máx. {CUPO_POR_ESCENARIO[form.escenario]} personas
                 </span>
               )}
             </div>
@@ -371,10 +327,9 @@ export default function NuevaConferencia() {
             <textarea style={{ ...inputStyle(theme), height: 60, resize: "none" }} name="confBio" value={form.confBio} onChange={handleChange} placeholder="Breve biografía del conferencista" />
           </FormRow>
 
-          {/* Archivos — sin CV */}
-          <div style={{ display: "flex", gap: 24, justifyContent: "center", marginTop: 14, }}>
+          <div style={{ display: "flex", gap: 24, justifyContent: "center", marginTop: 14 }}>
             <FileUpload label="Fotografía" accept="image/*" onChange={handlePhoto} dm={dm} />
-            <FileUpload label="Logo"       accept="image/*" onChange={handleLogo}  dm={dm} />
+            <FileUpload label="Logo" accept="image/*" onChange={handleLogo} dm={dm} />
           </div>
 
           {errorMsg && (
@@ -391,9 +346,62 @@ export default function NuevaConferencia() {
             <button onClick={() => setConfirmarCancelar(true)} style={btnStyle("#64748b")}>Cancelar</button>
           </div>
         </div>
+
+        {/* Panel previsualización - en móvil va abajo */}
+        <div className="preview-panel" style={{
+          background: theme.panelBg,
+          borderRadius: 16,
+          padding: 24,
+          backdropFilter: theme.panelBlur,
+          WebkitBackdropFilter: theme.panelBlur,
+          border: dm ? "1px solid rgba(40,168,90,0.3)" : "1px solid #d1d5db",
+          boxShadow: "0 4px 24px rgba(30,90,50,0.12)",
+          height: "fit-content",
+        }}>
+          <h2 style={{ textAlign: "center", fontSize: 16, fontWeight: 600, color: theme.text, marginBottom: 20, letterSpacing: "0.05em" }}>
+            PREVISUALIZACIÓN
+          </h2>
+          {isEmpty ? (
+            <p style={{ color: theme.muted, fontSize: 13, fontStyle: "italic", textAlign: "center" }}>
+              Completa el formulario para ver la previsualización...
+            </p>
+          ) : (
+            <div style={{ fontSize: 13, color: theme.text, lineHeight: 1.6 }}>
+              {form.tipo && <p style={{ fontWeight: 700, fontSize: 14, color: "#f97316" }}>{TIPOS.find(t => t.value === form.tipo)?.label}</p>}
+              {form.nombre && <p style={{ fontWeight: 600, fontSize: 15, marginTop: 2 }}>{form.nombre}</p>}
+              {form.descripcion && <p style={{ color: theme.muted, fontStyle: "italic", marginTop: 2 }}>📝 {form.descripcion}</p>}
+              {form.dia && semana && (
+                <p style={{ color: theme.muted, marginTop: 2 }}>📅 {formatearFecha(semana.fechaInicio, parseInt(form.dia)) || `Día ${form.dia}`}</p>
+              )}
+              {(form.horaInicio || form.horaFin) && (
+                <p style={{ color: theme.muted, marginTop: 2 }}>⏰ {form.horaInicio || "?"} – {form.horaFin || "?"} hrs</p>
+              )}
+              {form.escenario && <p style={{ color: theme.muted, marginTop: 2 }}>📍 {ESCENARIOS.find(e => e.value === form.escenario)?.label}</p>}
+              {form.cupo && <p style={{ color: theme.muted, marginTop: 2 }}>👥 Cupo: {form.cupo} personas</p>}
+              {form.carrera && form.carrera !== "TODAS" && (
+                <p style={{ color: theme.muted, marginTop: 2 }}>🎓 {CARRERAS.find(c => c.value === form.carrera)?.label}</p>
+              )}
+              
+              {(photoURL || form.confNombre) && (
+                <div style={{ marginTop: 12, paddingTop: 10, borderTop: dm ? "1px solid rgba(40,168,90,0.2)" : "1px solid #d1d5db" }}>
+                  {photoURL && (
+                    <img src={photoURL} alt="Foto" style={{ width: 60, height: 60, borderRadius: "50%", objectFit: "cover", marginBottom: 8, border: "2px solid #28a85a" }} />
+                  )}
+                  {form.confNombre && <p style={{ fontWeight: 600 }}>👤 {form.confNombre}</p>}
+                  {form.confPerfil && <p style={{ color: theme.muted, fontSize: 12 }}>{form.confPerfil}</p>}
+                  {form.confBio && <p style={{ color: theme.muted, fontSize: 12, marginTop: 4 }}>{form.confBio}</p>}
+                </div>
+              )}
+              {logoURL && (
+                <div style={{ marginTop: 10 }}>
+                  <img src={logoURL} alt="Logo" style={{ maxWidth: 80, borderRadius: 6 }} />
+                </div>
+              )}
+            </div>
+          )}
+        </div>
       </div>
 
-      {/* ── MODAL CONFIRMAR CANCELAR ── */}
       {confirmarCancelar && (
         <div style={{
           position: "fixed", inset: 0, zIndex: 500,
@@ -414,18 +422,8 @@ export default function NuevaConferencia() {
               Se perderán todos los datos ingresados.
             </p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center" }}>
-              <button
-                onClick={() => setConfirmarCancelar(false)}
-                style={btnStyle("#64748b")}
-              >
-                Seguir editando
-              </button>
-              <button
-                onClick={handleCancelar}
-                style={btnStyle("#ef4444")}
-              >
-                Sí, cancelar
-              </button>
+              <button onClick={() => setConfirmarCancelar(false)} style={btnStyle("#64748b")}>Seguir editando</button>
+              <button onClick={handleCancelar} style={btnStyle("#ef4444")}>Sí, cancelar</button>
             </div>
           </div>
         </div>
@@ -435,13 +433,31 @@ export default function NuevaConferencia() {
         Todos los derechos reservados 2026.
       </footer>
       {toastProps && <Toast {...toastProps} />}
+
+      <style>{`
+        @media (max-width: 768px) {
+          .form-container {
+            display: flex !important;
+            flex-direction: column !important;
+          }
+          .form-panel {
+            order: 1 !important;
+          }
+          .preview-panel {
+            order: 2 !important;
+          }
+          .darkmode-label {
+            display: none !important;
+          }
+        }
+      `}</style>
     </div>
   );
 }
 
 function SectionLabel({ label, theme, first }) {
   return (
-    <p style={{ fontSize: 12, fontWeight: 600, color: theme.muted, textAlign: "center", margin: first ? "0 0 10px" : "14px 0 8px", borderTop: first ? "none" : `1px solid rgba(255,255,255,0.25)`, paddingTop: first ? 0 : 12 }}>
+    <p style={{ fontSize: 12, fontWeight: 600, color: theme.muted, textAlign: "center", margin: first ? "0 0 10px" : "14px 0 8px", borderTop: first ? "none" : `1px solid ${theme.inputBorder}30`, paddingTop: first ? 0 : 12 }}>
       {label}
     </p>
   );
@@ -449,7 +465,7 @@ function SectionLabel({ label, theme, first }) {
 
 function FormRow({ label, children, theme, alignTop }) {
   return (
-    <div style={{ display: "flex", gap: 10, marginBottom: 10, alignItems: alignTop ? "flex-start" : "center" }}>
+    <div style={{ display: "flex", gap: 10, marginBottom: 10, alignItems: alignTop ? "flex-start" : "center", flexWrap: "wrap" }}>
       <span style={{ fontSize: 13, color: theme.text, minWidth: 82, paddingTop: alignTop ? 6 : 0 }}>{label}</span>
       {children}
     </div>
@@ -494,14 +510,11 @@ function btnStyle(bg) {
   };
 }
 
-// Componente reutilizable — puedes ponerlo al final del archivo o en un archivo aparte
 function TimeSelect({ value, onChange, name, minHour, maxHour, theme }) {
-  const hours   = Array.from({ length: maxHour - minHour + 1 }, (_, i) => minHour + i);
+  const hours = Array.from({ length: maxHour - minHour + 1 }, (_, i) => minHour + i);
   const minutes = [0, 10, 20, 30, 40, 50];
 
-  const [selHour, selMin] = value
-    ? value.split(":").map(Number)
-    : [minHour, 0];
+  const [selHour, selMin] = value ? value.split(":").map(Number) : [minHour, 0];
 
   const handleHour = (e) => {
     const h = e.target.value;
@@ -519,17 +532,13 @@ function TimeSelect({ value, onChange, name, minHour, maxHour, theme }) {
     <div style={{ display: "flex", gap: 4, alignItems: "center", flex: 1 }}>
       <select style={inputStyle(theme)} value={String(selHour).padStart(2, "0")} onChange={handleHour}>
         {hours.map(h => (
-          <option key={h} value={String(h).padStart(2, "0")}>
-            {String(h).padStart(2, "0")}
-          </option>
+          <option key={h} value={String(h).padStart(2, "0")}>{String(h).padStart(2, "0")}</option>
         ))}
       </select>
       <span style={{ color: theme.text, fontWeight: 600 }}>:</span>
       <select style={inputStyle(theme)} value={String(selMin).padStart(2, "0")} onChange={handleMin}>
         {minutes.map(m => (
-          <option key={m} value={String(m).padStart(2, "0")}>
-            {String(m).padStart(2, "0")}
-          </option>
+          <option key={m} value={String(m).padStart(2, "0")}>{String(m).padStart(2, "0")}</option>
         ))}
       </select>
     </div>

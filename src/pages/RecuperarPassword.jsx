@@ -56,12 +56,11 @@ export default function RecuperarPassword() {
         <a
           onClick={() => navigate("/login")}
           style={{
-            color: "#fff",
+            color: dm ? "#fff" : "#000",
             textDecoration: "none",
             fontSize: 14,
             fontWeight: 600,
-            cursor: "pointer",
-            textShadow: "0 1px 4px rgba(0,0,0,0.5)",
+            cursor: "pointer",            
             display: "flex",
             alignItems: "center",
             gap: 6,
@@ -97,7 +96,7 @@ export default function RecuperarPassword() {
 
         {/* Derecha: Modo oscuro */}
         <div style={{ display: "flex", alignItems: "center", gap: 8, color: dm ? "#c8d4c8" : "#1a1a1a", fontSize: 13 }}>
-          <span style={{ textShadow: "0 1px 4px rgba(0,0,0,0.5)" }}>Modo oscuro</span>
+          <span >Modo oscuro</span>
           <button
             onClick={toggleDarkMode}
             style={{
