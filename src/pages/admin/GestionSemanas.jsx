@@ -6,6 +6,8 @@ import {
 } from "../../api/semanaService";
 import { subirImagen } from "../../api/uploadService";
 import { useAuth } from "../../context/AuthContext";
+import Toast from "../../components/Toast";
+import { useToast } from "../../components/useToast";
 
 // ── Agregar actualizarSemana al import cuando lo tengas en semanaService.js ──
 // import { ..., actualizarSemana } from "../../api/semanaService";
@@ -123,6 +125,7 @@ export default function GestionSemanas() {
   const [logoJornadaPreview, setLogoJornadaPreview] = useState(null);
   const [logoUesPreview, setLogoUesPreview] = useState(null);
   const { darkMode: dm, toggleDarkMode } = useAuth();
+  const { toastProps, mostrarToast } = useToast();
 
   const handleLogoFile = (setter, previewSetter) => (e) => {
     const file = e.target.files[0];
@@ -216,7 +219,7 @@ export default function GestionSemanas() {
       await cargarSemanas();
       setConfirmar(null);
     } catch (err) {
-      alert(err.response?.data?.mensaje || "Error al realizar la operación.");
+      mostrarToast(err.response?.data?.mensaje || "Error al realizar la operación.", "error");
       setConfirmar(null);
     }
   };
@@ -595,6 +598,7 @@ export default function GestionSemanas() {
       <footer style={{ textAlign: "center", fontSize: 12, color: dm ? "#8a9e8a" : "#666666", padding: "12px" }}>
         Todos los derechos reservados 2026.
       </footer>
+      {toastProps && <Toast {...toastProps} />}
     </div>
   );
 }

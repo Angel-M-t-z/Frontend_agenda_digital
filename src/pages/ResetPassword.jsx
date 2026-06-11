@@ -61,17 +61,8 @@ export default function ResetPassword() {
       position: "relative",
     }}>
 
-      {/* Fondo */}
-      <div style={{
-        position: "fixed", inset: 0, zIndex: -2,
-        backgroundImage: `url(${FONDO})`,
-        backgroundSize: "cover", backgroundPosition: "center",
-      }} />
-      <div style={{
-        position: "fixed", inset: 0, zIndex: -1,
-        background: dm ? "rgba(0,0,0,0.0)" : "rgba(0,0,0,0.0)",
-        transition: "background 0.3s",
-      }} />
+      {/* FONDO */}
+      <div style={{ position: "fixed", inset: 0, zIndex: -2, background: dm ? "#000000" : "#ffffff", transition: "background 0.3s" }} />
 
       {/* ── TOPBAR ── */}
       <header style={{
@@ -81,7 +72,7 @@ export default function ResetPassword() {
         justifyContent: "space-between",
         padding: "12px 28px",
         background: "transparent",
-        zIndex: 10,
+        zIndex: 10,        
       }}>
         {/* Izquierda */}
         <a
@@ -150,6 +141,7 @@ export default function ResetPassword() {
           padding: "36px 32px",
           width: "100%", maxWidth: 360,
           boxShadow: "0 8px 32px rgba(0,0,0,0.18)",
+          border: dm ? "2px solid #28a85a" : "2px solid #f97316",
         }}>
 
           {/* ── Token inválido ── */}

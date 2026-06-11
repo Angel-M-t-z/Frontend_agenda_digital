@@ -4,6 +4,8 @@ import { useNavigate } from "react-router-dom";
 import { getSemanaActiva, crearConferencia } from "../../api/semanaService";
 import { subirImagen } from "../../api/uploadService";
 import { useAuth } from "../../context/AuthContext";
+import Toast from "../../components/Toast";
+import { useToast } from "../../components/useToast";
 
 const TIPOS = [
   { label: "Inauguración", value: "INAUGURACION" },
@@ -47,6 +49,7 @@ const LOGO_UMB = "/img/umb_logo.png";
 
 export default function NuevaConferencia() {
   const navigate = useNavigate();
+  const { toastProps, mostrarToast } = useToast();
   const [semana, setSemana]           = useState(null);
   const [semanaError, setSemanaError] = useState(null);
   const [form, setForm]               = useState(initialForm);
@@ -136,8 +139,8 @@ export default function NuevaConferencia() {
         }] : [],
       };
       await crearConferencia(semana.id, payload);
-      alert(`Conferencia "${form.nombre}" creada exitosamente.`);
-      navigate("/admin/conferencias");
+      mostrarToast(`Conferencia "${form.nombre}" creada exitosamente.`, "exito");
+      setTimeout(() => navigate("/admin/conferencias"), 1800);
     } catch (err) {
       const status = err.response?.status;
       setErrorMsg(
@@ -431,6 +434,7 @@ export default function NuevaConferencia() {
       <footer style={{ textAlign: "center", fontSize: 12, color: theme.muted, padding: "10px", borderTop: dm ? "1px solid rgba(40,168,90,0.15)" : "1px solid #d1d5db" }}>
         Todos los derechos reservados 2026.
       </footer>
+      {toastProps && <Toast {...toastProps} />}
     </div>
   );
 }

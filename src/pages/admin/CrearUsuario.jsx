@@ -3,6 +3,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { crearUsuario } from "../../api/usuarioService";
 import { useAuth } from "../../context/AuthContext";
+import Toast from "../../components/Toast";
+import { useToast } from "../../components/useToast";
 
 const LOGO_UMB = "/img/umb_logo.png";
 const FONDO    = "/img/fondo_claro.jpg";
@@ -34,6 +36,7 @@ export default function CrearUsuario() {
   const [enviando, setEnviando] = useState(false);
   const [errorMsg, setErrorMsg] = useState(null);
   const { darkMode: dm, toggleDarkMode } = useAuth();
+  const { toastProps, mostrarToast } = useToast();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -82,8 +85,8 @@ export default function CrearUsuario() {
       };
 
       await crearUsuario(payload);
-      alert(`Usuario "${form.nombre}" creado exitosamente.`);
-      navigate("/admin/conferencias"); 
+      mostrarToast(`Usuario "${form.nombre}" creado exitosamente.`, "exito");
+      setTimeout(() => navigate("/admin/conferencias"), 1800);
     } catch (err) {
       const status = err.response?.status;
       setErrorMsg(
@@ -260,6 +263,7 @@ export default function CrearUsuario() {
       <footer style={{ textAlign: "center", fontSize: 12, color: dm ? "#8a9e8a" : "#555555", padding: "12px", textShadow: "0 1px 4px rgba(0,0,0,0.4)" }}>
         Todos los derechos reservados 2026.
       </footer>
+      {toastProps && <Toast {...toastProps} />}
     </div>
   );
 }

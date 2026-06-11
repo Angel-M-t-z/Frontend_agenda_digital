@@ -3,6 +3,8 @@ import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getUsuario, actualizarUsuario } from "../../api/usuarioService";
 import { useAuth } from "../../context/AuthContext";
+import Toast from "../../components/Toast";
+import { useToast } from "../../components/useToast";
 
 const LOGO_UMB = "/img/umb_logo.png";
 const FONDO    = "/img/fondo_claro.jpg";
@@ -26,6 +28,7 @@ export default function EditarUsuario() {
   const [enviando, setEnviando]   = useState(false);
   const [errorMsg, setErrorMsg]   = useState(null);
   const { darkMode: dm, toggleDarkMode } = useAuth();
+  const { toastProps, mostrarToast } = useToast();
 
   // Cargar datos del usuario
   useEffect(() => {
@@ -75,8 +78,8 @@ export default function EditarUsuario() {
       };
 
       await actualizarUsuario(id, payload);
-      alert(`Usuario "${form.nombre}" actualizado exitosamente.`);
-      navigate("/admin/conferencias");
+      mostrarToast(`Usuario "${form.nombre}" actualizado exitosamente.`, "exito");
+      setTimeout(() => navigate("/admin/conferencias"), 1800);
     } catch (err) {
       const status = err.response?.status;
       setErrorMsg(
@@ -260,6 +263,7 @@ export default function EditarUsuario() {
       <footer style={{ textAlign: "center", fontSize: 12, color: dm ? "#8a9e8a" : "#555555", padding: "12px", textShadow: "0 1px 4px rgba(0,0,0,0.4)" }}>
         Todos los derechos reservados 2026.
       </footer>
+      {toastProps && <Toast {...toastProps} />}
     </div>
   );
 }

@@ -3,6 +3,8 @@ import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { getUsuarios, eliminarUsuario } from "../../api/usuarioService";
 import { useAuth } from "../../context/AuthContext";
+import Toast from "../../components/Toast";
+import { useToast } from "../../components/useToast";
 
 const LOGO_UMB = "/img/umb_logo.png";
 const FONDO    = "/img/fondo_claro.jpg";
@@ -29,6 +31,7 @@ export default function ListaUsuarios() {
   const [ordenCampo, setOrdenCampo] = useState("nombre");
   const [ordenDir, setOrdenDir]     = useState("ASC");
   const { darkMode: dm, toggleDarkMode } = useAuth();
+  const { toastProps, mostrarToast } = useToast();
 
   useEffect(() => {
     getUsuarios()
@@ -86,7 +89,7 @@ export default function ListaUsuarios() {
       setUsuarios(prev => prev.filter(u => u.id !== confirmar.id));
       setConfirmar(null);
     } catch (err) {
-      alert(err.response?.data?.mensaje || "Error al eliminar el usuario.");
+      mostrarToast(err.response?.data?.mensaje || "Error al eliminar el usuario.", "error");
       setConfirmar(null);
     }
   };
@@ -242,6 +245,7 @@ export default function ListaUsuarios() {
       <footer style={{ textAlign: "center", fontSize: 12, color: dm ? "#8a9e8a" : "#666666", padding: "12px", textShadow: "0 1px 4px rgba(0,0,0,0.4)" }}>
         Todos los derechos reservados 2026.
       </footer>
+      {toastProps && <Toast {...toastProps} />}
     </div>
   );
 }

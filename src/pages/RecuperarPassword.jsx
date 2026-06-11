@@ -39,6 +39,7 @@ export default function RecuperarPassword() {
       position: "relative",
     }}>
 
+      {/* FONDO */}
       <div style={{ position: "fixed", inset: 0, zIndex: -2, background: dm ? "#000000" : "#ffffff", transition: "background 0.3s" }} />
 
       {/* ── TOPBAR ── */}
@@ -137,7 +138,7 @@ export default function RecuperarPassword() {
 
           {/* ── PANTALLA: Correo enviado ── */}
           {enviado ? (
-            <div style={{ textAlign: "center", border: "2px solid #28a85a", }}>
+            <div style={{ textAlign: "center" }}>
               {/* Ícono de éxito */}
               <div style={{
                 width: 64, height: 64, borderRadius: "50%",

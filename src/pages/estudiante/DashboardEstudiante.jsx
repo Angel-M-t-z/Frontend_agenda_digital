@@ -5,6 +5,8 @@ import { useAuth } from "../../context/AuthContext";
 import { getSemanaActiva, getConferenciasEstudiante, descargarAgendaPdf } from "../../api/semanaService";
 import { inscribirse, cancelarInscripcion } from "../../api/inscripcionService";
 import { cambiarPassword } from "../../api/usuarioService";
+import Toast from "../../components/Toast";
+import { useToast } from "../../components/useToast";
 
 const FONDO    = "/img/fondo_claro.jpg";
 const LOGO_UMB = "/img/umb_logo.png";
@@ -71,6 +73,7 @@ export default function DashboardEstudiante() {
   const [exitoPassword, setExitoPassword] = useState(false);
   const [enviandoPass, setEnviandoPass]   = useState(false);
   const { darkMode: dm, toggleDarkMode } = useAuth();
+  const { toastProps, mostrarToast } = useToast();
 
   // ── Cargar semana activa ──────────────────────────────────────────────────
   useEffect(() => {
@@ -157,7 +160,7 @@ export default function DashboardEstudiante() {
       }
       setModalConfirm(null);
     } catch (err) {
-      alert(err.response?.data?.mensaje || "Error al procesar la solicitud.");
+      mostrarToast(err.response?.data?.mensaje || "Error al procesar la solicitud.", "error");
     } finally {
       setProcesando(false);
     }
@@ -221,7 +224,7 @@ export default function DashboardEstudiante() {
             try {
               await descargarAgendaPdf(semana.id);              
             } catch {
-              alert("Error al generar el PDF.");
+              mostrarToast("Error al generar el PDF.", "error");
             }
           }}
           style={btnStyle(dm ? "#28a85a" : "#f97316", "7px 14px", 12)}
@@ -574,6 +577,7 @@ export default function DashboardEstudiante() {
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@700&display=swap');
       `}</style>
+      {toastProps && <Toast {...toastProps} />}
     </div>
   );
 }

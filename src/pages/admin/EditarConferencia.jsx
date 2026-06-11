@@ -4,6 +4,8 @@ import { useNavigate, useParams } from "react-router-dom";
 import { getSemanaActiva, getConferencia, actualizarConferencia } from "../../api/semanaService";
 import { subirImagen } from "../../api/uploadService";
 import { useAuth } from "../../context/AuthContext";
+import Toast from "../../components/Toast";
+import { useToast } from "../../components/useToast";
 
 const TIPOS = [
   { label: "Inauguración", value: "INAUGURACION" },
@@ -67,6 +69,7 @@ export default function EditarConferencia() {
   const [subiendoImg, setSubiendoImg] = useState(false);
   const [errorMsg, setErrorMsg]       = useState(null);
   const { darkMode: dm, toggleDarkMode } = useAuth();
+  const { toastProps, mostrarToast } = useToast();
 
   useEffect(() => {
     const cargar = async () => {
@@ -189,8 +192,8 @@ export default function EditarConferencia() {
       };
 
       await actualizarConferencia(id, payload);
-      alert(`Conferencia "${form.nombre}" actualizada exitosamente.`);
-      navigate("/admin/conferencias");
+      mostrarToast(`Conferencia "${form.nombre}" actualizada exitosamente.`, "exito");
+      setTimeout(() => navigate("/admin/conferencias"), 1800);
     } catch (err) {
       const status = err.response?.status;
       setErrorMsg(
@@ -417,6 +420,7 @@ export default function EditarConferencia() {
       <footer style={{ textAlign: "center", fontSize: 12, color: theme.muted, padding: "10px", borderTop: dm ? "1px solid rgba(40,168,90,0.15)" : "1px solid #d1d5db" }}>
         Todos los derechos reservados 2026.
       </footer>
+      {toastProps && <Toast {...toastProps} />}
     </div>
   );
 }

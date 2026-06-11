@@ -4,6 +4,8 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { getSemanaActiva, getConferencias, eliminarConferencia, descargarAgendaPdf } from "../../api/semanaService";
 import { cambiarPassword } from "../../api/usuarioService"
+import Toast from "../../components/Toast";
+import { useToast } from "../../components/useToast";
 
 const FONDO    = "/img/fondo_claro.jpg";
 const LOGO_UMB = "/img/umb_logo.png";
@@ -50,6 +52,7 @@ export default function DashboardAdmin() {
   const [exitoPassword, setExitoPassword] = useState(false);
   const [enviandoPass, setEnviandoPass]   = useState(false);
   const { darkMode: dm, toggleDarkMode } = useAuth();
+  const { toastProps, mostrarToast } = useToast();
 
   // ── Cargar semana activa ──────────────────────────────────────────────────
   useEffect(() => {
@@ -101,7 +104,7 @@ export default function DashboardAdmin() {
       setExpandida(null);
       setConfirmEliminar(null);
     } catch {
-      alert("Error al eliminar la conferencia.");
+      mostrarToast("Error al eliminar la conferencia.", "error");
     }
   };
 
@@ -173,7 +176,7 @@ export default function DashboardAdmin() {
               try {
                 await descargarAgendaPdf(semana.id);
               } catch {
-                alert("Error al generar el PDF.");
+                mostrarToast("Error al generar el PDF.", "error");
               }
             }
           }}
@@ -510,6 +513,9 @@ export default function DashboardAdmin() {
         </div>
       )}
 
+      {/* ✅ Toast GLOBAL - movido aquí desde TarjetaAdmin */}
+      {toastProps && <Toast {...toastProps} />}
+
       <footer style={{ textAlign: "center", fontSize: 12, color: dm ? "#8a9e8a" : "#777777", padding: 14 }}>
         Todos los derechos reservados 2026.
       </footer>
@@ -522,6 +528,7 @@ export default function DashboardAdmin() {
 }
 
 // ── Tarjeta de conferencia para admin ─────────────────────────────────────────
+// ✅ Eliminado toastProps de este componente
 function TarjetaAdmin({ conferencia: c, expandida, dm, onExpand, onEditar, onEliminar }) {
   return (
     <div onClick={onExpand} className="tarjeta-conferencia" style={{
@@ -559,7 +566,7 @@ function TarjetaAdmin({ conferencia: c, expandida, dm, onExpand, onEditar, onEli
         </p>
         {c.primerConferencistaNombre && (
           <p style={{ fontSize: 12, marginBottom: 2 }}>
-            {expandida ? "" : c.primerConferencistaNombre }
+            {expandida ? "" : c.primerConferencistaNombre}
           </p>
         )}
         <p style={{ fontSize: 12 }}>
@@ -592,11 +599,11 @@ function TarjetaAdmin({ conferencia: c, expandida, dm, onExpand, onEditar, onEli
               <div style={{ marginTop: 12, paddingTop: 10, borderTop: dm ? "1px solid rgba(40,168,90,0.2)" : "1px solid #d1d5db" }}>
                 <p style={{ marginBottom: 2 }}><strong>Conferencista: </strong> {c.primerConferencistaNombre}</p>
                 {c.primerConferencistaPerfil && (
-                  <p style={{ fontSize: 12, opacity: 0.85 }}><strong>Perlfil: </strong> {c.primerConferencistaPerfil}</p>
+                  <p style={{ fontSize: 12, opacity: 0.85 }}><strong>Perfil: </strong> {c.primerConferencistaPerfil}</p>
                 )}
                 {c.primerConferencistaBio && (
                   <p style={{ fontSize: 12, marginTop: 4 }}>
-                    <strong>Biografia: </strong> 
+                    <strong>Biografía: </strong> 
                     {c.primerConferencistaBio}
                   </p>
                 )}
@@ -620,6 +627,7 @@ function TarjetaAdmin({ conferencia: c, expandida, dm, onExpand, onEditar, onEli
           </div>
         )}
       </div>
+      {/* ✅ Eliminado Toast de aquí */}
     </div>
   );
 }
