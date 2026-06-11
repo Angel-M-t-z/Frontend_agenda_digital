@@ -24,6 +24,12 @@ const CARRERAS = [
   { label: "Licenciatura en Contaduría",               value: "CONTADURIA"},
 ];
 
+const CUPO_POR_ESCENARIO = {
+  AULA_MAGNA:       100,
+  ZONA_DE_CULTIVOS: 150,
+  SALA_DE_COMPUTO:  20,
+};
+
 const initialForm = {
   dia: "", horaInicio: "", horaFin: "", nombre: "",
   descripcion: "", tipo: "", escenario: "", cupo: "",
@@ -61,7 +67,14 @@ export default function NuevaConferencia() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setForm(prev => ({ ...prev, [name]: value }));
+    setForm(prev => {
+      const updated = { ...prev, [name]: value };
+      // Al cambiar escenario, rellenar el cupo con el máximo del escenario
+      if (name === "escenario" && value && CUPO_POR_ESCENARIO[value] !== undefined) {
+        updated.cupo = String(CUPO_POR_ESCENARIO[value]);
+      }
+      return updated;
+    });
   };
 
   const handlePhoto = useCallback((e) => {
@@ -84,6 +97,13 @@ export default function NuevaConferencia() {
     if (!form.tipo)       { setErrorMsg("El tipo es requerido."); return; }
     if (!form.escenario)  { setErrorMsg("El escenario es requerido."); return; }
     if (!form.cupo)       { setErrorMsg("El cupo es requerido."); return; }
+
+    const cupoMax = CUPO_POR_ESCENARIO[form.escenario];
+    if (cupoMax !== undefined && parseInt(form.cupo) > cupoMax) {
+      setErrorMsg(`El escenario seleccionado tiene un máximo de ${cupoMax} personas.`);
+      return;
+    }
+    if (parseInt(form.cupo) < 1) { setErrorMsg("El cupo debe ser al menos 1."); return; }
 
     setErrorMsg(null);
     setEnviando(true);
@@ -137,14 +157,14 @@ export default function NuevaConferencia() {
   const { darkMode: dm, toggleDarkMode } = useAuth();
 
   const theme = {
-    topbar:      dm ? "#111"                    : "#2d2d2d",
-    panelBg:     dm ? "rgba(20,60,35,0.82)"     : "rgba(160,240,190,0.60)",
+    topbar:      dm ? "#111"                    : "#f0f2f0",
+    panelBg:     dm ? "rgba(0,0,0,0.95)"     : "#ffffff",
     panelBlur:   "blur(10px)",
-    text:        dm ? "#e8f5ee"                 : "#0f1c14",
-    muted:       dm ? "#8abda0"                 : "#2d4a36",
-    inputBg:     dm ? "#1e293b"                 : "#ffffff",
-    inputBorder: dm ? "#334155"                 : "#a8d5b5",
-    inputText:   dm ? "#f1f5f9"                 : "#1e293b",
+    text:        dm ? "#c8d4c8"                 : "#000000",
+    muted:       dm ? "#8a9e8a"                 : "#000000",
+    inputBg:     dm ? "#000000"                 : "#ffffff",
+    inputBorder: dm ? "#28a85a"                 : "#f97316",
+    inputText:   dm ? "#c8d4c8"                 : "#000000",
   };
 
   const opcionesDias = semana
@@ -155,16 +175,12 @@ export default function NuevaConferencia() {
     <div style={{
       display: "flex", flexDirection: "column", minHeight: "100vh",
       fontFamily: "'DM Sans', system-ui, sans-serif",
-      backgroundImage: 'url("/img/fondo_claro.jpg")',
-      backgroundSize: "cover", backgroundPosition: "center",
-      backgroundAttachment: "fixed",
-      backgroundColor: dm ? "rgba(0,0,0,0.65)" : "rgba(230,250,235,0.30)",
-      backgroundBlendMode: "overlay",
+      background: dm ? "#000000" : "#f0f2f0",
     }}>
 
       {/* ── TOPBAR ── */}
       <div className="simple-topbar" style={{
-        background: theme.topbar, color: "#fff",
+        background: theme.topbar, color: dm ? "#c8d4c8" : "#1a1a1a",
         padding: "8px 18px", fontSize: 14, fontWeight: 500,
         display: "flex", justifyContent: "space-between", alignItems: "center",
       }}>
@@ -175,7 +191,7 @@ export default function NuevaConferencia() {
             e.target.nextSibling.style.display = "inline-block";
           }}
         />
-        <span style={{ display: "none", background: "#3ecf76", color: "#fff", fontWeight: 700, fontSize: 13, padding: "3px 10px", borderRadius: 5 }}>UMB</span>
+        <span style={{ display: "none", background: "#28a85a", color: "#fff", fontWeight: 700, fontSize: 13, padding: "3px 10px", borderRadius: 5 }}>UMB</span>
 
         <span>Nueva Conferencia</span>
 
@@ -205,7 +221,7 @@ export default function NuevaConferencia() {
         <div style={{
           background: theme.panelBg, borderRadius: 16, padding: 24,
           backdropFilter: theme.panelBlur, WebkitBackdropFilter: theme.panelBlur,
-          border: "1px solid rgba(255,255,255,0.22)",
+          border: dm ? "1px solid rgba(40,168,90,0.3)" : "1px solid #d1d5db",
           boxShadow: "0 4px 24px rgba(30,90,50,0.12)",
         }}>
           <h2 style={{ textAlign: "center", fontSize: 16, fontWeight: 600, color: theme.text, marginBottom: 20, letterSpacing: "0.05em" }}>
@@ -236,7 +252,7 @@ export default function NuevaConferencia() {
                 <p style={{ color: theme.muted, fontStyle: "italic", marginTop: 2 }}>Carrera: {CARRERAS.find(c => c.value === form.carrera)?.label}</p>
               )}
               {photoURL && (
-                <img src={photoURL} alt="Foto" style={{ width: 70, height: 70, borderRadius: "50%", objectFit: "cover", marginTop: 10, border: "2px solid #3ecf76" }} />
+                <img src={photoURL} alt="Foto" style={{ width: 70, height: 70, borderRadius: "50%", objectFit: "cover", marginTop: 10, border: "2px solid #28a85a" }} />
               )}
               {form.confNombre && <p style={{ fontWeight: 600, marginTop: 10 }}>{form.confNombre}</p>}
               {form.confPerfil && <p style={{ color: theme.muted, fontStyle: "italic", marginTop: 2 }}>Perfil: {form.confPerfil}</p>}
@@ -250,7 +266,7 @@ export default function NuevaConferencia() {
         <div style={{
           background: theme.panelBg, borderRadius: 16, padding: 24, overflowY: "auto",
           backdropFilter: theme.panelBlur, WebkitBackdropFilter: theme.panelBlur,
-          border: "1px solid rgba(255,255,255,0.22)",
+          border: dm ? "1px solid rgba(40,168,90,0.3)" : "1px solid #d1d5db",
           boxShadow: "0 4px 24px rgba(30,90,50,0.12)",
         }}>
           <h2 style={{ textAlign: "center", fontSize: 16, fontWeight: 600, color: theme.text, marginBottom: 16, letterSpacing: "0.05em" }}>
@@ -315,7 +331,21 @@ export default function NuevaConferencia() {
           </FormRow>
 
           <FormRow label="Cupo:" theme={theme}>
-            <input style={inputStyle(theme)} type="number" name="cupo" value={form.cupo} onChange={handleChange} placeholder="Número de lugares disponibles" min="1" />
+            <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 3 }}>
+              <input
+                style={inputStyle(theme)}
+                type="number" name="cupo" value={form.cupo}
+                onChange={handleChange}
+                placeholder="Número de lugares disponibles"
+                min="1"
+                max={form.escenario ? CUPO_POR_ESCENARIO[form.escenario] : undefined}
+              />
+              {form.escenario && (
+                <span style={{ fontSize: 11, color: dm ? "#8a9e8a" : "#f97316", fontStyle: "italic" }}>
+                  Máx. {CUPO_POR_ESCENARIO[form.escenario]} personas para este escenario
+                </span>
+              )}
+            </div>
           </FormRow>
 
           <FormRow label="Carrera:" theme={theme}>
@@ -339,9 +369,9 @@ export default function NuevaConferencia() {
           </FormRow>
 
           {/* Archivos — sin CV */}
-          <div style={{ display: "flex", gap: 24, justifyContent: "center", marginTop: 14 }}>
-            <FileUpload label="Fotografía" accept="image/*" onChange={handlePhoto} />
-            <FileUpload label="Logo"       accept="image/*" onChange={handleLogo}  />
+          <div style={{ display: "flex", gap: 24, justifyContent: "center", marginTop: 14, }}>
+            <FileUpload label="Fotografía" accept="image/*" onChange={handlePhoto} dm={dm} />
+            <FileUpload label="Logo"       accept="image/*" onChange={handleLogo}  dm={dm} />
           </div>
 
           {errorMsg && (
@@ -352,7 +382,7 @@ export default function NuevaConferencia() {
 
           <div style={{ display: "flex", gap: 12, justifyContent: "center", marginTop: 18 }}>
             <button onClick={handleCrear} disabled={enviando || !semana}
-              style={{ ...btnStyle("#2563eb"), opacity: (enviando || !semana) ? 0.6 : 1 }}>
+              style={{ ...btnStyle(dm ? "#28a85a" : "#f97316"), opacity: (enviando || !semana) ? 0.6 : 1 }}>
               {subiendoImg ? "Subiendo imágenes..." : enviando ? "Creando..." : "Crear"}
             </button>
             <button onClick={() => setConfirmarCancelar(true)} style={btnStyle("#64748b")}>Cancelar</button>
@@ -368,16 +398,16 @@ export default function NuevaConferencia() {
           display: "flex", alignItems: "center", justifyContent: "center", padding: 16,
         }}>
           <div style={{
-            background: dm ? "#0f2a1a" : "#fff",
+            background: dm ? "#000000" : "#fff",
             borderRadius: 16, padding: "28px 32px",
             maxWidth: 380, width: "100%",
             boxShadow: "0 8px 40px rgba(0,0,0,0.3)",
             textAlign: "center",
           }}>
-            <p style={{ fontSize: 18, fontWeight: 600, color: dm ? "#e8f5ee" : "#0f1c14", marginBottom: 8 }}>
+            <p style={{ fontSize: 18, fontWeight: 600, color: dm ? "#c8d4c8" : "#000000", marginBottom: 8 }}>
               ¿Cancelar registro?
             </p>
-            <p style={{ fontSize: 14, color: dm ? "#8abda0" : "#4b6b56", marginBottom: 24 }}>
+            <p style={{ fontSize: 14, color: dm ? "#8a9e8a" : "#333333", marginBottom: 24 }}>
               Se perderán todos los datos ingresados.
             </p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center" }}>
@@ -398,7 +428,7 @@ export default function NuevaConferencia() {
         </div>
       )}
 
-      <footer style={{ textAlign: "center", fontSize: 12, color: theme.muted, padding: "10px", borderTop: "1px solid rgba(255,255,255,0.1)" }}>
+      <footer style={{ textAlign: "center", fontSize: 12, color: theme.muted, padding: "10px", borderTop: dm ? "1px solid rgba(40,168,90,0.15)" : "1px solid #d1d5db" }}>
         Todos los derechos reservados 2026.
       </footer>
     </div>
@@ -422,11 +452,11 @@ function FormRow({ label, children, theme, alignTop }) {
   );
 }
 
-function FileUpload({ label, accept, onChange }) {
+function FileUpload({ label, accept, onChange, dm }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
-      <span style={{ fontSize: 11, color: "#2d4a36", fontWeight: 500 }}>{label}:</span>
-      <label style={{ width: 40, height: 40, borderRadius: 8, background: "#2563eb", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", position: "relative", overflow: "hidden" }}>
+      <span style={{ fontSize: 11, color: dm ? "#c8d4c8" : "#1a1a1a", fontWeight: 500 }}>{label}:</span>
+      <label style={{ width: 40, height: 40, borderRadius: 8, background: dm ? "#28a85a" : "#f97316", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", position: "relative", overflow: "hidden" }}>
         <svg width="18" height="18" fill="none" stroke="#fff" strokeWidth="2" viewBox="0 0 24 24">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
           <polyline points="17 8 12 3 7 8"/>

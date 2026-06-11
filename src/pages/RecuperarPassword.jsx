@@ -39,17 +39,7 @@ export default function RecuperarPassword() {
       position: "relative",
     }}>
 
-      {/* Fondo */}
-      <div style={{
-        position: "fixed", inset: 0, zIndex: -2,
-        backgroundImage: `url(${FONDO})`,
-        backgroundSize: "cover", backgroundPosition: "center",
-      }} />
-      <div style={{
-        position: "fixed", inset: 0, zIndex: -1,
-        background: dm ? "rgba(0,0,0,0.55)" : "rgba(0,0,0,0.15)",
-        transition: "background 0.3s",
-      }} />
+      <div style={{ position: "fixed", inset: 0, zIndex: -2, background: dm ? "#000000" : "#ffffff", transition: "background 0.3s" }} />
 
       {/* ── TOPBAR ── */}
       <header style={{
@@ -97,7 +87,7 @@ export default function RecuperarPassword() {
           />
           <div style={{
             display: "none",
-            background: "#3ecf76", color: "#fff",
+            background: "#28a85a", color: "#fff",
             fontWeight: 700, fontSize: 16,
             padding: "4px 12px", borderRadius: 6,
             letterSpacing: 1,
@@ -105,13 +95,13 @@ export default function RecuperarPassword() {
         </div>
 
         {/* Derecha: Modo oscuro */}
-        <div style={{ display: "flex", alignItems: "center", gap: 8, color: "#fff", fontSize: 13 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, color: dm ? "#c8d4c8" : "#1a1a1a", fontSize: 13 }}>
           <span style={{ textShadow: "0 1px 4px rgba(0,0,0,0.5)" }}>Modo oscuro</span>
           <button
             onClick={toggleDarkMode}
             style={{
               width: 36, height: 20, borderRadius: 10,
-              background: dm ? "#3ecf76" : "rgba(255,255,255,0.35)",
+              background: dm ? "#28a85a" : "#f97316",
               border: "none", cursor: "pointer",
               position: "relative", transition: "background 0.25s",
             }}
@@ -135,23 +125,24 @@ export default function RecuperarPassword() {
         padding: "0 24px",
       }}>
         <div className="auth-form-box" style={{
-          background: dm ? "rgba(15,30,20,0.88)" : "rgba(220,245,230,0.82)",
+          background: dm ? "rgba(0,0,0,0.88)" : "rgba(255,255,255,0.92)",
           backdropFilter: "blur(14px)",
           borderRadius: 12,
           padding: "36px 32px",
           width: "100%",
           maxWidth: 360,
           boxShadow: "0 8px 32px rgba(0,0,0,0.18)",
+          border: dm ? "2px solid #28a85a" : "2px solid #f97316",
         }}>
 
           {/* ── PANTALLA: Correo enviado ── */}
           {enviado ? (
-            <div style={{ textAlign: "center" }}>
+            <div style={{ textAlign: "center", border: "2px solid #28a85a", }}>
               {/* Ícono de éxito */}
               <div style={{
                 width: 64, height: 64, borderRadius: "50%",
-                background: "rgba(62,207,118,0.15)",
-                border: "2px solid rgba(62,207,118,0.5)",
+                background: dm ? "rgba(40,168,90,0.15)" : "#fff7ed",
+                border: "2px solid rgba(40,168,90,0.5)",
                 display: "flex", alignItems: "center", justifyContent: "center",
                 margin: "0 auto 20px",
                 fontSize: 28,
@@ -161,22 +152,22 @@ export default function RecuperarPassword() {
 
               <h2 style={{
                 fontSize: 17, fontWeight: 700,
-                color: dm ? "#e8f5ee" : "#0f1c14",
+                color: dm ? "#c8d4c8" : "#000000",
                 marginBottom: 10, letterSpacing: "0.05em",
               }}>
                 ¡CORREO ENVIADO!
               </h2>
 
               <p style={{
-                fontSize: 13, color: dm ? "#8abda0" : "#2d4a36",
+                fontSize: 13, color: dm ? "#8a9e8a" : "#000000",
                 marginBottom: 6, lineHeight: 1.6,
               }}>
-                Si el correo <strong style={{ color: dm ? "#e8f5ee" : "#0f1c14" }}>{correo}</strong> está
+                Si el correo <strong style={{ color: dm ? "#c8d4c8" : "#000000" }}>{correo}</strong> está
                 registrado en el sistema, recibirás un enlace para restablecer tu contraseña.
               </p>
 
               <p style={{
-                fontSize: 12, color: dm ? "#6a9d7e" : "#4b6b56",
+                fontSize: 12, color: dm ? "#8a9e8a" : "#333333",
                 marginBottom: 24, lineHeight: 1.5,
               }}>
                 Revisa también tu carpeta de spam. El enlace expira en <strong>1 hora</strong>.
@@ -187,7 +178,7 @@ export default function RecuperarPassword() {
                 style={{
                   width: "100%",
                   padding: "10px",
-                  background: "#2563eb",
+                  background: dm ? "#28a85a" : "#f97316",
                   color: "#fff",
                   border: "none",
                   borderRadius: 6,
@@ -219,7 +210,7 @@ export default function RecuperarPassword() {
                 textAlign: "center",
                 fontSize: 17,
                 fontWeight: 700,
-                color: dm ? "#e8f5ee" : "#0f1c14",
+                color: dm ? "#c8d4c8" : "#000000",
                 marginBottom: 8,
                 letterSpacing: "0.08em",
               }}>
@@ -229,7 +220,7 @@ export default function RecuperarPassword() {
               <p style={{
                 textAlign: "center",
                 fontSize: 13,
-                color: dm ? "#8abda0" : "#2d4a36",
+                color: dm ? "#8a9e8a" : "#000000",
                 marginBottom: 24,
                 lineHeight: 1.5,
               }}>
@@ -272,7 +263,7 @@ export default function RecuperarPassword() {
                   style={{
                     marginTop: 4,
                     padding: "10px",
-                    background: "#2563eb",
+                    background: dm ? "#28a85a" : "#f97316",
                     color: "#fff",
                     border: "none",
                     borderRadius: 6,
@@ -293,7 +284,7 @@ export default function RecuperarPassword() {
                   style={{
                     textAlign: "center",
                     fontSize: 12,
-                    color: "#2563eb",
+                    color: dm ? "#28a85a" : "#f97316",
                     textDecoration: "none",
                     marginTop: 2,
                     cursor: "pointer",
@@ -311,7 +302,7 @@ export default function RecuperarPassword() {
       <footer style={{
         textAlign: "center",
         fontSize: 12,
-        color: "rgba(255,255,255,0.75)",
+        color: dm ? "#8a9e8a" : "#555555",
         padding: "12px",
         textShadow: "0 1px 4px rgba(0,0,0,0.4)",
       }}>
@@ -325,7 +316,7 @@ export default function RecuperarPassword() {
 const labelStyle = (dm) => ({
   display: "block",
   fontSize: 13,
-  color: dm ? "#b5d9c0" : "#1a3a22",
+  color: dm ? "#c8d4c8" : "#000000",
   marginBottom: 5,
   fontWeight: 500,
 });
@@ -334,10 +325,10 @@ const inputStyle = (dm) => ({
   width: "100%",
   padding: "8px 12px",
   borderRadius: 6,
-  border: `1px solid ${dm ? "#334155" : "#a8d5b5"}`,
+  border: `1px solid ${dm ? "#28a85a" : "#f97316"}`,
   fontSize: 13,
-  background: dm ? "#1e293b" : "#fff",
-  color: dm ? "#f1f5f9" : "#0f1c14",
+  background: dm ? "#000000" : "#fff",
+  color: dm ? "#c8d4c8" : "#000000",
   outline: "none",
   boxSizing: "border-box",
   fontFamily: "inherit",

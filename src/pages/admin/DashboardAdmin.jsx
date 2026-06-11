@@ -144,20 +144,20 @@ export default function DashboardAdmin() {
     <div style={{
       minHeight: "100vh", display: "flex", flexDirection: "column",
       fontFamily: "'DM Sans', 'Segoe UI', sans-serif",
-      position: "relative", color: dm ? "#e8f5ee" : "#0f1c14",
+      position: "relative", color: dm ? "#c8d4c8" : "#000000",
     }}>
       {/* Fondo */}
-      <div style={{ position: "fixed", inset: 0, zIndex: -2, backgroundImage: `url(${FONDO})`, backgroundSize: "cover", backgroundPosition: "center" }} />
-      <div style={{ position: "fixed", inset: 0, zIndex: -1, background: dm ? "rgba(0,0,0,0.62)" : "rgba(0,0,0,0.32)", transition: "background 0.3s" }} />
+      <div style={{ position: "fixed", inset: 0, zIndex: -2, background: dm ? "#000000" : "#ffffff", transition: "background 0.3s" }} />
+      
 
       {/* ── TOPBAR ── */}
       <header style={{
         position: "sticky", top: 0, zIndex: 200,
-        background: dm ? "rgba(5,15,10,0.97)" : "rgba(5,15,10,0.01)",
+        background: dm ? "rgba(0,0,0,0.97)" : "#ffffff",
         backdropFilter: "blur(10px)",
         padding: "8px 24px",
         display: "flex", alignItems: "center", justifyContent: "space-between",
-        borderBottom: "1px solid rgba(255,255,255,0.08)",
+        borderBottom: dm ? "1px solid rgba(40,168,90,0.15)" : "1px solid #d1d5db",
       }}>
         {/* Hamburguesa (móvil) */}
         <button
@@ -177,7 +177,7 @@ export default function DashboardAdmin() {
               }
             }
           }}
-          style={btnStyle("#2563eb", "7px 14px", 12)}
+          style={btnStyle(dm ? "#28a85a" : "#f97316", "7px 14px", 12)}
         >
           ⬇ Descargar agenda
         </button>
@@ -192,11 +192,11 @@ export default function DashboardAdmin() {
         {/* Derecha: nueva conferencia + modo oscuro */}
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           
-          <div style={{ display: "flex", alignItems: "center", gap: 6, color: "#a8ecc4", fontSize: 12 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 6, color: "#c8d4c8", fontSize: 12 }}>
             <span>Modo oscuro</span>
             <button onClick={toggleDarkMode} style={{
               width: 36, height: 20, borderRadius: 10,
-              background: dm ? "#3ecf76" : "rgba(255,255,255,0.2)",
+              background: dm ? "#28a85a" : "#f97316",
               border: "none", cursor: "pointer", position: "relative", transition: "background 0.25s",
             }}>
               <span style={{ position: "absolute", top: 3, left: dm ? 19 : 3, width: 14, height: 14, borderRadius: "50%", background: "#fff", transition: "left 0.25s" }} />
@@ -210,16 +210,15 @@ export default function DashboardAdmin() {
         <h1 style={{
           fontFamily: "'Fraunces', 'Georgia', serif",
           fontSize: "clamp(1.5rem, 3vw, 2.6rem)",
-          fontWeight: 700, color: "#fff",
-          textShadow: "0 2px 20px rgba(0,0,0,0.5)",
-          borderBottom: "3px solid #3ecf76",
+          fontWeight: 700, color: dm ? "#c8d4c8" : "#1a1a1a",          
+          borderBottom: `3px solid ${dm ? "#28a85a" : "#f97316"}`,
           display: "inline-block", paddingBottom: 8,
           letterSpacing: "0.08em",
         }}>
           SEMANA ACADÉMICA
         </h1>
         {semana && (
-          <p style={{ color: "rgba(255,255,255,0.7)", fontSize: 12, marginTop: 4 }}>
+          <p style={{ color: dm ? "#8a9e8a" : "#555555", fontSize: 12, marginTop: 4 }}>
             {semana.numero}ª edición · {formatearFecha(semana.fechaInicio)} – {formatearFecha(semana.fechaFin)}
           </p>
         )}
@@ -240,9 +239,9 @@ export default function DashboardAdmin() {
         <aside className={`sidebar ${sidebarOpen ? "sidebar-open" : "sidebar-closed"}`} style={{
           width: 220, 
           flexShrink: 0,
-          background: dm ? "rgba(5,20,10,0.95)" : "rgba(255,255,255,0.13)",
+          background: dm ? "transparent" : "#ffffff",
           backdropFilter: "blur(16px)",
-          borderRight: "1px solid rgba(255,255,255,0.1)",
+          borderRight: dm ? "1px solid rgba(40,168,90,0.15)" : "1px solid #d1d5db",
           display: "flex", 
           flexDirection: "column",
           alignItems: "center", 
@@ -260,8 +259,8 @@ export default function DashboardAdmin() {
             width: 100, 
             height: 100, 
             borderRadius: "50%",
-            background: "#2563eb", 
-            border: "3px solid #3ecf76",
+            background: dm ? "#28a85a" : "#f97316", 
+            border: "3px solid #28a85a",
             display: "flex", 
             alignItems: "center", 
             justifyContent: "center",
@@ -275,17 +274,17 @@ export default function DashboardAdmin() {
           </div>
 
           <p style={{ 
-            fontWeight: 600, fontSize: 14, color: "#fff", marginBottom: 2, textAlign: "center" }}>
+            fontWeight: 600, fontSize: 14, color: dm ? "#c8d4c8" : "#1a1a1a", marginBottom: 2, textAlign: "center" }}>
             {usuario?.nombre || "Administrador"}
           </p>
-          <p style={{ fontSize: 12, color: "rgba(255,255,255,0.6)", marginBottom: 2, textAlign: "center" }}>
+          <p style={{ fontSize: 12, color: dm ? "#8a9e8a" : "#666666", marginBottom: 2, textAlign: "center" }}>
             {usuario?.correo || ""}
           </p>
           <span style={{
             fontSize: 12, 
-            color: "#3ecf76", 
+            color: "#28a85a", 
             fontWeight: 700,
-            background: "rgba(62,207,118,0.15)", 
+            background: dm ? "rgba(40,168,90,0.15)" : "#fff7ed", 
             padding: "4px 12px",
             borderRadius: 20,             
           }}>
@@ -296,8 +295,8 @@ export default function DashboardAdmin() {
             onClick={() => { setModalPassword(true); setErrorPassword(null); setExitoPassword(false); }}
             style={{
               marginTop: 12, fontSize: 12, fontWeight: 600,
-              background: "rgba(37,99,235,0.3)",              
-              color: "#0ff", borderRadius: 20,
+              background: dm ? "rgba(40,168,90,0.15)" : "rgba(249,115,22,0.12)",              
+              color: dm ? "#28a85a" : "#f97316", borderRadius: 20,
               padding: "5px 14px", cursor: "pointer",
               fontFamily: "inherit",
               marginBottom: "auto",
@@ -309,7 +308,7 @@ export default function DashboardAdmin() {
           {/* Opciones del sidebar */}
           <div style={{ 
             width: "100%", 
-            borderTop: "1px solid rgba(255,255,255,0.1)", 
+            borderTop: dm ? "1px solid rgba(40,168,90,0.15)" : "1px solid #d1d5db", 
             paddingTop: 14, 
             display: "flex", 
             flexDirection: "column", 
@@ -317,22 +316,22 @@ export default function DashboardAdmin() {
             marginBottom: 20, 
             alignItems: "center",
           }}>
-            <p style={{ fontSize: 10, color: "rgba(255,255,255,0.4)", fontWeight: 600, marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.1em" }}>
+            <p style={{ fontSize: 10, color: dm ? "#8a9e8a" : "#888888", fontWeight: 600, marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.1em" }}>
               Gestión de perfiles
             </p>
-            <SidebarLink label="Crear una cuenta" onClick={() => navigate("/admin/usuarios/nuevo")} />
-            <SidebarLink label="Editar una cuenta" onClick={() => navigate("/admin/usuarios?modo=editar")}   />
-            <SidebarLink label="Eliminar una cuenta" onClick={() => navigate("/admin/usuarios?modo=eliminar")} />
+            <SidebarLink label="Crear una cuenta" onClick={() => navigate("/admin/usuarios/nuevo")} dm={dm} />
+            <SidebarLink label="Editar una cuenta" onClick={() => navigate("/admin/usuarios?modo=editar")} dm={dm}  />
+            <SidebarLink label="Eliminar una cuenta" onClick={() => navigate("/admin/usuarios?modo=eliminar")} dm={dm} />
 
-            <p style={{ fontSize: 10, color: "rgba(255,255,255,0.4)", fontWeight: 600, margin: "14px 0 6px", textTransform: "uppercase", letterSpacing: "0.1em" }}>
+            <p style={{ fontSize: 10, color: dm ? "#8a9e8a" : "#888888", fontWeight: 600, margin: "14px 0 6px", textTransform: "uppercase", letterSpacing: "0.1em" }}>
               Semanas académicas
             </p>
-            <SidebarLink label="Gestionar semanas" onClick={() => navigate("/admin/semanas")} />
+            <SidebarLink label="Gestionar semanas" onClick={() => navigate("/admin/semanas")} dm={dm} />
           </div>
 
           <button
             onClick={() => { logout(); navigate("/"); }}
-            style={{ ...btnStyle("#2563eb", "9px 16px", 13), width: "100%", borderRadius: 12, marginBottom: 30, }}
+            style={{ ...btnStyle(dm ? "#28a85a" : "#f97316", "9px 16px", 13), width: "100%", borderRadius: 12, marginBottom: 30, }}
           >
             Cerrar sesión
           </button>
@@ -343,9 +342,9 @@ export default function DashboardAdmin() {
 
           {/* Filtros por día */}
           <section className="filter-bar" style={{
-            background: dm ? "rgba(5,20,10,0.78)" : "rgba(255,255,255,0.14)",
+            background: dm ? "rgba(0,0,0,0.0)" : "rgba(255,255,255,0.14)",
             backdropFilter: "blur(12px)",
-            border: "1px solid rgba(255,255,255,0.18)",
+            border: dm ? "1px solid rgba(40,168,90,0.3)" : "1px solid #d1d5db",
             borderRadius: 16, padding: "12px 20px",
             marginBottom: 20,
             display: "flex", flexWrap: "wrap",
@@ -353,12 +352,12 @@ export default function DashboardAdmin() {
             justifyContent: "space-between",
           }}>
             <div className="dias-group" style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-              <span style={{ fontWeight: 600, fontSize: 14, color: "#fff" }}>Agenda: </span>
-              <span style={{ fontSize: 13, color: "rgba(255,255,255,0.75)" }}>Fechas: </span>
+              <span style={{ fontWeight: 600, fontSize: 14, color: dm ? "#c8d4c8" : "#1a1a1a" }}>Agenda: </span>
+              <span style={{ fontSize: 13, color: dm ? "#8a9e8a" : "#555555" }}>Fechas: </span>
               {cargando && dias.length === 0 ? (
-                <span style={{ color: "rgba(255,255,255,0.5)", fontSize: 13 }}>Cargando...</span>
+                <span style={{ color: dm ? "#8a9e8a" : "#777777", fontSize: 13 }}>Cargando...</span>
               ) : dias.length === 0 ? (
-                <span style={{ color: "rgba(255,255,255,0.5)", fontSize: 13 }}>Sin días</span>
+                <span style={{ color: dm ? "#8a9e8a" : "#777777", fontSize: 13 }}>Sin días</span>
               ) : (
                 dias.map(dia => {
                   const fecha = fechaDelDia(dia);
@@ -366,9 +365,9 @@ export default function DashboardAdmin() {
                   return (
                     <button key={dia} onClick={() => setDiaActivo(dia)} style={{
                       padding: "5px 14px", borderRadius: 20,
-                      border: `2px solid ${activo ? "#2563eb" : "rgba(255,255,255,0.3)"}`,
-                      background: activo ? "#2563eb" : "rgba(255,255,255,0.12)",
-                      color: "#fff", fontSize: 12, fontWeight: 600,
+                      border: `2px solid ${activo ? (dm ? "#28a85a" : "#f97316") : dm ? "rgba(40,168,90,0.4)" : "#d1d5db"}`,
+                      background: activo ? (dm ? "#28a85a" : "#f97316") : dm ? "rgba(40,168,90,0.08)" : "#f9fafb",
+                      color: dm ? "#c8d4c8" : "#1a1a1a", fontSize: 12, fontWeight: 600,
                       cursor: "pointer", transition: "all 0.2s",
                       fontFamily: "inherit",
                     }}>
@@ -381,7 +380,7 @@ export default function DashboardAdmin() {
               <button
                 className="btn-nueva-conferencia"
                 onClick={() => navigate("/admin/conferencias/nueva")}
-                style={btnStyle("#2563eb", "7px 14px", 12)}
+                style={btnStyle(dm ? "#28a85a" : "#f97316", "7px 14px", 12)}
               >
                 + Nueva conferencia
               </button>
@@ -391,11 +390,11 @@ export default function DashboardAdmin() {
           {error ? (
             <div style={{ textAlign: "center", color: "#fca5a5", padding: 48 }}>{error}</div>
           ) : cargando ? (
-            <div style={{ textAlign: "center", color: "rgba(255,255,255,0.7)", padding: 48, fontSize: 14 }}>
+            <div style={{ textAlign: "center", color: dm ? "#8a9e8a" : "#555555", padding: 48, fontSize: 14 }}>
               Cargando conferencias...
             </div>
           ) : Object.keys(agrupadasPorHora).length === 0 ? (
-            <div style={{ textAlign: "center", color: "rgba(255,255,255,0.7)", padding: 48, fontSize: 14 }}>
+            <div style={{ textAlign: "center", color: dm ? "#8a9e8a" : "#555555", padding: 48, fontSize: 14 }}>
               No hay conferencias para este día.
             </div>
           ) : (
@@ -404,12 +403,12 @@ export default function DashboardAdmin() {
                 <div key={horario} className="horario-row" style={{ display: "grid", gridTemplateColumns: "130px 1fr", gap: 10, alignItems: "start" }}>
                   {/* Etiqueta horario */}
                   <div className="horario-label" style={{
-                    background: dm ? "rgba(5,20,10,0.78)" : "rgba(255,255,255,0.15)",
+                    background: dm ? "rgba(0,0,0,0.0)" : "rgba(255,255,255,0.15)",
                     backdropFilter: "blur(8px)",
-                    border: "1px solid rgba(255,255,255,0.18)",
+                    border: dm ? "1px solid rgba(40,168,90,0.3)" : "1px solid #d1d5db",
                     borderRadius: 16, padding: "16px 8px",
                     textAlign: "center", fontWeight: 700,
-                    fontSize: 13, color: "#fff",
+                    fontSize: 13, color: dm ? "#c8d4c8" : "#1a1a1a",
                     display: "flex", alignItems: "center", justifyContent: "center",
                     minHeight: 90, alignSelf: "stretch",
                   }}>
@@ -440,11 +439,11 @@ export default function DashboardAdmin() {
       {/* ── MODAL ELIMINAR ── */}
       {confirmEliminar && (
         <div style={{ position: "fixed", inset: 0, zIndex: 500, background: "rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
-          <div style={{ background: dm ? "#0f2a1a" : "#fff", borderRadius: 16, padding: "28px 32px", maxWidth: 380, width: "100%", boxShadow: "0 8px 40px rgba(0,0,0,0.3)", textAlign: "center" }}>
-            <p style={{ fontSize: 18, fontWeight: 600, color: dm ? "#e8f5ee" : "#0f1c14", marginBottom: 8 }}>
+          <div style={{ background: dm ? "#000000" : "#fff", borderRadius: 16, padding: "28px 32px", maxWidth: 380, width: "100%", boxShadow: "0 8px 40px rgba(0,0,0,0.3)", textAlign: "center" }}>
+            <p style={{ fontSize: 18, fontWeight: 600, color: dm ? "#c8d4c8" : "#000000", marginBottom: 8 }}>
               ¿Eliminar conferencia?
             </p>
-            <p style={{ fontSize: 14, color: dm ? "#8abda0" : "#4b6b56", marginBottom: 24 }}>
+            <p style={{ fontSize: 14, color: dm ? "#8a9e8a" : "#333333", marginBottom: 24 }}>
               "<strong>{confirmEliminar.nombre}</strong>" se eliminará permanentemente.
             </p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center" }}>
@@ -458,14 +457,14 @@ export default function DashboardAdmin() {
       {/* ── MODAL CAMBIAR CONTRASEÑA ── */}
       {modalPassword && (
         <div style={{ position: "fixed", inset: 0, zIndex: 500, background: "rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
-          <div style={{ background: dm ? "#0f2a1a" : "#fff", borderRadius: 16, padding: "28px 32px", maxWidth: 380, width: "100%", boxShadow: "0 8px 40px rgba(0,0,0,0.3)" }}>
-            <p style={{ fontSize: 17, fontWeight: 700, color: dm ? "#e8f5ee" : "#0f1c14", marginBottom: 20, textAlign: "center" }}>
+          <div style={{ background: dm ? "#000000" : "#fff", borderRadius: 16, padding: "28px 32px", maxWidth: 380, width: "100%", boxShadow: "0 8px 40px rgba(0,0,0,0.3)" }}>
+            <p style={{ fontSize: 17, fontWeight: 700, color: dm ? "#c8d4c8" : "#000000", marginBottom: 20, textAlign: "center" }}>
               🔑 Cambiar contraseña
             </p>
 
             {["actual", "nueva", "confirmar"].map((campo, i) => (
               <div key={campo} style={{ marginBottom: 14 }}>
-                <label style={{ display: "block", fontSize: 12, color: dm ? "#8abda0" : "#2d4a36", fontWeight: 600, marginBottom: 5 }}>
+                <label style={{ display: "block", fontSize: 12, color: dm ? "#8a9e8a" : "#000000", fontWeight: 600, marginBottom: 5 }}>
                   {i === 0 ? "Contraseña actual:" : i === 1 ? "Nueva contraseña:" : "Confirmar nueva:"}
                 </label>
                 <input
@@ -474,9 +473,9 @@ export default function DashboardAdmin() {
                   onChange={e => setFormPassword(prev => ({ ...prev, [campo]: e.target.value }))}
                   style={{
                     width: "100%", padding: "8px 12px", borderRadius: 8,
-                    border: `1px solid ${dm ? "#334155" : "#a8d5b5"}`,
-                    background: dm ? "#1e293b" : "#f8fafc",
-                    color: dm ? "#f1f5f9" : "#1e293b",
+                    border: `1px solid ${dm ? "#28a85a" : "#f97316"}`,
+                    background: dm ? "#000000" : "#f8fafc",
+                    color: dm ? "#c8d4c8" : "#000000",
                     fontSize: 13, outline: "none",
                     fontFamily: "inherit", boxSizing: "border-box",
                   }}
@@ -490,7 +489,7 @@ export default function DashboardAdmin() {
               </p>
             )}
             {exitoPassword && (
-              <p style={{ color: "#1a9e52", fontSize: 12, background: "rgba(62,207,118,0.15)", padding: "7px 10px", borderRadius: 6, marginBottom: 12 }}>
+              <p style={{ color: "#1a9e52", fontSize: 12, background: dm ? "rgba(40,168,90,0.15)" : "#fff7ed", padding: "7px 10px", borderRadius: 6, marginBottom: 12 }}>
                 ✅ Contraseña actualizada correctamente.
               </p>
             )}
@@ -503,7 +502,7 @@ export default function DashboardAdmin() {
                 Cancelar
               </button>
               <button onClick={handleCambiarPassword} disabled={enviandoPass}
-                style={{ ...btnStyle("#2563eb"), opacity: enviandoPass ? 0.6 : 1 }}>
+                style={{ ...btnStyle(dm ? "#28a85a" : "#f97316"), opacity: enviandoPass ? 0.6 : 1 }}>
                 {enviandoPass ? "Guardando..." : "Guardar"}
               </button>
             </div>
@@ -511,7 +510,7 @@ export default function DashboardAdmin() {
         </div>
       )}
 
-      <footer style={{ textAlign: "center", fontSize: 12, color: "rgba(255,255,255,0.55)", padding: 14 }}>
+      <footer style={{ textAlign: "center", fontSize: 12, color: dm ? "#8a9e8a" : "#777777", padding: 14 }}>
         Todos los derechos reservados 2026.
       </footer>
 
@@ -528,9 +527,9 @@ function TarjetaAdmin({ conferencia: c, expandida, dm, onExpand, onEditar, onEli
     <div onClick={onExpand} className="tarjeta-conferencia" style={{
       width: expandida ? 640 : 310,
       flex: `0 0 ${expandida ? 640 : 310}px`,
-      background: dm ? "rgba(15,40,25,0.82)" : "rgba(160,240,190,0.55)",
+      background: dm ? "rgba(0,0,0,0.0)" : "#fff7ed",
       backdropFilter: "blur(10px)",
-      border: "1px solid rgba(255,255,255,0.22)",
+      border: dm ? "1px solid rgba(40,168,90,0.3)" : "1px solid #d1d5db",
       borderRadius: 16, padding: "14px 16px",
       display: "flex", alignItems: "flex-start", gap: 12,
       cursor: "pointer",
@@ -541,8 +540,8 @@ function TarjetaAdmin({ conferencia: c, expandida, dm, onExpand, onEditar, onEli
       {/* Avatar */}
       <div style={{
         width: 52, height: 52, borderRadius: "50%",
-        background: "#2563eb", flexShrink: 0,
-        border: "2px solid #3ecf76", overflow: "hidden",
+        background: dm ? "#28a85a" : "#f97316", flexShrink: 0,
+        border: "2px solid #28a85a", overflow: "hidden",
         display: "flex", alignItems: "center", justifyContent: "center",
       }}>
         {c.primerConferencistaFoto ? (
@@ -555,7 +554,7 @@ function TarjetaAdmin({ conferencia: c, expandida, dm, onExpand, onEditar, onEli
       </div>
 
       <div style={{ flex: 1, minWidth: 0 }}>
-        <p style={{ fontWeight: 700, fontSize: 14, color: dm ? "#e8f5ee" : "#0f1c14", marginBottom: 2, whiteSpace: expandida ? "normal" : "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+        <p style={{ fontWeight: 700, fontSize: 14, color: dm ? "#c8d4c8" : "#000000", marginBottom: 2, whiteSpace: expandida ? "normal" : "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
           {c.nombre}
         </p>
         {c.primerConferencistaNombre && (
@@ -573,7 +572,7 @@ function TarjetaAdmin({ conferencia: c, expandida, dm, onExpand, onEditar, onEli
           style={{            
             fontSize: 12,
             lineHeight: 1.6,
-            marginTop: 12, paddingTop: 10, borderTop: "1px solid rgba(255,255,255,0.2)"
+            marginTop: 12, paddingTop: 10, borderTop: dm ? "1px solid rgba(40,168,90,0.2)" : "1px solid #d1d5db"
           }}>
             {c.tipo && <p><strong>Tipo:</strong> {TIPO_LABEL[c.tipo] || c.tipo}</p>}
 
@@ -590,7 +589,7 @@ function TarjetaAdmin({ conferencia: c, expandida, dm, onExpand, onEditar, onEli
             )}
 
             {c.primerConferencistaNombre && (
-              <div style={{ marginTop: 12, paddingTop: 10, borderTop: "1px solid rgba(255,255,255,0.2)" }}>
+              <div style={{ marginTop: 12, paddingTop: 10, borderTop: dm ? "1px solid rgba(40,168,90,0.2)" : "1px solid #d1d5db" }}>
                 <p style={{ marginBottom: 2 }}><strong>Conferencista: </strong> {c.primerConferencistaNombre}</p>
                 {c.primerConferencistaPerfil && (
                   <p style={{ fontSize: 12, opacity: 0.85 }}><strong>Perlfil: </strong> {c.primerConferencistaPerfil}</p>
@@ -611,7 +610,7 @@ function TarjetaAdmin({ conferencia: c, expandida, dm, onExpand, onEditar, onEli
 
             {/* Botones admin */}
             <div style={{ display: "flex", gap: 8, marginTop: 14 }}>
-              <button onClick={onEditar} style={btnStyle("#2563eb", "8px 18px", 12)}>
+              <button onClick={onEditar} style={btnStyle(dm ? "#28a85a" : "#f97316", "8px 18px", 12)}>
                 Editar
               </button>
               <button onClick={onEliminar} style={btnStyle("#ef4444", "8px 18px", 12)}>
@@ -626,7 +625,7 @@ function TarjetaAdmin({ conferencia: c, expandida, dm, onExpand, onEditar, onEli
 }
 
 // ── SidebarLink ───────────────────────────────────────────────────────────────
-function SidebarLink({ label, onClick }) {
+function SidebarLink({ label, onClick, dm }) {
   const [hover, setHover] = useState(false);
   return (
     <button
@@ -635,7 +634,7 @@ function SidebarLink({ label, onClick }) {
       onMouseLeave={() => setHover(false)}
       style={{
         background: "none", border: "none",
-        color: hover ? "#3ecf76" : "rgba(255,255,255,0.75)",
+        color: hover ? "#28a85a" : (dm ? "#8a9e8a" : "#444444"),
         fontSize: 13, cursor: "pointer",
         textAlign: "left", padding: "5px 4px",
         transition: "color 0.2s", fontFamily: "inherit",

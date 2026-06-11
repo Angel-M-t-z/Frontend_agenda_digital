@@ -91,19 +91,19 @@ export default function EditarUsuario() {
   };
 
   const theme = {
-    panelBg:     dm ? "rgba(15,40,25,0.88)"  : "rgba(210,245,220,0.82)",
-    text:        dm ? "#e8f5ee"              : "#0f1c14",
-    muted:       dm ? "#8abda0"              : "#2d4a36",
-    inputBg:     dm ? "#1e293b"              : "#ffffff",
-    inputBorder: dm ? "#334155"              : "#a8d5b5",
-    inputText:   dm ? "#f1f5f9"              : "#1e293b",
-    label:       dm ? "#b5d9c0"              : "#1a3a22",
+    panelBg:     dm ? "rgba(0,0,0,0.0)"  : "#ffffff",
+    text:        dm ? "#c8d4c8"              : "#000000",
+    muted:       dm ? "#8a9e8a"              : "#000000",
+    inputBg:     dm ? "#000000"              : "#ffffff",
+    inputBorder: dm ? "#28a85a"              : "#f97316",
+    inputText:   dm ? "#c8d4c8"              : "#000000",
+    label:       dm ? "#c8d4c8"              : "#000000",
   };
 
   // ── Pantallas de estado ───────────────────────────────────────────────────
   if (cargando) return (
     <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#f0fdf4", fontFamily: "sans-serif" }}>
-      <p style={{ color: "#2d4a36", fontSize: 15 }}>Cargando usuario...</p>
+      <p style={{ color: "#000000", fontSize: 15 }}>Cargando usuario...</p>
     </div>
   );
 
@@ -119,20 +119,20 @@ export default function EditarUsuario() {
       fontFamily: "'DM Sans', 'Segoe UI', sans-serif", position: "relative",
     }}>
       {/* Fondo */}
-      <div style={{ position: "fixed", inset: 0, zIndex: -2, backgroundImage: `url(${FONDO})`, backgroundSize: "cover", backgroundPosition: "center" }} />
-      <div style={{ position: "fixed", inset: 0, zIndex: -1, background: dm ? "rgba(0,0,0,0.55)" : "rgba(0,0,0,0.15)", transition: "background 0.3s" }} />
+      <div style={{ position: "fixed", inset: 0, zIndex: -2, background: dm ? "#000000" : "#ffffff", transition: "background 0.3s" }} />
+      
 
       {/* ── TOPBAR ── */}
       <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 22px", zIndex: 10 }}>
         <img src={LOGO_UMB} alt="UMB" style={{ height: 50 }}
           onError={e => { e.target.style.display = "none"; e.target.nextSibling.style.display = "flex"; }} />
-        <div style={{ display: "none", background: "#3ecf76", color: "#fff", fontWeight: 700, fontSize: 16, padding: "4px 12px", borderRadius: 6 }}>UMB</div>
+        <div style={{ display: "none", background: "#28a85a", color: "#fff", fontWeight: 700, fontSize: 16, padding: "4px 12px", borderRadius: 6 }}>UMB</div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 8, color: "#fff", fontSize: 13, textShadow: "0 1px 4px rgba(0,0,0,0.5)" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, color: dm ? "#c8d4c8" : "#1a1a1a", fontSize: 13, textShadow: "0 1px 4px rgba(0,0,0,0.5)" }}>
           <span>Modo oscuro</span>
           <button onClick={toggleDarkMode} style={{
             width: 36, height: 20, borderRadius: 10,
-            background: dm ? "#3ecf76" : "rgba(255,255,255,0.35)",
+            background: dm ? "#28a85a" : "#f97316",
             border: "none", cursor: "pointer", position: "relative", transition: "background 0.25s",
           }}>
             <span style={{ position: "absolute", top: 3, left: dm ? 19 : 3, width: 14, height: 14, borderRadius: "50%", background: "#fff", transition: "left 0.25s" }} />
@@ -180,15 +180,15 @@ export default function EditarUsuario() {
           <div style={{ textAlign: "center", marginBottom: 18 }}>
             <span style={{
               fontSize: 12, fontWeight: 700, padding: "3px 14px", borderRadius: 20,
-              background: rol === "ADMIN" ? "rgba(37,99,235,0.18)" : "rgba(62,207,118,0.18)",
+              background: rol === "ADMIN" ? "rgba(37,99,235,0.18)" : "rgba(40,168,90,0.18)",
               color: rol === "ADMIN" ? "#2563eb" : "#1a9e52",
-              border: `1px solid ${rol === "ADMIN" ? "rgba(37,99,235,0.35)" : "rgba(62,207,118,0.35)"}`,
+              border: `1px solid ${rol === "ADMIN" ? "rgba(37,99,235,0.35)" : "#f97316"}`,
             }}>
               {rol === "ADMIN" ? "Administrador" : "Estudiante"}
             </span>
           </div>
 
-          <div style={{ borderTop: "1px solid rgba(255,255,255,0.2)", marginBottom: 16 }} />
+          <div style={{ borderTop: dm ? "1px solid rgba(40,168,90,0.2)" : "1px solid #d1d5db", marginBottom: 16 }} />
 
           {/* ── Campos comunes ── */}
           <Campo label="Nombre de usuario:" theme={theme}>
@@ -202,7 +202,7 @@ export default function EditarUsuario() {
           {/* ── Campos según rol ── */}
           {rol === "ESTUDIANTE" && (
             <>
-              <div style={{ borderTop: "1px solid rgba(255,255,255,0.2)", margin: "14px 0 14px" }} />
+              <div style={{ borderTop: dm ? "1px solid rgba(40,168,90,0.2)" : "1px solid #d1d5db", margin: "14px 0 14px" }} />
               <p style={{ fontSize: 11, fontWeight: 600, color: theme.muted, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 10 }}>
                 Datos del estudiante
               </p>
@@ -221,7 +221,7 @@ export default function EditarUsuario() {
 
           {rol === "ADMIN" && (
             <>
-              <div style={{ borderTop: "1px solid rgba(255,255,255,0.2)", margin: "14px 0 14px" }} />
+              <div style={{ borderTop: dm ? "1px solid rgba(40,168,90,0.2)" : "1px solid #d1d5db", margin: "14px 0 14px" }} />
               <p style={{ fontSize: 11, fontWeight: 600, color: theme.muted, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 10 }}>
                 Datos del administrador
               </p>
@@ -247,7 +247,7 @@ export default function EditarUsuario() {
           {/* Botones */}
           <div style={{ display: "flex", gap: 10, justifyContent: "center", marginTop: 20 }}>
             <button onClick={handleActualizar} disabled={enviando}
-              style={{ ...btnStyle("#2563eb"), opacity: enviando ? 0.7 : 1 }}>
+              style={{ ...btnStyle(dm ? "#28a85a" : "#f97316"), opacity: enviando ? 0.7 : 1 }}>
               {enviando ? "Actualizando..." : "Actualizar"}
             </button>
             <button onClick={() => navigate("/admin/usuarios")} style={btnStyle("#64748b")}>
@@ -257,7 +257,7 @@ export default function EditarUsuario() {
         </div>
       </div>
 
-      <footer style={{ textAlign: "center", fontSize: 12, color: "rgba(255,255,255,0.7)", padding: "12px", textShadow: "0 1px 4px rgba(0,0,0,0.4)" }}>
+      <footer style={{ textAlign: "center", fontSize: 12, color: dm ? "#8a9e8a" : "#555555", padding: "12px", textShadow: "0 1px 4px rgba(0,0,0,0.4)" }}>
         Todos los derechos reservados 2026.
       </footer>
     </div>

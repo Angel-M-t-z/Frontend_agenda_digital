@@ -69,7 +69,7 @@ export default function ResetPassword() {
       }} />
       <div style={{
         position: "fixed", inset: 0, zIndex: -1,
-        background: dm ? "rgba(0,0,0,0.55)" : "rgba(0,0,0,0.15)",
+        background: dm ? "rgba(0,0,0,0.0)" : "rgba(0,0,0,0.0)",
         transition: "background 0.3s",
       }} />
 
@@ -109,20 +109,20 @@ export default function ResetPassword() {
             }}
           />
           <div style={{
-            display: "none", background: "#3ecf76", color: "#fff",
+            display: "none", background: "#28a85a", color: "#fff",
             fontWeight: 700, fontSize: 16, padding: "4px 12px",
             borderRadius: 6, letterSpacing: 1,
           }}>UMB</div>
         </div>
 
         {/* Derecha: Modo oscuro */}
-        <div style={{ display: "flex", alignItems: "center", gap: 8, color: "#fff", fontSize: 13 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, color: dm ? "#c8d4c8" : "#1a1a1a", fontSize: 13 }}>
           <span style={{ textShadow: "0 1px 4px rgba(0,0,0,0.5)" }}>Modo oscuro</span>
           <button
             onClick={toggleDarkMode}
             style={{
               width: 36, height: 20, borderRadius: 10,
-              background: dm ? "#3ecf76" : "rgba(255,255,255,0.35)",
+              background: dm ? "#28a85a" : "#f97316",
               border: "none", cursor: "pointer",
               position: "relative", transition: "background 0.25s",
             }}
@@ -144,7 +144,7 @@ export default function ResetPassword() {
         padding: "0 24px",
       }}>
         <div className="auth-form-box" style={{
-          background: dm ? "rgba(15,30,20,0.88)" : "rgba(220,245,230,0.82)",
+          background: dm ? "rgba(0,0,0,0.88)" : "rgba(255,255,255,0.92)",
           backdropFilter: "blur(14px)",
           borderRadius: 12,
           padding: "36px 32px",
@@ -166,15 +166,15 @@ export default function ResetPassword() {
               </div>
               <h2 style={{
                 fontSize: 17, fontWeight: 700,
-                color: dm ? "#e8f5ee" : "#0f1c14",
+                color: dm ? "#c8d4c8" : "#000000",
                 marginBottom: 10, letterSpacing: "0.05em",
               }}>
                 ENLACE INVÁLIDO
               </h2>
-              <p style={{ fontSize: 13, color: dm ? "#8abda0" : "#2d4a36", marginBottom: 24, lineHeight: 1.6 }}>
+              <p style={{ fontSize: 13, color: dm ? "#8a9e8a" : "#000000", marginBottom: 24, lineHeight: 1.6 }}>
                 Este enlace no es válido o ya expiró. Solicita uno nuevo desde la pantalla de inicio de sesión.
               </p>
-              <button onClick={() => navigate("/login")} style={btnPrimario}>
+              <button onClick={() => navigate("/login")} style={btnPrimario(dm)}>
                 Ir al inicio de sesión
               </button>
             </div>
@@ -184,8 +184,8 @@ export default function ResetPassword() {
             <div style={{ textAlign: "center" }}>
               <div style={{
                 width: 64, height: 64, borderRadius: "50%",
-                background: "rgba(62,207,118,0.15)",
-                border: "2px solid rgba(62,207,118,0.5)",
+                background: dm ? "rgba(40,168,90,0.15)" : "#fff7ed",
+                border: "2px solid rgba(40,168,90,0.5)",
                 display: "flex", alignItems: "center", justifyContent: "center",
                 margin: "0 auto 20px", fontSize: 28,
               }}>
@@ -193,15 +193,15 @@ export default function ResetPassword() {
               </div>
               <h2 style={{
                 fontSize: 17, fontWeight: 700,
-                color: dm ? "#e8f5ee" : "#0f1c14",
+                color: dm ? "#c8d4c8" : "#000000",
                 marginBottom: 10, letterSpacing: "0.05em",
               }}>
                 ¡CONTRASEÑA ACTUALIZADA!
               </h2>
-              <p style={{ fontSize: 13, color: dm ? "#8abda0" : "#2d4a36", marginBottom: 24, lineHeight: 1.6 }}>
+              <p style={{ fontSize: 13, color: dm ? "#8a9e8a" : "#000000", marginBottom: 24, lineHeight: 1.6 }}>
                 Tu contraseña fue restablecida exitosamente. Ya puedes iniciar sesión con tu nueva contraseña.
               </p>
-              <button onClick={() => navigate("/login")} style={btnPrimario}>
+              <button onClick={() => navigate("/login")} style={btnPrimario(dm)}>
                 Ir al inicio de sesión
               </button>
             </div>
@@ -221,7 +221,7 @@ export default function ResetPassword() {
 
               <h2 style={{
                 textAlign: "center", fontSize: 17, fontWeight: 700,
-                color: dm ? "#e8f5ee" : "#0f1c14",
+                color: dm ? "#c8d4c8" : "#000000",
                 marginBottom: 8, letterSpacing: "0.08em",
               }}>
                 RESTABLECER CONTRASEÑA
@@ -229,7 +229,7 @@ export default function ResetPassword() {
 
               <p style={{
                 textAlign: "center", fontSize: 13,
-                color: dm ? "#8abda0" : "#2d4a36",
+                color: dm ? "#8a9e8a" : "#000000",
                 marginBottom: 24, lineHeight: 1.5,
               }}>
                 Ingresa tu nueva contraseña. Debe tener al menos 8 caracteres.
@@ -257,7 +257,7 @@ export default function ResetPassword() {
                         transform: "translateY(-50%)",
                         background: "none", border: "none",
                         cursor: "pointer", fontSize: 15,
-                        color: dm ? "#8abda0" : "#4b6b56",
+                        color: dm ? "#8a9e8a" : "#333333",
                         padding: 0,
                       }}
                     >
@@ -292,7 +292,7 @@ export default function ResetPassword() {
                         transform: "translateY(-50%)",
                         background: "none", border: "none",
                         cursor: "pointer", fontSize: 15,
-                        color: dm ? "#8abda0" : "#4b6b56",
+                        color: dm ? "#8a9e8a" : "#333333",
                         padding: 0,
                       }}
                     >
@@ -313,7 +313,7 @@ export default function ResetPassword() {
                 {/* Indicador de seguridad */}
                 {password && (
                   <div>
-                    <p style={{ fontSize: 11, color: dm ? "#8abda0" : "#4b6b56", marginBottom: 4 }}>
+                    <p style={{ fontSize: 11, color: dm ? "#8a9e8a" : "#333333", marginBottom: 4 }}>
                       Seguridad:
                     </p>
                     <div style={{ display: "flex", gap: 4 }}>
@@ -327,12 +327,12 @@ export default function ResetPassword() {
                           flex: 1, height: 4, borderRadius: 2,
                           background: cumple
                             ? (i < 2 ? "#f59e0b" : "#1a9e52")
-                            : (dm ? "#334155" : "#d1fae5"),
+                            : (dm ? "#28a85a" : "#d1fae5"),
                           transition: "background 0.2s",
                         }} />
                       ))}
                     </div>
-                    <p style={{ fontSize: 10, color: dm ? "#6a9d7e" : "#64748b", marginTop: 3 }}>
+                    <p style={{ fontSize: 10, color: dm ? "#8a9e8a" : "#64748b", marginTop: 3 }}>
                       Recomendado: mayúsculas, números y símbolos
                     </p>
                   </div>
@@ -355,7 +355,7 @@ export default function ResetPassword() {
                   type="submit"
                   disabled={cargando || password !== confirmar || password.length < 8}
                   style={{
-                    ...btnPrimario,
+                    ...btnPrimario(dm),
                     opacity: (cargando || password !== confirmar || password.length < 8) ? 0.6 : 1,
                     cursor: (cargando || password !== confirmar || password.length < 8) ? "not-allowed" : "pointer",
                   }}
@@ -367,7 +367,7 @@ export default function ResetPassword() {
                   onClick={() => navigate("/login")}
                   style={{
                     textAlign: "center", fontSize: 12,
-                    color: "#2563eb", textDecoration: "none",
+                    color: dm ? "#28a85a" : "#f97316", textDecoration: "none",
                     marginTop: 2, cursor: "pointer",
                   }}
                 >
@@ -382,7 +382,7 @@ export default function ResetPassword() {
       {/* ── FOOTER ── */}
       <footer style={{
         textAlign: "center", fontSize: 12,
-        color: "rgba(255,255,255,0.75)", padding: "12px",
+        color: dm ? "#8a9e8a" : "#555555", padding: "12px",
         textShadow: "0 1px 4px rgba(0,0,0,0.4)",
       }}>
         Todos los derechos reservados 2026.
@@ -394,24 +394,24 @@ export default function ResetPassword() {
 // ── Helpers de estilo ─────────────────────────────────────────────────────────
 const labelStyle = (dm) => ({
   display: "block", fontSize: 13,
-  color: dm ? "#b5d9c0" : "#1a3a22",
+  color: dm ? "#c8d4c8" : "#000000",
   marginBottom: 5, fontWeight: 500,
 });
 
 const inputStyle = (dm) => ({
   width: "100%", padding: "8px 12px", borderRadius: 6,
-  border: `1px solid ${dm ? "#334155" : "#a8d5b5"}`,
+  border: `1px solid ${dm ? "#28a85a" : "#f97316"}`,
   fontSize: 13,
-  background: dm ? "#1e293b" : "#fff",
-  color: dm ? "#f1f5f9" : "#0f1c14",
+  background: dm ? "#000000" : "#fff",
+  color: dm ? "#c8d4c8" : "#000000",
   outline: "none", boxSizing: "border-box", fontFamily: "inherit",
 });
 
-const btnPrimario = {
+const btnPrimario = (dm) => ({
   width: "100%", padding: "10px",
-  background: "#2563eb", color: "#fff",
+  background: dm ? "#28a85a" : "#f97316", color: "#fff",
   border: "none", borderRadius: 6,
   fontSize: 14, fontWeight: 600,
   cursor: "pointer", transition: "opacity 0.2s",
   fontFamily: "inherit",
-};
+});

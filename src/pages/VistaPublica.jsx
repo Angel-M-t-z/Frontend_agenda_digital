@@ -110,19 +110,19 @@ export default function VistaPublica() {
       {/* Fondo */}
       <div style={{
         position: "fixed", inset: 0, zIndex: -2,
-        backgroundImage: `url(${FONDO})`,
-        backgroundSize: "cover", backgroundPosition: "center",
+        background: dm ? "#000000" : "#f0f2f0",
+        
       }} />
       <div style={{
         position: "fixed", inset: 0, zIndex: -1,
-        background: dm ? "rgba(0,0,0,0.62)" : "rgba(0,0,0,0.32)",
+        background: dm ? "rgba(0,0,0,0.0)" : "rgba(0,0,0,0.0)",
         transition: "background 0.3s",
       }} />
 
       {/* ── TOPBAR ── */}
       <header style={{
         position: "sticky", top: 0, zIndex: 100,
-        background: dm ? "rgba(5,15,10,0.97)" : "rgba(10,25,15,0.01)",
+        background: dm ? "rgba(0,0,0,0.97)" : "#f0f2f0",
         backdropFilter: "blur(10px)",
         padding: "8px 28px",
         display: "flex", alignItems: "center", justifyContent: "space-between",
@@ -131,7 +131,7 @@ export default function VistaPublica() {
         {/* Botón descargar */}
         <button
            onClick={() => navigate("/login")}
-           style={btnStyle("#2563eb", "8px 18px", 13)}
+           style={btnStyle(dm ? "#28a85a" : "#f97316", "8px 18px", 13)}
          >
             Iniciar sesión
         </button>
@@ -145,11 +145,11 @@ export default function VistaPublica() {
         {/* Derecha: iniciar sesión + modo oscuro */}
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
           
-          <div style={{ display: "flex", alignItems: "center", gap: 7, color: "#a8ecc4", fontSize: 12 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 7, color: "#c8d4c8", fontSize: 12 }}>
             <span>Modo oscuro</span>
             <button onClick={toggleDarkMode} style={{
               width: 36, height: 20, borderRadius: 10,
-              background: dm ? "#3ecf76" : "rgba(255,255,255,0.25)",
+              background: dm ? "#28a85a" : "#f97316",
               border: "none", cursor: "pointer", position: "relative",
               transition: "background 0.25s",
             }}>
@@ -169,16 +169,15 @@ export default function VistaPublica() {
         <h1 style={{
           fontFamily: "'Fraunces', 'Georgia', serif",
           fontSize: "clamp(1.6rem, 3.5vw, 2.6rem)",
-          fontWeight: 700, color: "#fff",
-          textShadow: "0 2px 20px rgba(0,0,0,0.55)",
-          borderBottom: "3px solid #3ecf76",
+          fontWeight: 700, color: dm ? "#c8d4c8" : "#1a1a1a",          
+          borderBottom: `3px solid ${dm ? "#28a85a" : "#f97316"}`,
           display: "inline-block", paddingBottom: 8,
           letterSpacing: "0.1em",
         }}>
           SEMANA ACADÉMICA
         </h1>
         {semana && (
-          <p style={{ color: "rgba(255,255,255,0.75)", fontSize: 13, marginTop: 6 }}>
+          <p style={{ color: dm ? "#8a9e8a" : "#555555", fontSize: 13, marginTop: 6 }}>
             {semana.numero}ª edición · {formatearFecha(semana.fechaInicio)} – {formatearFecha(semana.fechaFin)}
           </p>
         )}
@@ -195,29 +194,28 @@ export default function VistaPublica() {
           <>
             {/* Filtros */}
             <section className="filter-bar" style={{
-              background: dm ? "rgba(5,20,10,0.78)" : "rgba(255,255,255,0.14)",
-              backdropFilter: "blur(14px)",
-              border: "1px solid rgba(255,255,255,0.18)",
+              background: dm ? "transparent" : "#ffffff",
+              border: dm ? "1px solid rgba(40,168,90,0.3)" : "1px solid #d1d5db",
               borderRadius: 16,
               padding: "14px 24px",
               marginBottom: 24,
               display: "flex", flexWrap: "wrap",
               alignItems: "center", gap: 20,
             }}>
-              <span style={{ fontWeight: 600, fontSize: 14, color: "#fff" }}>Agenda:</span>
+              <span style={{ fontWeight: 600, fontSize: 14, color: dm ? "#c8d4c8" : "#1a1a1a" }}>Agenda:</span>
 
               {/* Fechas */}
               <div className="dias-group" style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-                <span style={{ fontSize: 13, color: "rgba(255,255,255,0.75)" }}>Fechas:</span>
+                <span style={{ fontSize: 13, color: dm ? "#8a9e8a" : "#555555" }}>Fechas:</span>
                 {dias.map(dia => {
                   const fechaReal = semana ? calcularFecha(semana.fechaInicio, dia) : null;
                   const activo = diaActivo === dia;
                   return (
                     <button key={dia} onClick={() => setDiaActivo(dia)} style={{
                       padding: "5px 14px", borderRadius: 20,
-                      border: `2px solid ${activo ? "#2563eb" : "rgba(255,255,255,0.3)"}`,
-                      background: activo ? "#2563eb" : "rgba(255,255,255,0.12)",
-                      color: "#fff", fontSize: 12, fontWeight: 600,
+                      border: `2px solid ${activo ? (dm ? "#28a85a" : "#f97316") : dm ? "rgba(40,168,90,0.4)" : "#d1d5db"}`,
+                      background: activo ? (dm ? "#28a85a" : "#f97316") : dm ? "rgba(40,168,90,0.08)" : "#f9fafb",
+                      color: dm ? "#c8d4c8" : "#1a1a1a", fontSize: 12, fontWeight: 600,
                       cursor: "pointer", transition: "all 0.2s",
                       fontFamily: "inherit",
                     }}>
@@ -229,14 +227,14 @@ export default function VistaPublica() {
 
               {/* Carrera */}
               <div className="carrera-group" style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <span style={{ fontSize: 13, color: "rgba(255,255,255,0.75)", whiteSpace: "nowrap" }}>Carreras:</span>
+                <span style={{ fontSize: 13, color: dm ? "#8a9e8a" : "#555555", whiteSpace: "nowrap" }}>Carreras:</span>
                 <select
                   value={carrera}
                   onChange={e => { setCarrera(e.target.value); setExpandida(null); }}
                   style={{
-                    background: "rgba(255,255,255,0.88)", border: "none",
+                    background: dm ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.88)", border: dm ? "none" : "1px solid #d1d5db",
                     borderRadius: 8, padding: "6px 12px",
-                    fontSize: 12, color: "#1e293b",
+                    fontSize: 12, color: dm ? "#c8d4c8" : "#000000",
                     outline: "none", cursor: "pointer",
                     fontFamily: "inherit", minWidth: 140,
                   }}
@@ -249,17 +247,17 @@ export default function VistaPublica() {
 
               {/* Búsqueda */}
               <div className="search-group" style={{ display: "flex", alignItems: "center", gap: 8, flex: 1, minWidth: 200 }}>
-                <span style={{ fontSize: 13, color: "rgba(255,255,255,0.75)", whiteSpace: "nowrap" }}>Buscar:</span>
+                <span style={{ fontSize: 13, color: dm ? "#8a9e8a" : "#555555", whiteSpace: "nowrap" }}>Buscar:</span>
                 <input
                   type="text"
                   value={busqueda}
                   onChange={e => setBusqueda(e.target.value)}
                   placeholder="Nombre de conferencia o conferencista"
                   style={{
-                    flex: 1, background: "rgba(255,255,255,0.88)",
-                    border: "none", borderRadius: 8,
+                    flex: 1, background: dm ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.88)",
+                    border: dm ? "none" : "1px solid #d1d5db", borderRadius: 8,
                     padding: "6px 12px", fontSize: 12,
-                    color: "#1e293b", outline: "none",
+                    color: dm ? "#c8d4c8" : "#000000", outline: "none",
                     fontFamily: "inherit",
                   }}
                 />
@@ -268,11 +266,11 @@ export default function VistaPublica() {
 
             {/* Grid de conferencias */}
             {cargando ? (
-              <div style={{ textAlign: "center", padding: 48, color: "rgba(255,255,255,0.7)", fontSize: 14 }}>
+              <div style={{ textAlign: "center", padding: 48, color: dm ? "#8a9e8a" : "#555555", fontSize: 14 }}>
                 Cargando conferencias...
               </div>
             ) : Object.keys(agrupadasPorHora).length === 0 ? (
-              <div style={{ textAlign: "center", padding: 48, color: "rgba(255,255,255,0.7)", fontSize: 14 }}>
+              <div style={{ textAlign: "center", padding: 48, color: dm ? "#8a9e8a" : "#555555", fontSize: 14 }}>
                 No hay conferencias para este día con los filtros seleccionados.
               </div>
             ) : (
@@ -285,12 +283,12 @@ export default function VistaPublica() {
                   }}>
                     {/* Etiqueta horario */}
                     <div className="horario-label" style={{
-                      background: dm ? "rgba(5,20,10,0.78)" : "rgba(255,255,255,0.15)",
+                      background: dm ? "transparent" : "#ffffff",
                       backdropFilter: "blur(8px)",
-                      border: "1px solid rgba(255,255,255,0.18)",
+                      border: dm ? "1px solid rgba(40,168,90,0.3)" : "1px solid #d1d5db",
                       borderRadius: 16, padding: "16px 8px",
                       textAlign: "center", fontWeight: 700,
-                      fontSize: 13, color: "#fff",
+                      fontSize: 13, color: dm ? "#c8d4c8" : "#1a1a1a",
                       display: "flex", alignItems: "center",
                       justifyContent: "center", minHeight: 90,
                       alignSelf: "stretch",
@@ -322,7 +320,7 @@ export default function VistaPublica() {
 
       <footer style={{
         textAlign: "center", fontSize: 12,
-        color: "rgba(255,255,255,0.6)", padding: "14px",
+        color: dm ? "#8a9e8a" : "#666666", padding: "14px",
         borderTop: "1px solid rgba(255,255,255,0.07)",
       }}>
         Todos los derechos reservados 2026.
@@ -347,23 +345,23 @@ function TarjetaConferencia({ conferencia: c, expandida, dm, onExpand, mostrarRe
       style={{
         width: expandida ? 660 : 310,
         flex: `0 0 ${expandida ? 660 : 310}px`,
-        background: dm ? "rgba(15,40,25,0.82)" : "rgba(160,240,190,0.55)",
+        background: dm ? "rgba(0,0,0,0.0)" : "#fff7ed",
         backdropFilter: "blur(10px)",
-        border: "1px solid rgba(255,255,255,0.22)",
+        border: dm ? "1px solid rgba(40,168,90,0.3)" : "1px solid #d1d5db",
         borderRadius: 16,
         padding: "14px 16px",
         display: "flex", alignItems: "flex-start", gap: 12,
         cursor: "pointer",
         transition: "all 0.3s cubic-bezier(0.2,0.9,0.4,1.1)",
-        boxShadow: expandida ? "0 20px 40px rgba(0,0,0,0.28)" : "0 4px 16px rgba(30,90,50,0.12)",
+        boxShadow: expandida ? (dm ? "0 20px 40px rgba(0,0,0,0.28)" : "0 8px 24px rgba(0,0,0,0.10)") : "none",
         minWidth: 0,
       }}
     >
       {/* Avatar */}
       <div style={{
         width: 52, height: 52, borderRadius: "50%",
-        background: "#2563eb", flexShrink: 0,
-        border: "2px solid #3ecf76",
+        background: dm ? "#28a85a" : "#f97316", flexShrink: 0,
+        border: "2px solid #28a85a",
         overflow: "hidden",
         display: "flex", alignItems: "center", justifyContent: "center",
       }}>
@@ -376,8 +374,8 @@ function TarjetaConferencia({ conferencia: c, expandida, dm, onExpand, mostrarRe
         )}
       </div>
 
-      <div style={{ flex: 1, minWidth: 0, color: dm ? "#e8f5ee" : "#0f1c14" }}>
-        <p style={{ fontWeight: 700, fontSize: 14, color: dm ? "#e8f5ee" : "#0f1c14", marginBottom: 2, whiteSpace: expandida ? "normal" : "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+      <div style={{ flex: 1, minWidth: 0, color: dm ? "#c8d4c8" : "#000000" }}>
+        <p style={{ fontWeight: 700, fontSize: 14, color: dm ? "#c8d4c8" : "#000000", marginBottom: 2, whiteSpace: expandida ? "normal" : "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
           {c.nombre}
         </p>
         {primerConferencista && (
@@ -396,7 +394,7 @@ function TarjetaConferencia({ conferencia: c, expandida, dm, onExpand, mostrarRe
             style={{
               fontSize: 12,
               lineHeight: 1.6,
-              marginTop: 12, paddingTop: 10, borderTop: "1px solid rgba(255,255,255,0.2)"
+              marginTop: 12, paddingTop: 10, borderTop: dm ? "1px solid rgba(40,168,90,0.2)" : "1px solid #d1d5db"
             }}
           >
             {c.tipo && <p><strong>Tipo:</strong> {TIPO_LABEL[c.tipo] || c.tipo}</p>}
@@ -414,7 +412,7 @@ function TarjetaConferencia({ conferencia: c, expandida, dm, onExpand, mostrarRe
             )}
 
             {c.primerConferencistaNombre && (
-              <div style={{ marginTop: 12, paddingTop: 10, borderTop: "1px solid rgba(255,255,255,0.2)" }}>
+              <div style={{ marginTop: 12, paddingTop: 10, borderTop: dm ? "1px solid rgba(40,168,90,0.2)" : "1px solid #d1d5db" }}>
                 <p style={{ marginBottom: 2 }}><strong>Conferencista: </strong> {c.primerConferencistaNombre}</p>
                 {c.primerConferencistaPerfil && (
                   <p style={{ fontSize: 12, opacity: 0.85 }}><strong>Perlfil: </strong> {c.primerConferencistaPerfil}</p>

@@ -294,29 +294,29 @@ export default function GestionSemanas() {
   ).filter(a => !aniosRegistrados.includes(a) || a === semanaActual?.anio);
 
   const theme = {
-    panelBg:     dm ? "rgba(10,30,18,0.92)"  : "rgba(240,253,244,0.92)",
-    text:        dm ? "#e8f5ee"              : "#0f1c14",
-    muted:       dm ? "#8abda0"              : "#2d4a36",
-    inputBg:     dm ? "#1e293b"              : "#ffffff",
-    inputBorder: dm ? "#334155"              : "#a8d5b5",
-    inputText:   dm ? "#f1f5f9"              : "#1e293b",
-    border:      dm ? "rgba(62,207,118,0.2)" : "rgba(62,207,118,0.35)",
+    panelBg:     dm ? "rgba(0,0,0,0.95)"  : "#ffffff",
+    text:        dm ? "#c8d4c8"              : "#000000",
+    muted:       dm ? "#8a9e8a"              : "#000000",
+    inputBg:     dm ? "#000000"              : "#ffffff",
+    inputBorder: dm ? "#28a85a"              : "#f97316",
+    inputText:   dm ? "#c8d4c8"              : "#000000",
+    border:      dm ? "rgba(40,168,90,0.7)" : "#f97316",
   };
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", fontFamily: "'DM Sans','Segoe UI',sans-serif", position: "relative" }}>
-      <div style={{ position: "fixed", inset: 0, zIndex: -2, backgroundImage: `url(${FONDO})`, backgroundSize: "cover", backgroundPosition: "center" }} />
-      <div style={{ position: "fixed", inset: 0, zIndex: -1, background: dm ? "rgba(0,0,0,0.62)" : "rgba(0,0,0,0.22)", transition: "background 0.3s" }} />
+      <div style={{ position: "fixed", inset: 0, zIndex: -2, background: dm ? "#000000" : "#ffffff", transition: "background 0.3s" }} />
+      
 
       {/* TOPBAR */}
       <header className="simple-topbar" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 24px", zIndex: 10 }}>
         <img src={LOGO_UMB} alt="UMB" style={{ height: 48 }} onError={e => { e.target.style.display = "none"; }} />
-        <h2 style={{ color: "#fff", fontSize: 16, fontWeight: 700, textShadow: "0 1px 6px rgba(0,0,0,0.5)", letterSpacing: "0.07em" }}>
+        <h2 style={{ color: dm ? "#c8d4c8" : "#1a1a1a", fontSize: 16, fontWeight: 700, textShadow: dm ? "0 1px 6px rgba(0,0,0,0.5)" : "none", letterSpacing: "0.07em" }}>
           GESTIÓN DE SEMANAS ACADÉMICAS
         </h2>
-        <div style={{ display: "flex", alignItems: "center", gap: 8, color: "#fff", fontSize: 13 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, color: dm ? "#c8d4c8" : "#1a1a1a", fontSize: 13 }}>
           <span>Modo oscuro</span>
-          <button onClick={toggleDarkMode} style={{ width: 36, height: 20, borderRadius: 10, background: dm ? "#3ecf76" : "rgba(255,255,255,0.35)", border: "none", cursor: "pointer", position: "relative" }}>
+          <button onClick={toggleDarkMode} style={{ width: 36, height: 20, borderRadius: 10, background: dm ? "#28a85a" : "#f97316", border: "none", cursor: "pointer", position: "relative" }}>
             <span style={{ position: "absolute", top: 3, left: dm ? 19 : 3, width: 14, height: 14, borderRadius: "50%", background: "#fff", transition: "left 0.25s" }} />
           </button>
         </div>
@@ -343,7 +343,7 @@ export default function GestionSemanas() {
 
             {/* Número de edición (calculado automáticamente) */}
             {anio && (
-              <div style={{ background: dm ? "rgba(62,207,118,0.08)" : "rgba(62,207,118,0.12)", border: "1px solid rgba(62,207,118,0.3)", borderRadius: 8, padding: "10px 14px", marginBottom: 14 }}>
+              <div style={{ background: dm ? "rgba(0,0,0,0.0)" : "rgba(40,168,90,0.12)", border: "1px solid rgba(40,168,90,0.3)", borderRadius: 8, padding: "10px 14px", marginBottom: 14 }}>
                 <p style={{ fontSize: 12, color: theme.muted, marginBottom: 2 }}>Número de edición</p>
                 <p style={{ fontSize: 12, fontWeight: 700, color: "#1a9e52" }}>
                   {numeroEdicion(parseInt(anio))}ª Semana Académica
@@ -370,7 +370,7 @@ export default function GestionSemanas() {
             {semanaSelec && (() => {
               const [ini, fin] = semanaSelec.split("|");
               return (
-                <div style={{ background: dm ? "rgba(62,207,118,0.1)" : "rgba(62,207,118,0.15)", border: "1px solid rgba(62,207,118,0.4)", borderRadius: 10, padding: "12px 14px", marginBottom: 14 }}>
+                <div style={{ background: dm ? "rgba(0,0,0,0.0)" : "rgba(40,168,90,0.15)", border: "1px solid rgba(40,168,90,0.4)", borderRadius: 10, padding: "12px 14px", marginBottom: 14 }}>
                   <p style={{ fontSize: 12, fontWeight: 700, color: "#1a9e52", marginBottom: 6 }}>Fechas seleccionadas</p>
                   <p style={{ fontSize: 13, color: theme.text }}><strong>Inicio:</strong> {formatearFecha(ini)}</p>
                   <p style={{ fontSize: 13, color: theme.text, marginTop: 4 }}><strong>Fin:</strong> {formatearFecha(fin)}</p>
@@ -396,7 +396,7 @@ export default function GestionSemanas() {
                   <label style={{
                     width: 52, height: 52, borderRadius: 8,
                     background: preview ? "transparent" : "rgba(37,99,235,0.3)",
-                    border: `2px dashed ${preview ? "#3ecf76" : theme.inputBorder}`,
+                    border: `2px dashed ${preview ? "#28a85a" : theme.inputBorder}`,
                     display: "flex", alignItems: "center", justifyContent: "center",
                     cursor: "pointer", overflow: "hidden", position: "relative",
                   }}>
@@ -423,7 +423,7 @@ export default function GestionSemanas() {
             </Campo>
 
             {errorMsg && <p style={{ color: "#ef4444", fontSize: 12, background: "rgba(254,226,226,0.9)", padding: "7px 10px", borderRadius: 6, marginBottom: 12 }}>{errorMsg}</p>}
-            {exito    && <p style={{ color: "#1a9e52",  fontSize: 12, background: "rgba(62,207,118,0.15)", padding: "7px 10px", borderRadius: 6, marginBottom: 12 }}>✅ {exito}</p>}
+            {exito    && <p style={{ color: "#1a9e52",  fontSize: 12, background: dm ? "rgba(40,168,90,0.15)" : "#fff7ed", padding: "7px 10px", borderRadius: 6, marginBottom: 12 }}>✅ {exito}</p>}
 
             <div style={{ display: "flex", gap: 8 }}>
               <button onClick={handleCrear} disabled={enviando || !semanaSelec}
@@ -466,16 +466,16 @@ export default function GestionSemanas() {
       {/* ── Modal confirmar acción ── */}
       {confirmar && (
         <div style={{ position: "fixed", inset: 0, zIndex: 500, background: "rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
-          <div style={{ background: dm ? "#0f2a1a" : "#fff", borderRadius: 16, padding: "28px 32px", maxWidth: 380, width: "100%", boxShadow: "0 8px 40px rgba(0,0,0,0.3)", textAlign: "center" }}>
-            <p style={{ fontSize: 17, fontWeight: 600, color: dm ? "#e8f5ee" : "#0f1c14", marginBottom: 8 }}>
+          <div style={{ background: dm ? "#000000" : "#fff", borderRadius: 16, padding: "28px 32px", maxWidth: 380, width: "100%", boxShadow: "0 8px 40px rgba(0,0,0,0.3)", textAlign: "center" }}>
+            <p style={{ fontSize: 17, fontWeight: 600, color: dm ? "#c8d4c8" : "#000000", marginBottom: 8 }}>
               {confirmar.tipo === "activar"    && "¿Activar esta semana?"}
               {confirmar.tipo === "desactivar" && "¿Desactivar esta semana?"}
               {confirmar.tipo === "eliminar"   && "¿Eliminar esta semana?"}
             </p>
-            <p style={{ fontSize: 14, color: dm ? "#8abda0" : "#4b6b56", marginBottom: 6 }}>
+            <p style={{ fontSize: 14, color: dm ? "#8a9e8a" : "#333333", marginBottom: 6 }}>
               <strong>{confirmar.semana.numero}ª Semana Académica {confirmar.semana.anio}</strong>
             </p>
-            <p style={{ fontSize: 12, color: dm ? "#8abda0" : "#64748b", marginBottom: 8 }}>
+            <p style={{ fontSize: 12, color: dm ? "#8a9e8a" : "#64748b", marginBottom: 8 }}>
               {formatearFecha(confirmar.semana.fechaInicio)} – {formatearFecha(confirmar.semana.fechaFin)}
             </p>
             {confirmar.tipo === "activar" && (
@@ -499,8 +499,8 @@ export default function GestionSemanas() {
       {/* ── Modal editar ── */}
       {editando && (
         <div style={{ position: "fixed", inset: 0, zIndex: 500, background: "rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
-          <div style={{ background: dm ? "#0f2a1a" : "#fff", borderRadius: 16, padding: "28px 32px", maxWidth: 420, width: "100%", boxShadow: "0 8px 40px rgba(0,0,0,0.3)" }}>
-            <p style={{ fontSize: 17, fontWeight: 700, color: dm ? "#e8f5ee" : "#0f1c14", marginBottom: 20, textAlign: "center" }}>
+          <div style={{ background: dm ? "#000000" : "#fff", borderRadius: 16, padding: "28px 32px", maxWidth: 420, width: "100%", boxShadow: "0 8px 40px rgba(0,0,0,0.3)" }}>
+            <p style={{ fontSize: 17, fontWeight: 700, color: dm ? "#c8d4c8" : "#000000", marginBottom: 20, textAlign: "center" }}>
               ✏️ Editar semana académica
             </p>
 
@@ -515,7 +515,7 @@ export default function GestionSemanas() {
 
             {/* Número de edición calculado */}
             {editAnio && (
-              <div style={{ background: dm ? "rgba(62,207,118,0.08)" : "rgba(62,207,118,0.12)", border: "1px solid rgba(62,207,118,0.3)", borderRadius: 8, padding: "8px 14px", marginBottom: 14 }}>
+              <div style={{ background: dm ? "rgba(0,0,0,0.0)" : "rgba(40,168,90,0.12)", border: "1px solid rgba(40,168,90,0.3)", borderRadius: 8, padding: "8px 14px", marginBottom: 14 }}>
                 <p style={{ fontSize: 13, color: "#1a9e52", fontWeight: 700 }}>
                   {numeroEdicion(parseInt(editAnio))}ª Semana Académica
                 </p>
@@ -536,7 +536,7 @@ export default function GestionSemanas() {
             </Campo>
 
             {/* Logos */}
-            <p style={{ fontSize: 12, color: dm ? "#8abda0" : "#2d4a36", fontWeight: 600, marginBottom: 8, marginTop: 4 }}>
+            <p style={{ fontSize: 12, color: dm ? "#8a9e8a" : "#000000", fontWeight: 600, marginBottom: 8, marginTop: 4 }}>
               Logos del encabezado:
             </p>
             <div style={{ display: "flex", gap: 16, marginBottom: 14, justifyContent: "center", flexWrap: "wrap" }}>
@@ -549,11 +549,11 @@ export default function GestionSemanas() {
                   onChange: handleLogoFile(setEditLogoUesFile, setEditLogoUesPreview) },
               ].map(({ label, preview, onChange }) => (
                 <div key={label} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
-                  <span style={{ fontSize: 10, color: dm ? "#8abda0" : "#2d4a36", fontWeight: 600 }}>{label}</span>
+                  <span style={{ fontSize: 10, color: dm ? "#8a9e8a" : "#000000", fontWeight: 600 }}>{label}</span>
                   <label style={{
                     width: 60, height: 60, borderRadius: 8,
                     background: preview ? "transparent" : "rgba(37,99,235,0.15)",
-                    border: `2px dashed ${preview ? "#3ecf76" : "#a8d5b5"}`,
+                    border: `2px dashed ${preview ? "#28a85a" : "#f97316"}`,
                     display: "flex", alignItems: "center", justifyContent: "center",
                     cursor: "pointer", overflow: "hidden", position: "relative",
                   }}>
@@ -592,7 +592,7 @@ export default function GestionSemanas() {
         </div>
       )}
 
-      <footer style={{ textAlign: "center", fontSize: 12, color: "rgba(255,255,255,0.65)", padding: "12px" }}>
+      <footer style={{ textAlign: "center", fontSize: 12, color: dm ? "#8a9e8a" : "#666666", padding: "12px" }}>
         Todos los derechos reservados 2026.
       </footer>
     </div>
@@ -607,9 +607,9 @@ function FilaSemana({ semana: s, dm, theme, onActivar, onDesactivar, onEliminar,
       gridTemplateColumns: "auto 1fr auto auto auto auto", // ← columna extra para editar
       gap: 14, alignItems: "center",
       background: s.activa
-        ? (dm ? "rgba(20,80,40,0.90)" : "rgba(160,240,190,0.85)")
-        : (dm ? "rgba(15,45,25,0.70)" : "rgba(200,242,215,0.55)"),
-      border: s.activa ? "1.5px solid rgba(62,207,118,0.6)" : `1px solid ${theme.border}`,
+        ? (dm ? "rgba(0,0,0,0.0)" : "#fff7ed")
+        : (dm ? "rgba(0,0,0,0.0)" : "rgba(200,242,215,0.55)"),
+      border: s.activa ? "1.5px solid rgba(40,168,90,0.6)" : `1px solid ${theme.border}`,
       borderRadius: 10, padding: "12px 16px",
     }}>
       <span style={{

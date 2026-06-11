@@ -104,36 +104,36 @@ export default function ListaUsuarios() {
     ordenCampo !== campo ? " ↕" : ordenDir === "ASC" ? " ↑" : " ↓";
 
   const theme = {
-    panelBg:     dm ? "rgba(5,20,10,0.95)"   : "rgba(240,253,244,0.93)",
-    headerBg:    dm ? "rgba(10,35,20,0.98)"  : "rgba(220,248,228,0.98)",
-    rowBg:       dm ? "rgba(15,45,25,0.75)"  : "rgba(200,242,215,0.65)",
-    rowHover:    dm ? "rgba(20,60,35,0.95)"  : "rgba(160,240,190,0.90)",
-    text:        dm ? "#e8f5ee"              : "#0f1c14",
-    muted:       dm ? "#8abda0"              : "#2d4a36",
-    inputBg:     dm ? "#1e293b"              : "#ffffff",
-    inputBorder: dm ? "#334155"              : "#a8d5b5",
-    inputText:   dm ? "#f1f5f9"              : "#1e293b",
-    border:      dm ? "rgba(62,207,118,0.15)": "rgba(62,207,118,0.3)",
+    panelBg:     dm ? "rgba(0,0,0,0.0)"   : "#ffffff",
+    headerBg:    dm ? "rgba(0,0,0,0.98)"  : "#ffffff",
+    rowBg:       dm ? "rgba(0,0,0,0.0)"  : "#fff7ed",
+    rowHover:    dm ? "rgba(40,168,90,0.08)"  : "#ffe8d0",
+    text:        dm ? "#c8d4c8"              : "#000000",
+    muted:       dm ? "#8a9e8a"              : "#000000",
+    inputBg:     dm ? "#000000"              : "#ffffff",
+    inputBorder: dm ? "#28a85a"              : "#f97316",
+    inputText:   dm ? "#c8d4c8"              : "#000000",
+    border:      dm ? "rgba(40,168,90,0.5)": "#f97316",
   };
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", fontFamily: "'DM Sans','Segoe UI',sans-serif", position: "relative" }}>
-      <div style={{ position: "fixed", inset: 0, zIndex: -2, backgroundImage: `url(${FONDO})`, backgroundSize: "cover", backgroundPosition: "center" }} />
-      <div style={{ position: "fixed", inset: 0, zIndex: -1, background: dm ? "rgba(0,0,0,0.62)" : "rgba(0,0,0,0.22)", transition: "background 0.3s" }} />
+      <div style={{ position: "fixed", inset: 0, zIndex: -2, background: dm ? "#000000" : "#ffffff", transition: "background 0.3s" }} />
+      
 
       {/* TOPBAR */}
       <header className="simple-topbar" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 24px", zIndex: 10 }}>
         <img src={LOGO_UMB} alt="UMB" style={{ height: 48 }}
           onError={e => { e.target.style.display = "none"; e.target.nextSibling.style.display = "flex"; }} />
-        <div style={{ display: "none", background: "#3ecf76", color: "#fff", fontWeight: 700, fontSize: 15, padding: "4px 12px", borderRadius: 6 }}>UMB</div>
+        <div style={{ display: "none", background: "#28a85a", color: "#fff", fontWeight: 700, fontSize: 15, padding: "4px 12px", borderRadius: 6 }}>UMB</div>
 
-        <h2 style={{ color: "#fff", fontSize: 16, fontWeight: 700, textShadow: "0 1px 6px rgba(0,0,0,0.5)", letterSpacing: "0.07em" }}>
+        <h2 style={{ color: dm ? "#c8d4c8" : "#1a1a1a", fontSize: 16, fontWeight: 700, textShadow: dm ? "0 1px 6px rgba(0,0,0,0.5)" : "none", letterSpacing: "0.07em" }}>
           {modo === "editar" ? "EDITAR CUENTA" : "ELIMINAR CUENTA"}
         </h2>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 8, color: "#fff", fontSize: 13, textShadow: "0 1px 4px rgba(0,0,0,0.5)" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, color: dm ? "#c8d4c8" : "#1a1a1a", fontSize: 13, textShadow: dm ? "0 1px 4px rgba(0,0,0,0.4)" : "none" }}>
           <span>Modo oscuro</span>
-          <button onClick={toggleDarkMode} style={{ width: 36, height: 20, borderRadius: 10, background: dm ? "#3ecf76" : "rgba(255,255,255,0.35)", border: "none", cursor: "pointer", position: "relative", transition: "background 0.25s" }}>
+          <button onClick={toggleDarkMode} style={{ width: 36, height: 20, borderRadius: 10, background: dm ? "#28a85a" : "#f97316", border: "none", cursor: "pointer", position: "relative", transition: "background 0.25s" }}>
             <span style={{ position: "absolute", top: 3, left: dm ? 19 : 3, width: 14, height: 14, borderRadius: "50%", background: "#fff", transition: "left 0.25s" }} />
           </button>
         </div>
@@ -225,9 +225,9 @@ export default function ListaUsuarios() {
       {/* Modal confirmar eliminación */}
       {confirmar && (
         <div style={{ position: "fixed", inset: 0, zIndex: 500, background: "rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
-          <div style={{ background: dm ? "#0f2a1a" : "#fff", borderRadius: 16, padding: "28px 32px", maxWidth: 400, width: "100%", boxShadow: "0 8px 40px rgba(0,0,0,0.3)", textAlign: "center" }}>
-            <p style={{ fontSize: 18, fontWeight: 600, color: dm ? "#e8f5ee" : "#0f1c14", marginBottom: 8 }}>¿Eliminar usuario?</p>
-            <p style={{ fontSize: 14, color: dm ? "#8abda0" : "#4b6b56", marginBottom: 6 }}>
+          <div style={{ background: dm ? "#000000" : "#fff", borderRadius: 16, padding: "28px 32px", maxWidth: 400, width: "100%", boxShadow: "0 8px 40px rgba(0,0,0,0.3)", textAlign: "center" }}>
+            <p style={{ fontSize: 18, fontWeight: 600, color: dm ? "#c8d4c8" : "#000000", marginBottom: 8 }}>¿Eliminar usuario?</p>
+            <p style={{ fontSize: 14, color: dm ? "#8a9e8a" : "#333333", marginBottom: 6 }}>
               Vas a eliminar a <strong>{confirmar.nombre}</strong>
             </p>
             <p style={{ fontSize: 12, color: "#ef4444", marginBottom: 24 }}>Esta acción es permanente y no se puede deshacer.</p>
@@ -239,7 +239,7 @@ export default function ListaUsuarios() {
         </div>
       )}
 
-      <footer style={{ textAlign: "center", fontSize: 12, color: "rgba(255,255,255,0.65)", padding: "12px", textShadow: "0 1px 4px rgba(0,0,0,0.4)" }}>
+      <footer style={{ textAlign: "center", fontSize: 12, color: dm ? "#8a9e8a" : "#666666", padding: "12px", textShadow: "0 1px 4px rgba(0,0,0,0.4)" }}>
         Todos los derechos reservados 2026.
       </footer>
     </div>
@@ -263,7 +263,7 @@ function FilaUsuario({ numero, usuario: u, modo, filtroRol, theme, onClick }) {
         gap: 14, alignItems: "center",
         background: hover ? theme.rowHover : theme.rowBg,
         backdropFilter: "blur(8px)",
-        border: `1px solid ${hover ? "rgba(62,207,118,0.5)" : "rgba(255,255,255,0.15)"}`,
+        border: `1px solid ${hover ? "rgba(40,168,90,0.5)" : "rgba(255,255,255,0.15)"}`,
         borderRadius: 10, padding: "12px 16px",
         cursor: "pointer",
         transition: "all 0.2s",
@@ -298,9 +298,9 @@ function FilaUsuario({ numero, usuario: u, modo, filtroRol, theme, onClick }) {
       {/* Rol badge */}
       <span className="col-rol" style={{
         fontSize: 11, fontWeight: 700, padding: "3px 10px", borderRadius: 20,
-        background: u.rol === "ADMIN" ? "rgba(37,99,235,0.18)" : "rgba(62,207,118,0.18)",
+        background: u.rol === "ADMIN" ? "rgba(37,99,235,0.18)" : "rgba(40,168,90,0.18)",
         color: u.rol === "ADMIN" ? "#2563eb" : "#1a9e52",
-        border: `1px solid ${u.rol === "ADMIN" ? "rgba(37,99,235,0.35)" : "rgba(62,207,118,0.35)"}`,
+        border: `1px solid ${u.rol === "ADMIN" ? "rgba(37,99,235,0.35)" : "#f97316"}`,
         textAlign: "center", whiteSpace: "nowrap",
       }}>
         {u.rol === "ADMIN" ? "Admin" : "Estudiante"}

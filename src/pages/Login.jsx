@@ -92,7 +92,7 @@ export default function Login() {
           />
           <div style={{
             display: "none",
-            background: "#3ecf76", color: "#fff",
+            background: "#28a85a", color: "#fff",
             fontWeight: 700, fontSize: 16,
             padding: "4px 12px", borderRadius: 6,
             letterSpacing: 1,
@@ -100,13 +100,13 @@ export default function Login() {
         </div>
 
         {/* Derecha: Modo oscuro */}
-        <div style={{ display: "flex", alignItems: "center", gap: 8, color: "#fff", fontSize: 13 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, color: dm ? "#c8d4c8" : "#1a1a1a", fontSize: 13 }}>
           <span style={{ textShadow: "0 1px 4px rgba(0,0,0,0.5)" }}>Modo oscuro</span>
           <button
             onClick={toggleDarkMode}
             style={{
               width: 36, height: 20, borderRadius: 10,
-              background: dm ? "#3ecf76" : "rgba(255,255,255,0.35)",
+              background: dm ? "#28a85a" : "#f97316",
               border: "none", cursor: "pointer",
               position: "relative", transition: "background 0.25s",
             }}
@@ -162,7 +162,7 @@ export default function Login() {
 
         {/* Derecha: formulario */}
         <div className="login-form-box" style={{
-          background: dm ? "rgba(15,30,20,0.88)" : "rgba(220,245,230,0.82)",
+          background: dm ? "rgba(0,0,0,0.85)" : "rgba(255,255,255,0.92)",
           backdropFilter: "blur(14px)",
           borderRadius: 12,
           padding: "36px 32px",
@@ -174,7 +174,7 @@ export default function Login() {
             textAlign: "center",
             fontSize: 17,
             fontWeight: 700,
-            color: dm ? "#e8f5ee" : "#0f1c14",
+            color: dm ? "#c8d4c8" : "#000000",
             marginBottom: 24,
             letterSpacing: "0.08em",
           }}>
@@ -231,7 +231,7 @@ export default function Login() {
               style={{
                 marginTop: 4,
                 padding: "10px",
-                background: "#2563eb",
+                background: dm ? "#28a85a" : "#f97316",
                 color: "#fff",
                 border: "none",
                 borderRadius: 6,
@@ -252,7 +252,7 @@ export default function Login() {
              style={{
               textAlign: "center",
               fontSize: 12,
-              color: "#2563eb",
+              color: dm ? "#28a85a" : "#f97316",
               textDecoration: "none",
               marginTop: 2,
               cursor: "pointer",
@@ -267,7 +267,7 @@ export default function Login() {
       <footer style={{
         textAlign: "center",
         fontSize: 12,
-        color: "rgba(255,255,255,0.75)",
+        color: dm ? "#8a9e8a" : "#555555",
         padding: "12px",
         textShadow: "0 1px 4px rgba(0,0,0,0.4)",
       }}>
@@ -281,7 +281,7 @@ export default function Login() {
 const labelStyle = (dm) => ({
   display: "block",
   fontSize: 13,
-  color: dm ? "#b5d9c0" : "#1a3a22",
+  color: dm ? "#c8d4c8" : "#000000",
   marginBottom: 5,
   fontWeight: 500,
 });
@@ -290,10 +290,10 @@ const inputStyle = (dm) => ({
   width: "100%",
   padding: "8px 12px",
   borderRadius: 6,
-  border: `1px solid ${dm ? "#334155" : "#a8d5b5"}`,
+  border: `1px solid ${dm ? "#28a85a" : "#f97316"}`,
   fontSize: 13,
-  background: dm ? "#1e293b" : "#fff",
-  color: dm ? "#f1f5f9" : "#0f1c14",
+  background: dm ? "#000000" : "#fff",
+  color: dm ? "#c8d4c8" : "#0f1c14",
   outline: "none",
   boxSizing: "border-box",
   fontFamily: "inherit",
