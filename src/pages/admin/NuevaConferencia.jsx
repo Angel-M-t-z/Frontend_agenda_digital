@@ -6,6 +6,7 @@ import { subirImagen } from "../../api/uploadService";
 import { useAuth } from "../../context/AuthContext";
 import Toast from "../../components/Toast";
 import { useToast } from "../../components/useToast";
+import { getImageUrl } from "../../api/api"; // ✅ Importado para consistencia (no se usa directamente porque las imágenes son previews locales)
 
 const TIPOS = [
   { label: "Inauguración", value: "INAUGURACION" },
@@ -32,10 +33,23 @@ const CUPO_POR_ESCENARIO = {
   SALA_DE_COMPUTO:  20,
 };
 
+// ✅ Valores por defecto para las horas
+const DEFAULT_HORA_INICIO = "09:00";
+const DEFAULT_HORA_FIN = "10:00";
+
 const initialForm = {
-  dia: "", horaInicio: "", horaFin: "", nombre: "",
-  descripcion: "", tipo: "", escenario: "", cupo: "",
-  carrera: "TODAS", confNombre: "", confPerfil: "", confBio: "",
+  dia: "", 
+  horaInicio: DEFAULT_HORA_INICIO,  // ✅ Valor por defecto
+  horaFin: DEFAULT_HORA_FIN,        // ✅ Valor por defecto
+  nombre: "",
+  descripcion: "", 
+  tipo: "", 
+  escenario: "", 
+  cupo: "",
+  carrera: "TODAS", 
+  confNombre: "", 
+  confPerfil: "", 
+  confBio: "",
 };
 
 function formatearFecha(fechaInicio, dia) {
@@ -514,7 +528,10 @@ function TimeSelect({ value, onChange, name, minHour, maxHour, theme }) {
   const hours = Array.from({ length: maxHour - minHour + 1 }, (_, i) => minHour + i);
   const minutes = [0, 10, 20, 30, 40, 50];
 
-  const [selHour, selMin] = value ? value.split(":").map(Number) : [minHour, 0];
+  // ✅ Manejar el caso cuando value está vacío o no tiene el formato esperado
+  const [selHour, selMin] = value && value.includes(":") 
+    ? value.split(":").map(Number) 
+    : [minHour, 0];
 
   const handleHour = (e) => {
     const h = e.target.value;
@@ -530,13 +547,21 @@ function TimeSelect({ value, onChange, name, minHour, maxHour, theme }) {
 
   return (
     <div style={{ display: "flex", gap: 4, alignItems: "center", flex: 1 }}>
-      <select style={inputStyle(theme)} value={String(selHour).padStart(2, "0")} onChange={handleHour}>
+      <select 
+        style={inputStyle(theme)} 
+        value={String(selHour).padStart(2, "0")} 
+        onChange={handleHour}
+      >
         {hours.map(h => (
           <option key={h} value={String(h).padStart(2, "0")}>{String(h).padStart(2, "0")}</option>
         ))}
       </select>
       <span style={{ color: theme.text, fontWeight: 600 }}>:</span>
-      <select style={inputStyle(theme)} value={String(selMin).padStart(2, "0")} onChange={handleMin}>
+      <select 
+        style={inputStyle(theme)} 
+        value={String(selMin).padStart(2, "0")} 
+        onChange={handleMin}
+      >
         {minutes.map(m => (
           <option key={m} value={String(m).padStart(2, "0")}>{String(m).padStart(2, "0")}</option>
         ))}

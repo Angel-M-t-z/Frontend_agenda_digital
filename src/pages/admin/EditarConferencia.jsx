@@ -6,6 +6,7 @@ import { subirImagen } from "../../api/uploadService";
 import { useAuth } from "../../context/AuthContext";
 import Toast from "../../components/Toast";
 import { useToast } from "../../components/useToast";
+import { getImageUrl } from "../../api/api"; // ✅ Importar la función
 
 const TIPOS = [
   { label: "Inauguración", value: "INAUGURACION" },
@@ -96,8 +97,10 @@ export default function EditarConferencia() {
         const logoOrig = confData.logoUrl          || null;
         setFotoUrlOriginal(fotoOrig);
         setLogoUrlOriginal(logoOrig);
-        setPhotoPreview(fotoOrig);
-        setLogoPreview(logoOrig);
+        
+        // ✅ Usar getImageUrl para las previews
+        setPhotoPreview(getImageUrl(fotoOrig));
+        setLogoPreview(getImageUrl(logoOrig));
 
       } catch {
         setErrorCarga("No se pudo cargar la conferencia.");

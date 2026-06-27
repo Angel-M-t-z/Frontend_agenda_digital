@@ -6,6 +6,7 @@ import { getSemanaActiva, getConferencias, eliminarConferencia, descargarAgendaP
 import { cambiarPassword } from "../../api/usuarioService"
 import Toast from "../../components/Toast";
 import { useToast } from "../../components/useToast";
+import { getImageUrl } from "../../api/api"; // ✅ Importar la función
 
 const FONDO    = "/img/fondo_claro.jpg";
 const LOGO_UMB = "/img/umb_logo.png";
@@ -569,7 +570,11 @@ export default function DashboardAdmin() {
   );
 }
 
+// ✅ Tarjeta para Desktop Admin con imágenes corregidas
 function TarjetaAdminDesktop({ conferencia: c, expandida, dm, onExpand, onEditar, onEliminar }) {
+  const fotoUrl = getImageUrl(c.primerConferencistaFoto);
+  const logoUrl = getImageUrl(c.logoUrl);
+
   return (
     <div onClick={onExpand} className="tarjeta-conferencia" style={{
       width: expandida ? 640 : 310,
@@ -590,8 +595,8 @@ function TarjetaAdminDesktop({ conferencia: c, expandida, dm, onExpand, onEditar
         border: "2px solid #28a85a", overflow: "hidden",
         display: "flex", alignItems: "center", justifyContent: "center",
       }}>
-        {c.primerConferencistaFoto ? (
-          <img src={c.primerConferencistaFoto} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        {fotoUrl ? (
+          <img src={fotoUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         ) : (
           <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
@@ -619,7 +624,7 @@ function TarjetaAdminDesktop({ conferencia: c, expandida, dm, onExpand, onEditar
                 {c.primerConferencistaBio && <p style={{ fontSize: 12, marginTop: 4 }}>{c.primerConferencistaBio}</p>}
               </div>
             )}
-            {c.logoUrl && <img src={c.logoUrl} alt="Logo" style={{ maxWidth: 90, marginTop: 12, borderRadius: 6 }} />}
+            {logoUrl && <img src={logoUrl} alt="Logo" style={{ maxWidth: 90, marginTop: 12, borderRadius: 6 }} />}
             <div style={{ display: "flex", gap: 8, marginTop: 14 }}>
               <button onClick={onEditar} style={btnStyle(dm ? "#28a85a" : "#f97316", "8px 18px", 12)}>Editar</button>
               <button onClick={onEliminar} style={btnStyle("#ef4444", "8px 18px", 12)}>Eliminar</button>

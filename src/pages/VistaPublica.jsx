@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { getSemanaActiva, getConferencias } from "../api/semanaService";
 import { useAuth } from "../context/AuthContext";
+import { getImageUrl } from "../api/api"; // ✅ Importar la función
 
 const CARRERAS = [
   { value: "",          label: "Todas" },
@@ -417,7 +418,8 @@ export default function VistaPublica() {
 // Tarjeta Desktop
 function TarjetaConferenciaDesktop({ conferencia: c, expandida, dm, onExpand, mostrarRegistrar, onRegistrar }) {
   const primerConferencista = c.primerConferencistaNombre;
-  const fotoUrl = c.primerConferencistaFoto;
+  const fotoUrl = getImageUrl(c.primerConferencistaFoto); // ✅ Usar getImageUrl
+  const logoUrl = getImageUrl(c.logoUrl); // ✅ Usar getImageUrl
 
   return (
     <div onClick={onExpand} style={{
@@ -468,7 +470,7 @@ function TarjetaConferenciaDesktop({ conferencia: c, expandida, dm, onExpand, mo
                 {c.primerConferencistaBio && <p style={{ fontSize: 12, marginTop: 4 }}>{c.primerConferencistaBio}</p>}
               </div>
             )}
-            {c.logoUrl && <img src={c.logoUrl} alt="Logo" style={{ maxWidth: 90, marginTop: 12, borderRadius: 6 }} />}
+            {logoUrl && <img src={logoUrl} alt="Logo" style={{ maxWidth: 90, marginTop: 12, borderRadius: 6 }} />}
           </div>
         )}
         {mostrarRegistrar && (
@@ -485,7 +487,8 @@ function TarjetaConferenciaDesktop({ conferencia: c, expandida, dm, onExpand, mo
 // Tarjeta Mobile
 function TarjetaConferenciaMobile({ conferencia: c, expandida, dm, onExpand, mostrarRegistrar, onRegistrar }) {
   const primerConferencista = c.primerConferencistaNombre;
-  const fotoUrl = c.primerConferencistaFoto;
+  const fotoUrl = getImageUrl(c.primerConferencistaFoto); // ✅ Usar getImageUrl
+  const logoUrl = getImageUrl(c.logoUrl); // ✅ Usar getImageUrl
 
   return (
     <div onClick={onExpand} style={{
@@ -539,6 +542,7 @@ function TarjetaConferenciaMobile({ conferencia: c, expandida, dm, onExpand, mos
                 {c.primerConferencistaPerfil && <p style={{ fontSize: 10, opacity: 0.85 }}>{c.primerConferencistaPerfil}</p>}
               </div>
             )}
+            {logoUrl && <img src={logoUrl} alt="Logo" style={{ maxWidth: 60, marginTop: 8, borderRadius: 6 }} />}
             <label onClick={e => { e.stopPropagation(); onRegistrar?.(); }} style={{ display: "flex", alignItems: "center", gap: 5, marginTop: 10, cursor: "pointer", fontSize: 11 }}>
               <input type="checkbox" style={{ accentColor: "#1a9e52", cursor: "pointer", width: 14, height: 14 }} readOnly />
               Registrarme
